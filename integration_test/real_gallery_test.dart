@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
@@ -22,7 +23,8 @@ void main() {
     const expected = 12;
     final dir = await (await getTemporaryDirectory()).createTemp('e2e');
     final gallery = DeviceGallery();
-    final model = TidyModel(gallery: gallery, analyzer: DeviceAnalyzer(gallery), store: Store(dir));
+    final analyzer = DeviceAnalyzer(gallery);
+    final model = TidyModel(gallery: gallery, analyzer: analyzer, store: Store(dir));
     await t.pumpWidget(TidyApp(model: model));
     await model.start();
     await t.pump();
@@ -41,6 +43,16 @@ void main() {
       print(
         'E2E ${names[p.id]}: ${a?.category.label} / ${a?.shotKind?.label} / '
         '${a?.junk?.label} / ${a?.bytes}B / 얼굴 ${a?.hasFace}',
+      );
+    }
+    for (final p in model.items) {
+      final s = await analyzer.read(p);
+      final thumb = await decodeImageFromList((await gallery.thumbnail(p.id, 640))!);
+      // ignore: avoid_print
+      print(
+        'E2E 신호 ${names[p.id]}: ${p.width}x${p.height} → ${thumb.width}x${thumb.height} '
+        '얼굴 ${s.faceCount}(${s.largestFace.toStringAsFixed(3)}) ${s.labels} '
+        '${s.text.replaceAll('\n', ' | ')}',
       );
     }
     String id(String name) => names.entries.firstWhere((e) => e.value == name).key;
