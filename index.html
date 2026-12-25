@@ -44,8 +44,9 @@ section{margin-top:32px}
 .s1{border-bottom:44px solid var(--a)}
 .s2::before{content:"";position:absolute;inset:8px 0 auto;height:3px;background:var(--a);box-shadow:0 5px var(--a)}
 .s2{padding-top:26px}
-.s3 b{background:var(--a);color:var(--c);padding:7px 3px}
+.s3 b{background:var(--f);color:var(--c);padding:7px 3px}
 .s4{border-top:14px solid var(--a);border-bottom:14px solid var(--a)}
+.tc{font-style:normal;text-combine-upright:all}
 .s1 small{margin-bottom:2px}
 .cover{position:absolute;inset:0;width:var(--cw);opacity:0;transition:opacity .25s;background:var(--c);text-align:left;display:block;padding:16px 12px 0 18px}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
@@ -133,7 +134,7 @@ footer{margin-top:44px;color:var(--sub);font-size:14px}
 <div><section style="margin:0"><h2>기억할 구절</h2><div id="quote"></div><button class="text" id="q-next">다른 구절</button><button class="text" id="q-add">구절 추가</button><button class="text" id="q-del">지우기</button>
 <form id="q-form" hidden><label>구절<textarea id="q-text" rows="3" maxlength="600" required></textarea></label><label>책<select id="q-book"></select></label><label>쪽<input id="q-page" type="number" min="1" max="3000"></label><button class="main">구절 저장</button></form></section>
 <section><h2 id="y-title"></h2><div class="goal"><strong id="y-n"></strong><span>/</span><input id="goal" type="number" min="1" max="999" aria-label="올해 목표 권수"><span>권</span></div><div class="dot" id="y-dot" aria-hidden="true"></div><p class="by" id="y-info"></p></section></div></div>
-<footer>예시 책장입니다. 표지와 책등은 실제 디자인이 아니라 새로 그린 그림이고, 쪽수·날짜·별점·한줄평은 예시 값입니다. 책 두께는 쪽수로 환산한 추정값입니다. 수정한 내용은 지금 쓰는 브라우저에만 저장됩니다. <button class="text" id="reset">예시로 되돌리기</button><span id="credit" hidden> 검색해 넣은 책의 도서 정보와 표지 제공: <a href="https://www.yes24.com" style="color:inherit">예스24</a></span></footer>
+<footer>예시 책장입니다. <span id="shots" hidden>표지는 알라딘 상품 이미지입니다. </span>책등은 실제 책등 사진이 아니라 새로 그린 그림이고, 날짜·별점·한줄평은 예시 값입니다. 책 두께는 쪽수로 환산한 추정값입니다. 수정한 내용은 지금 쓰는 브라우저에만 저장됩니다. <button class="text" id="reset">예시로 되돌리기</button><span id="credit" hidden> 검색해 넣은 책의 도서 정보와 표지 제공: <a href="https://www.yes24.com" style="color:inherit">예스24</a></span></footer>
 </main>
 <nav aria-label="보기와 책 추가"><div id="view" role="group" aria-label="보기"><button data-v="spine"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h3.5v14H3zM8 3h3.5v14H8zM13 4l3-.7 2 13-3 .7z"/></svg>선반</button><button data-v="stack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v4H4zM2 8h13v4H2zM5 13h13v4H5z"/></svg>쌓기</button><button data-v="cover"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.500h12v15H4zM7 2.500v15"/></svg>표지</button></div><button id="add"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>추가</button></nav>
 <dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt">책 추가</h2>
@@ -180,15 +181,43 @@ const SEED=[
 ['싯다르타','헤르만 헤세',216,['#f6dfb5','#6b2f1a','#d9652b'],3,1,'sun','wish'],
 ['안나 카레니나','레프 톨스토이',900,['#6f1530','#fbe9e4','#e7a6a0'],2,1,'petal','wish'],
 ['무정','이광수',440,['#dfe3e6','#1c2a3a','#3c6fb0'],1,0,'rings','wish']];
-const seed=()=>SEED.map((r,i)=>({id:'s'+i,title:r[0],author:r[1],pages:r[2],col:r[3],style:r[4],font:r[5],art:r[6],status:r[7],start:r[8]||'',end:r[9]||'',stars:r[10]||0,memo:r[11]||'',at:r[12]||0,img:'',ratio:0,posts:i?[]:[{t:'중반부터 속도가 붙는다',c:0,x:120,y:150,r:3},{t:'달밤 장면 다시 읽기',c:2,x:146,y:26,r:-3}]}));
+// 예시 책의 실제 판본: 제목, ISBN, 출판사, 쪽수
+const ED=[["데미안","9788937460449","민음사",248],
+["월든","9788937463952","민음사",516],
+["날개","9788932015972","문학과지성사",404],
+["어린 왕자","9788954603096","문학동네",147],
+["진달래꽃","9788998046675","소와다리",256],
+["변신·시골의사","9788937460043","민음사",288],
+["오만과 편견","9788937460883","민음사",560],
+["하늘과 바람과 별과 시","9791194280897","더스토리",184],
+["모비 딕","9791160263404","작가정신",808],
+["이방인","9788937443848","민음사",280],
+["메밀꽃 필 무렵","9788932018225","문학과지성사",572],
+["프랑켄슈타인","9788954618373","문학동네",324],
+["제인 에어 1","9788937461095","민음사",447],
+["동백꽃","9788932015941","문학과지성사",464],
+["자기만의 방·3기니","9788937461309","민음사",502],
+["위대한 개츠비","9788937460753","민음사",308],
+["님의 침묵","9788932922133","열린책들",160],
+["죄와 벌 1","9788937462849","민음사",512],
+["상록수","9788932016078","문학과지성사",476],
+["폭풍의 언덕","9788937461187","민음사",572],
+["탁류","9788932025322","문학과지성사",768],
+["싯다르타","9788937460586","민음사",252],
+["안나 카레니나 1","9788937462191","민음사",520],
+["무정","9788937462504","민음사",568]];
+const real=b=>{const e=/^s\d+$/.test(b.id)&&ED[+b.id.slice(1)];if(e&&!b.isbn&&b.title===SEED[+b.id.slice(1)][0]){[b.title,b.isbn,b.pub,b.pages]=e;b.at=Math.min(b.at||0,b.pages)}return b};
+const seed=()=>SEED.map((r,i)=>real({id:'s'+i,title:r[0],author:r[1],pages:r[2],col:r[3],style:r[4],font:r[5],art:r[6],status:r[7],start:r[8]||'',end:r[9]||'',stars:r[10]||0,memo:r[11]||'',at:r[12]||0,img:'',ratio:0,posts:i?[]:[{t:'중반부터 속도가 붙는다',c:0,x:120,y:150,r:3},{t:'달밤 장면 다시 읽기',c:2,x:146,y:26,r:-3}]}));
 const QSEED=()=>[{t:'죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를',b:'s7',p:''},{t:'날개야 다시 돋아라. 날자. 날자. 날자. 한 번만 더 날자꾸나.',b:'s2',p:''},{t:'님은 갔습니다. 아아, 사랑하는 나의 님은 갔습니다.',b:'s16',p:''}];
 let books,open='s0',sort='date',view='spine',undo,timer,quotes,goal=20,qi=0,cm=new Date();cm=new Date(cm.getFullYear(),cm.getMonth(),1);
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.books)){books=s.books;sort=s.sort||sort;view=s.view||view;quotes=s.quotes;goal=s.goal||goal;open=null}}catch{}
-books??=seed();quotes??=QSEED();books.forEach(b=>{b.posts||=[];b.img||='';b.at||=0});
+books??=seed();quotes??=QSEED();books.forEach(b=>{b.posts||=[];b.img||='';b.at||=0;real(b)});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({books,sort,view,quotes,goal}));return true}catch{toast('저장하지 못했습니다. 저장 공간이 부족하거나 막혀 있습니다');return false}};
 const POST=['#ffffff','#e3e3e3','#b8b8b8','#1a1a1a'],PF=c=>c===3?'#fff':'#111',post=c=>`--p:${POST[c]||POST[0]};--pf:${PF(c)}`;
+// COVERS는 개인용 파일에만 넣는 표지 묶음 {ISBN: {img, ratio, col}}. 공개 저장소에는 넣지 않는다
+const own=b=>!b.img&&!b.noc&&!YID(b)&&window.COVERS?.[b.isbn]||null;
 const YID=b=>/^\d{1,12}$/.test(b.yes||'')?b.yes:'',bad=new Set;
-const pic=b=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.img||'')?b.img:API&&YID(b)&&!b.noc&&!bad.has(b.yes)?'api/cover?id='+b.yes:'';
+const pic=b=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.img||'')?b.img:API&&YID(b)&&!b.noc&&!bad.has(b.yes)?'api/cover?id='+b.yes:own(b)?.img||'';
 const PAL=['#b3262e','#f0772b','#f5c842','#7da33f','#114b3f','#0f6b7a','#1f3a5f','#5a2d6e','#e05a86','#a8763e','#f4f1ea','#161616'];
 const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000};
 const pal=c=>lum(c)>145?[c,'#111111','#111111']:[c,'#ffffff','#f2e3c0'];
@@ -210,11 +239,11 @@ wave:[0,1,2,3].map(i=>`<path d="M-10 ${108+i*26}q20-24 40 0t40 0t40 0t40 0t40 0"
 sun:'<circle cx="75" cy="156" r="46" fill="var(--a)"/><path d="M0 158H150V220H0Z" fill="var(--c)"/><path d="M0 164H150M20 176H130M42 188H108" stroke="var(--a)" stroke-width="4"/>',
 house:'<path d="M28 134L78 92L128 134V186H28Z" fill="var(--a)"/><rect x="64" y="132" width="28" height="32" fill="var(--c)"/><path d="M78 132V164M64 148H92" stroke="var(--a)" stroke-width="3"/>'};
 const inner=b=>pic(b)?`<img src="${pic(b)}" alt="" data-yes="${b.img?'':YID(b)}">`:`<svg viewBox="0 0 150 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[b.art]||ART.rings}</svg><b>${esc(b.title)}</b><small>${esc(b.author)}</small>`;
-const vars=b=>{const m=tone(b);return`--c:${m[0]};--f:${m[1]};--a:${m[2]};--fw:${WT[b.font]||500}`};
-const asp=b=>pic(b)?Math.max(.5,Math.min(.85,+b.ratio||.68)):.68;
+const vars=b=>{const m=tone(own(b)||b);return`--c:${m[0]};--f:${m[1]};--a:${m[2]};--fw:${WT[b.font]||500}`};
+const asp=b=>pic(b)?Math.max(.5,Math.min(.85,+(own(b)||b).ratio||.68)):.68;
 const face=(b,o)=>{const h=hash(b.title),w=Math.round(Math.max(20,thick(b.pages)*2.2)),H=238+h%5*11,flat=view==='stack'&&b.id!=='new';
-return`<button class="book${flat?' flat':''}${o?' open':''}" data-id="${esc(b.id)}" aria-expanded="${!!o}" aria-label="${esc(b.title)}, ${esc(b.author)}" title="${esc(b.title)}" style="--w:${w}px;--h:${H}px;--cw:${Math.round(H*asp(b))}px;--fs:${flat?Math.max(12,Math.min(24,Math.floor(w*.62),Math.floor(H*.75/b.title.length))):Math.max(13,Math.min(w<26?14:w<41?18:w<55?21:26,Math.floor((H-(b.style===1?168:145))/b.title.length)))}px;${vars(b)}"><span class="spine s${+b.style}"><b>${esc(b.title)}</b><small>${esc(b.author.split(' ').pop())}</small></span><span class="cover">${inner(b)}</span></button>${b.posts?.length?`<span class="flags" style="${flat?'':`bottom:${H+3}px`}" title="포스트잇 ${b.posts.length}장">${b.posts.slice(0,4).map(p=>`<i style="background:${POST[p.c]||POST[0]}"></i>`).join('')}</span>`:''}`};
-const SORT={date:(a,b)=>(a.end||a.start||'9').localeCompare(b.end||b.start||'9'),color:(a,b)=>hue(tone(a)[0])-hue(tone(b)[0]),title:(a,b)=>a.title.localeCompare(b.title,'ko'),pages:(a,b)=>b.pages-a.pages};
+return`<button class="book${flat?' flat':''}${o?' open':''}" data-id="${esc(b.id)}" aria-expanded="${!!o}" aria-label="${esc(b.title)}, ${esc(b.author)}" title="${esc(b.title)}" style="--w:${w}px;--h:${H}px;--cw:${Math.round(H*asp(b))}px;--fs:${flat?Math.max(12,Math.min(24,Math.floor(w*.62),Math.floor(H*.75/b.title.length))):Math.max(13,Math.min(w<26?14:w<41?18:w<55?21:26,Math.floor((H-(b.style===1?168:145))/b.title.length)))}px;${vars(b)}"><span class="spine s${+b.style}"><b>${b.title.split(/(\d+)/).map(x=>/^\d{1,2}$/.test(x)?`<i class="tc">${x}</i>`:esc(x)).join('')}</b><small>${esc(b.author.split(' ').pop())}</small></span><span class="cover">${inner(b)}</span></button>${b.posts?.length?`<span class="flags" style="${flat?'':`bottom:${H+3}px`}" title="포스트잇 ${b.posts.length}장">${b.posts.slice(0,4).map(p=>`<i style="background:${POST[p.c]||POST[0]}"></i>`).join('')}</span>`:''}`};
+const SORT={date:(a,b)=>(a.end||a.start||'9').localeCompare(b.end||b.start||'9'),color:(a,b)=>hue(tone(own(a)||a)[0])-hue(tone(own(b)||b)[0]),title:(a,b)=>a.title.localeCompare(b.title,'ko'),pages:(a,b)=>b.pages-a.pages};
 const sum=()=>{const d=books.filter(b=>b.status==='done');$('sum').textContent=`모두 ${books.length}권, 다 읽은 책 ${d.length}권 ${d.reduce((s,b)=>s+b.pages,0).toLocaleString()}쪽`};
 const pct=b=>Math.min(100,Math.round(b.at/b.pages*100));
 const stage=b=>`<div class="stage" style="${vars(b)};--bw:${Math.round(310*asp(b))}px"><div class="big"><span class="cover">${inner(b)}</span></div>${b.posts.map((p,i)=>`<div class="post" data-i="${i}" style="left:${+p.x}px;top:${+p.y}px;${post(p.c)};--r:${+p.r}deg"><button class="grip" aria-label="포스트잇 옮기기, 방향키 사용 가능"></button><button class="x" data-unpost="${i}" aria-label="포스트잇 떼기">×</button><textarea id="p-${i}" data-post="${i}" maxlength="80" aria-label="포스트잇 내용">${esc(p.t)}</textarea></div>`).join('')}</div>`;
@@ -223,13 +252,13 @@ const hit=b=>{const q=$('q').value.trim().toLowerCase();return!q||(b.title+' '+b
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 const calendar=()=>{$('c-title').textContent=`${cm.getFullYear()}년 ${cm.getMonth()+1}월`;const d=new Date(cm);d.setDate(1-(d.getDay()+6)%7);const T=iso(new Date()),last=new Date(cm.getFullYear(),cm.getMonth()+1,0),out=[];
 while(d<=last){const days=[...Array(7)].map((_,i)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+i)),k=days.map(iso),lanes=[];let h=days.map((x,i)=>`<span class="${x.getMonth()!==cm.getMonth()?'off':''} ${k[i]===T?'now':''}">${x.getDate()}</span>`).join('');
-books.filter(b=>b.start&&b.status!=='wish').sort((a,b)=>a.start.localeCompare(b.start)).forEach(b=>{const e=b.status==='done'?b.end:T;if(!e||e<b.start||b.start>k[6]||e<k[0])return;const a=Math.max(0,k.findIndex(x=>x>=b.start)),z=k.findLastIndex(x=>x<=e);let l=lanes.findIndex(x=>x<a);if(l<0)l=lanes.length;lanes[l]=z;if(l<3)h+=`<i style="left:${a/7*100}%;width:${(z-a+1)/7*100}%;top:${27+l*9}px;background:${tone(b)[0]};outline:1px solid var(--rule)" title="${esc(b.title)}"></i>`});
+books.filter(b=>b.start&&b.status!=='wish').sort((a,b)=>a.start.localeCompare(b.start)).forEach(b=>{const e=b.status==='done'?b.end:T;if(!e||e<b.start||b.start>k[6]||e<k[0])return;const a=Math.max(0,k.findIndex(x=>x>=b.start)),z=k.findLastIndex(x=>x<=e);let l=lanes.findIndex(x=>x<a);if(l<0)l=lanes.length;lanes[l]=z;if(l<3)h+=`<i style="left:${a/7*100}%;width:${(z-a+1)/7*100}%;top:${27+l*9}px;background:${tone(own(b)||b)[0]};outline:1px solid var(--rule)" title="${esc(b.title)}"></i>`});
 k.forEach((x,i)=>{const l=books.filter(b=>b.status==='done'&&b.end===x);l.slice(0,2).forEach((b,j)=>h+=`<button class="mini" data-go="${esc(b.id)}" aria-label="${esc(b.title)} 완독" title="${esc(b.title)}" style="${vars(b)};left:calc(${i/7*100}% + ${4+j*9}px)">${inner(b).split('<b>')[0]}</button>`)});
 out.push(`<div class="wk">${h}</div>`);d.setDate(d.getDate()+7)}$('cal').innerHTML=out.join('')};
 const extras=()=>{calendar();qi=quotes.length?qi%quotes.length:0;const q=quotes[qi],qb=q&&books.find(b=>b.id===q.b);$('quote').innerHTML=q?`<blockquote>${esc(q.t)}</blockquote><p class="by">${esc(qb?qb.title+' · '+qb.author:q.n||'')}${q.p?' · '+esc(q.p)+'쪽':''}</p>`:'<p class="by">저장한 구절이 없습니다.</p>';$('q-next').hidden=quotes.length<2;$('q-del').hidden=!q;
 const v=$('q-book').value;$('q-book').innerHTML=books.map(b=>`<option value="${esc(b.id)}">${esc(b.title)}</option>`).join('');if(books.some(b=>b.id===v))$('q-book').value=v;
 const Y=String(new Date().getFullYear()),l=books.filter(b=>b.status==='done'&&b.end.startsWith(Y)),mm={};l.forEach(b=>{const m=+b.end.slice(5,7);mm[m]=(mm[m]||0)+1});const best=Object.entries(mm).sort((a,b)=>b[1]-a[1])[0];
-$('y-title').textContent=Y+'년 독서 목표';$('y-n').textContent=l.length;if(document.activeElement!==$('goal'))$('goal').value=goal;$('y-dot').innerHTML=Array.from({length:Math.min(100,goal)},(_,i)=>`<i${i<Math.round(l.length/goal*Math.min(100,goal))?' class="f"':''}></i>`).join('');$('credit').hidden=!books.some(YID);$('y-info').textContent=`${Math.round(l.length/goal*100)}% 달성, ${l.reduce((s,b)=>s+b.pages,0).toLocaleString()}쪽`+(best?`. 가장 많이 읽은 달은 ${best[0]}월 (${best[1]}권)`:'')};
+$('y-title').textContent=Y+'년 독서 목표';$('y-n').textContent=l.length;if(document.activeElement!==$('goal'))$('goal').value=goal;$('y-dot').innerHTML=Array.from({length:Math.min(100,goal)},(_,i)=>`<i${i<Math.round(l.length/goal*Math.min(100,goal))?' class="f"':''}></i>`).join('');$('credit').hidden=!books.some(YID);$('shots').hidden=!books.some(own);$('y-info').textContent=`${Math.round(l.length/goal*100)}% 달성, ${l.reduce((s,b)=>s+b.pages,0).toLocaleString()}쪽`+(best?`. 가장 많이 읽은 달은 ${best[0]}월 (${best[1]}권)`:'')};
 const go=n=>{cm=n?new Date(cm.getFullYear(),cm.getMonth()+n,1):new Date(new Date().getFullYear(),new Date().getMonth(),1);calendar()};
 $('c-prev').onclick=()=>go(-1);$('c-next').onclick=()=>go(1);$('c-now').onclick=()=>go(0);
 $('cal').onclick=e=>{const t=e.target.closest('[data-go]');if(t){open=t.dataset.go;$('q').value='';draw();document.querySelector(`#shelves [data-id="${open}"]`).scrollIntoView({block:'center'})}};
@@ -261,8 +290,12 @@ if(k==='at'){document.querySelector('.bar i').style.width=pct(b)+'%';$('pct').te
 const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
 const shot=im=>{const k=Math.min(1,480/im.naturalHeight),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
 const d=g.getImageData(0,0,c.width,c.height).data,m=new Map;for(let i=0;i<d.length;i+=28){const key=(d[i]>>5)+'_'+(d[i+1]>>5)+'_'+(d[i+2]>>5),v=m.get(key)||[0,0,0,0];v[0]++;v[1]+=d[i];v[2]+=d[i+1];v[3]+=d[i+2];m.set(key,v)}
-const t=[...m.values()].sort((a,b)=>b[0]-a[0]).slice(0,8).map(v=>'#'+[1,2,3].map(j=>Math.round(v[j]/v[0]).toString(16).padStart(2,'0')).join('')),n=h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)),far=(a,b)=>Math.hypot(...n(a).map((x,i)=>x-n(b)[i]));
-return{c,col:[t[0],lum(t[0])>145?'#111111':'#ffffff',t.find(x=>far(x,t[0])>90)||t[0]]}};
+const n=h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)),far=(a,b)=>Math.hypot(...n(a).map((x,i)=>x-n(b)[i])),vivid=h=>{const x=n(h);return Math.max(...x)-Math.min(...x)};
+const t=[...m.values()].sort((a,b)=>b[0]-a[0]).map(v=>[v[0],'#'+[1,2,3].map(j=>Math.round(v[j]/v[0]).toString(16).padStart(2,'0')).join('')]);
+// 흰색이나 검정이 가장 넓은 표지는 그림에서 넓고 선명한 색을 골라 책등에 쓴다. 검은 표지는 그 색이 8%는 넘어야 바꾼다
+const all=t.reduce((a,x)=>a+x[0],0);let base=t[0][1];const pale=lum(base)>200;if(vivid(base)<40)base=t.filter(x=>vivid(x[1])>=36&&lum(x[1])<215&&(pale||x[0]>all*.08)).sort((a,b)=>b[0]*vivid(b[1])-a[0]*vivid(a[1]))[0]?.[1]||pale&&t.find(x=>lum(x[1])<150)?.[1]||base;
+const shade=h=>'#'+n(h).map(x=>Math.round(lum(h)<70?x+(255-x)*.35:x*.62).toString(16).padStart(2,'0')).join('');let acc=t.slice(0,12).map(x=>x[1]).find(x=>far(x,base)>90);if(!acc||lum(acc)>225)acc=shade(base);
+return{c,col:[base,lum(base)>128?'#111111':'#ffffff',acc]}};
 const setCover=async file=>{const b=books.find(b=>b.id===open);if(!b||!file)return;try{const im=await new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(file);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
 const {c,col}=shot(im);
 const old=[b.img,b.ratio,b.col];b.col0||=b.col;b.img=c.toDataURL('image/jpeg',.82);b.ratio=c.width/c.height;b.col=col;if(!save()){[b.img,b.ratio,b.col]=old}else toast('실제 표지를 넣었습니다');draw()}catch{toast('이미지를 읽지 못했습니다. JPG나 PNG로 다시 시도해 주세요')}};
@@ -278,7 +311,7 @@ $('reset').onclick=()=>{const o=[books,quotes,goal];undo=()=>{[books,quotes,goal
 $('q').oninput=draw;$('sort').onchange=e=>{sort=e.target.value;save();draw()};
 $('view').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;save();draw()}};
 let color=PAL[6],pick=null,found=[],ask;const F=['title','author','pages','status','style'];
-const draft=()=>{const v=i=>$('f-'+i).value.trim(),t=v('title')||'책 제목';return{id:'new',title:t,author:v('author'),pages:Math.max(1,Math.min(3000,Math.round(+v('pages'))||280)),col:color?pal(color):pick?.col||pal(PAL[6]),style:+v('style'),font:hash(t)%4,art:Object.keys(ART)[hash(t)%9],status:v('status'),start:'',end:'',stars:0,memo:'',at:0,img:'',ratio:0,posts:[],...(pick?{yes:pick.id,pub:pick.publisher,year:pick.year,ratio:pick.ratio||0,noc:pick.ratio?0:1}:{})}};
+const draft=()=>{const v=i=>$('f-'+i).value.trim(),t=v('title')||'책 제목';return{id:'new',title:t,author:v('author'),pages:Math.max(1,Math.min(3000,Math.round(+v('pages'))||280)),col:color?pal(color):pick?.col||pal(PAL[6]),style:+v('style'),font:hash(t)%4,art:Object.keys(ART)[hash(t)%9],status:v('status'),start:'',end:'',stars:0,memo:'',at:0,img:'',ratio:0,posts:[],...(pick?{yes:pick.id,pub:pick.publisher,year:pick.year,ratio:pick.ratio||0,noc:pick.ratio?0:1,got:Date.now(),mine:['title','author','pages'].filter(k=>String(v(k))!==String(pick[k]||''))}:{})}};
 const preview=()=>{$('sw').innerHTML=PAL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="색 ${i+1}" aria-pressed="${c===color}"></button>`).join('');const b=draft();$('f-mm').textContent=$('f-pages').value?'('+mm(b.pages)+')':'';$('prev').innerHTML=(face(b)+face(b,true)).replaceAll('<button','<span').replaceAll('</button','</span').replaceAll('aria-expanded','data-x').replaceAll('</span></button>','</span></span>')};
 $('finder').hidden=!API;$('manual').hidden=API;
 // 예스24 검색: 고르면 제목, 저자, 쪽수, 표지가 채워진다
@@ -294,9 +327,12 @@ $('form').oninput=preview;$('sw').onclick=e=>{const c=e.target.dataset.c;if(c){c
 $('form').onsubmit=e=>{e.preventDefault();if(!$('f-title').value.trim()){$('f-title').value='';$('f-title').reportValidity();return}
 const b=draft();b.id='b'+Date.now().toString(36);if(b.status!=='wish')b.start=today();if(b.status==='done')b.end=today();
 books.push(b);open=b.id;$('q').value='';save();draw();$('form').reset();pick=null;color=PAL[6];found=[];$('res').innerHTML='';$('dlg').close();toast('책장에 꽂았습니다');document.querySelector(`[data-id="${b.id}"]`).scrollIntoView({block:'center'})};
+// 예스24에서 받은 정보는 임시로만 둔다: 7일이 지나면 상품번호나 ISBN으로 다시 조회하고, 직접 고친 값(mine)은 지킨다
+const refresh=async()=>{if(!API)return;let n=0;for(const b of books.filter(b=>(YID(b)||/^\d{13}$/.test(b.isbn||''))&&Date.now()-(b.got||0)>6048e5)){try{const x=await fetch('api/books?'+(YID(b)?'id='+b.yes:'q='+b.isbn));if(!x.ok)break;const i=(await x.json()).items?.[0];b.got=Date.now();if(i&&/^\d+$/.test(i.id)){const first=!b.yes;b.yes=i.id;b.pub=i.publisher;b.year=i.year;for(const k of['title','author','pages'])if(i[k]&&!first&&!b.mine?.includes(k))b[k]=i[k];if(first&&!b.img)try{const im=await load('api/cover?id='+i.id);b.ratio=im.naturalWidth/im.naturalHeight;b.col0||=b.col;b.col=shot(im).col}catch{}}n++}catch{break}await new Promise(r=>setTimeout(r,250))}
+if(n){save();if(!document.activeElement?.closest('#shelves'))draw()}};
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({open,color,q:$('q').value,dlg:$('dlg').open,qt:$('q-text').value,qp:$('q-page').value,qo:!$('q-form').hidden,f:F.map(i=>$('f-'+i).value)}));
-const start=d=>{if(d?.f){open=d.open;color=d.color;$('q').value=d.q;F.forEach((i,n)=>$('f-'+i).value=d.f[n]);$('q-text').value=d.qt||'';$('q-page').value=d.qp||'';$('q-form').hidden=!d.qo}draw();if(d?.dlg)$('add').click()};
+const start=d=>{if(d?.f){open=d.open;color=d.color;$('q').value=d.q;F.forEach((i,n)=>$('f-'+i).value=d.f[n]);$('q-text').value=d.qt||'';$('q-page').value=d.qp||'';$('q-form').hidden=!d.qo}draw();if(d?.dlg)$('add').click();refresh()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>

@@ -12,14 +12,19 @@ const toBook = b => ({
   pages: b.pages > 0 ? b.pages : 0,
 });
 
-async function books(q, key) {
-  if (!q) return json({ items: [] });
+async function books(q, id, key) {
+  if (!q && !/^\d{1,12}$/.test(id)) return json({ items: [] });
   if (!key) return json({ error: '예스24 인증키가 아직 등록되지 않았습니다' }, 503);
   const isbn = q.replace(/[-\s]/g, '');
-  const path = /^97[89]\d{10}$/.test(isbn)
+  const path = id
+    ? '/v1/goods/itemDetail?' + new URLSearchParams({ searchType: 'ItemId', query: id, detail: 'Y' })
+    : /^97[89]\d{10}$/.test(isbn)
     ? '/v1/goods/itemDetail?' + new URLSearchParams({ searchType: 'ISBN13', query: isbn, detail: 'Y' })
     : '/v1/goods/itemList?' + new URLSearchParams({ query: q.slice(0, 80), category: 'BOOK', pageSize: '12', detail: 'Y' });
-  const res = await fetch('https://apis.yes24.com' + path, { headers: { 'X-Api-Key': key } });
+  const res = await fetch('https://apis.yes24.com' + path, {
+    headers: { 'X-Api-Key': key },
+    cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 86400, '300-599': 0 } }, // 같은 책은 하루 동안 다시 묻지 않습니다
+  });
   if (res.status === 401 || res.status === 403) return json({ error: '예스24 인증키를 확인해 주세요' }, 502);
   if (res.status === 429) return json({ error: '검색 한도를 넘었습니다. 잠시 뒤 다시 시도해 주세요' }, 429);
   const body = await res.json().catch(() => null);
@@ -47,7 +52,7 @@ export default {
       if (url.pathname.startsWith('/api/')) {
         const from = request.headers.get('Sec-Fetch-Site');
         if (from && from !== 'same-origin') return json({ error: '이 책장에서만 검색할 수 있습니다' }, 403);
-        if (url.pathname === '/api/books') return await books((url.searchParams.get('q') || '').trim(), env.YES24_API_KEY);
+        if (url.pathname === '/api/books') return await books((url.searchParams.get('q') || '').trim(), url.searchParams.get('id') || '', env.YES24_API_KEY);
         if (url.pathname === '/api/cover') return await cover(url.searchParams.get('id'));
       }
       if (url.pathname !== '/') return new Response('없는 주소입니다', { status: 404 });
