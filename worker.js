@@ -10,6 +10,8 @@ const toBook = b => ({
   publisher: b.publisher || '',
   year: (String(b.publishDate || '').match(/\d{4}/) || [''])[0],
   pages: b.pages > 0 ? b.pages : 0,
+  tall: b.length > 0 ? b.length : 0, // 책 세로 길이(mm)
+  genre: (b.goodsSortNm || '').split('-').slice(1, 2).join('').trim(),
 });
 
 async function books(q, id, key) {
@@ -35,13 +37,13 @@ async function books(q, id, key) {
   return json({ items: list.filter(b => b.itemId).map(toBook) });
 }
 
-async function cover(id) {
+async function cover(id, part) {
   if (!/^\d{1,12}$/.test(id || '')) return new Response('', { status: 400 });
-  const res = await fetch(`https://image.yes24.com/goods/${id}/XL`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  const res = await fetch(`https://image.yes24.com/goods/${id}/${part === 'side' ? 'SIDE' : 'XL'}`, { cf: { cacheTtl: 86400, cacheEverything: true } });
   const type = res.headers.get('Content-Type') || '';
   const data = await res.arrayBuffer();
-  // 표지가 없는 책에는 예스24가 4,975바이트짜리 회색 대체 그림을 보냅니다
-  if (!res.ok || !type.startsWith('image/') || data.byteLength === 4975) return new Response('', { status: 404 });
+  // 사진이 없는 책에는 예스24가 대체 그림(표지 4,975바이트, 책등 1,291바이트)을 보냅니다
+  if (!res.ok || !type.startsWith('image/') || data.byteLength === (part === 'side' ? 1291 : 4975)) return new Response('', { status: 404 });
   return new Response(data, { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=86400' } });
 }
 
@@ -53,7 +55,7 @@ export default {
         const from = request.headers.get('Sec-Fetch-Site');
         if (from && from !== 'same-origin') return json({ error: '이 책장에서만 검색할 수 있습니다' }, 403);
         if (url.pathname === '/api/books') return await books((url.searchParams.get('q') || '').trim(), url.searchParams.get('id') || '', env.YES24_API_KEY);
-        if (url.pathname === '/api/cover') return await cover(url.searchParams.get('id'));
+        if (url.pathname === '/api/cover') return await cover(url.searchParams.get('id'), url.searchParams.get('part'));
       }
       if (url.pathname !== '/') return new Response('없는 주소입니다', { status: 404 });
       const page = await fetch(PAGE, { cf: { cacheTtl: 300, cacheEverything: true } });
