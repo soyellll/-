@@ -1,0 +1,140 @@
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/models.dart';
+import 'style.dart';
+
+/// 최근에 본 썸네일만 메모리에 둔다.
+class ThumbCache {
+  static const _max = 600;
+  static final _data = <(String, int), Future<Uint8List?>>{};
+
+  static Future<Uint8List?> get(BuildContext context, String id, int size) {
+    final key = (id, size);
+    final hit = _data.remove(key) ?? ModelScope.read(context).thumbnail(id, size);
+    _data[key] = hit;
+    if (_data.length > _max) _data.remove(_data.keys.first);
+    return hit;
+  }
+
+  static void clear() => _data.clear();
+}
+
+class PhotoThumb extends StatefulWidget {
+  const PhotoThumb(this.id, {super.key, this.size = 240, this.fit = BoxFit.cover});
+
+  final String id;
+  final int size;
+  final BoxFit fit;
+
+  @override
+  State<PhotoThumb> createState() => _ThumbState();
+}
+
+class _ThumbState extends State<PhotoThumb> {
+  late Future<Uint8List?> _bytes = ThumbCache.get(context, widget.id, widget.size);
+
+  @override
+  void didUpdateWidget(PhotoThumb old) {
+    super.didUpdateWidget(old);
+    if (old.id != widget.id || old.size != widget.size) {
+      _bytes = ThumbCache.get(context, widget.id, widget.size);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _bytes,
+    builder: (context, snap) => switch (snap) {
+      AsyncSnapshot(data: final bytes?) => Image.memory(
+        bytes,
+        fit: widget.fit,
+        gaplessPlayback: true,
+      ),
+      AsyncSnapshot(connectionState: ConnectionState.done) => const ColoredBox(
+        color: panel,
+        child: Icon(Icons.broken_image_outlined, color: dim),
+      ),
+      _ => const ColoredBox(color: panel),
+    },
+  );
+}
+
+/// 고를 수 있는 사진 한 칸. 누르면 지울 목록에 넣고 빼며, 오른쪽 위 버튼으로 크게 본다.
+class SelectableThumb extends StatelessWidget {
+  const SelectableThumb({
+    super.key,
+    required this.item,
+    required this.selected,
+    required this.onTap,
+    required this.onOpen,
+    this.caption,
+  });
+
+  final PhotoItem item;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback onOpen;
+  final String? caption;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: selected ? '지울 목록에 담긴 사진' : '사진',
+    child: GestureDetector(
+      onTap: onTap,
+      onLongPress: onOpen,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          PhotoThumb(item.id),
+          if (selected)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: red.withValues(alpha: 0.28),
+                border: Border.all(color: red, width: 3),
+              ),
+            ),
+          if (selected)
+            const Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: EdgeInsets.all(6),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                  child: Icon(Icons.check_circle, color: red, size: 24),
+                ),
+              ),
+            ),
+          Align(
+            alignment: Alignment.topRight,
+            child: IconButton(
+              tooltip: '크게 보기',
+              iconSize: 18,
+              color: Colors.white,
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.black38,
+                minimumSize: const Size.square(28),
+                padding: EdgeInsets.zero,
+              ),
+              onPressed: onOpen,
+              icon: const Icon(Icons.open_in_full),
+            ),
+          ),
+          if (caption != null)
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Container(
+                margin: const EdgeInsets.all(4),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                color: Colors.black54,
+                child: Text(caption!, style: const TextStyle(fontSize: 11)),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+}
