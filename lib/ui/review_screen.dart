@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/tidy_model.dart';
@@ -51,7 +52,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final whole = m.fullyMarkedGroups;
     final n = m.marked.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('마지막 확인')),
+      appBar: AppBar(title: const Text('삭제할 사진')),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -60,33 +61,33 @@ class _ReviewScreenState extends State<ReviewScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('살릴 사진이 있으면 눌러서 빼 주세요.', style: TextStyle(fontSize: 16)),
-                  const SizedBox(height: 6),
+                  const Text('남길 사진은 눌러서 빼 주세요.', style: body),
+                  const SizedBox(height: 4),
                   Text(
                     ios
                         ? 'iCloud 사진을 쓰면 아이패드·맥·iCloud에서도 같이 지워져요. 30일 동안은 사진 앱의 "최근 삭제된 항목"에서 되살릴 수 있어요.'
                         : '휴지통에 30일 동안 있다가 완전히 지워져요. 구글 포토·삼성 클라우드 동기화를 쓰면 그쪽에서도 지워질 수 있어요.',
-                    style: const TextStyle(color: dim, height: 1.45),
+                    style: note.copyWith(color: context.dim),
                   ),
                   if (whole > 0) ...[
                     const SizedBox(height: 10),
                     Text(
                       '비슷한 사진 ${count(whole)}묶음은 한 장도 남지 않아요. 확인해 주세요.',
-                      style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
+                      style: note.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ],
                 ],
               ),
             ),
           ),
-          PhotoGrid(_ids, showSize: true),
+          PhotoGrid(_ids, selecting: true, showSize: true),
         ],
       ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 10, 20, 16),
         child: FilledButton(
           onPressed: n == 0 || _busy ? null : _trash,
-          child: Text(n == 0 ? '선택한 사진이 없어요' : '${count(n)}장 갤러리에서 지우기'),
+          child: Text(n == 0 ? '선택한 사진이 없어요' : '사진 ${count(n)}장 삭제'),
         ),
       ),
     );
@@ -120,7 +121,7 @@ class _DoneScreenState extends State<DoneScreen> {
   Widget build(BuildContext context) {
     final m = ModelScope.of(context);
     final ios = Theme.of(context).platform == TargetPlatform.iOS;
-    final n = widget.result.ids.length;
+    final n = widget.result.ids.length, bytes = widget.result.bytes;
     return Scaffold(
       body: SafeArea(
         child: FillScroll(
@@ -130,28 +131,28 @@ class _DoneScreenState extends State<DoneScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Spacer(),
+                Icon(CupertinoIcons.checkmark_circle, size: 60, color: context.ink),
+                const SizedBox(height: 18),
                 Text(
-                  _restored == null ? '정리 완료' : '${count(_restored!)}장을 되돌렸어요',
-                  style: const TextStyle(
-                    fontSize: 40,
-                    fontWeight: FontWeight.w300,
-                    letterSpacing: -1,
-                  ),
+                  _restored == null ? '사진 ${count(n)}장을 삭제했어요' : '사진 ${count(_restored!)}장을 되돌렸어요',
+                  textAlign: TextAlign.center,
+                  style: sectionTitle,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 if (_restored == null)
                   Text(
-                    '${count(n)}장, ${size(widget.result.bytes)}를 휴지통으로 보냈어요.\n'
-                    '${ios ? '사진 앱 → 최근 삭제된 항목' : '갤러리 앱 → 휴지통'}을 비워야 저장 공간이 늘어나요.',
-                    style: const TextStyle(color: dim, fontSize: 16, height: 1.5),
+                    '${ios ? '사진 앱의 ‘최근 삭제된 항목’' : '갤러리 앱의 휴지통'}을 비우면\n'
+                    '${bytes == null ? '저장 공간이 늘어나요.' : '저장 공간 ${size(bytes)}가 늘어나요.'}',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: context.dim, fontSize: 15, height: 1.45),
                   ),
                 const Spacer(),
                 FilledButton(
                   onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
-                  child: const Text('계속 정리하기'),
+                  child: const Text('완료'),
                 ),
                 if (m.gallery.canRestore && _restored == null)
-                  TextButton(onPressed: _restore, child: const Text('방금 지운 사진 되돌리기')),
+                  TextButton(onPressed: _restore, child: const Text('되돌리기')),
               ],
             ),
           ),

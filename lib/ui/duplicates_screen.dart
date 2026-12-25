@@ -16,37 +16,37 @@ class DuplicatesScreen extends StatelessWidget {
     final extras = [for (final g in groups) ...g.extras.keys];
     final allMarked = m.marked.containsAll(extras);
     return Scaffold(
-      appBar: AppBar(title: const Text('비슷한 사진')),
+      extendBody: true,
+      appBar: AppBar(
+        title: const Text('비슷한 사진'),
+        actions: [
+          if (extras.isNotEmpty)
+            TextButton(
+              onPressed: () => allMarked ? m.unmark(extras) : m.mark(extras),
+              child: Text(allMarked ? '선택 해제' : '모두 선택'),
+            ),
+          const SizedBox(width: 8),
+        ],
+      ),
       bottomNavigationBar: const MarkBar(),
       body: groups.isEmpty
-          ? const Center(
-              child: Text('비슷한 사진이 없어요', style: TextStyle(color: dim)),
+          ? Center(
+              child: Text('비슷한 사진 없음', style: body.copyWith(color: context.dim)),
             )
-          : ListView.builder(
-              padding: const EdgeInsets.only(bottom: 24),
-              itemCount: groups.length + 1,
-              itemBuilder: (context, i) => i == 0
-                  ? Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            '묶음마다 가장 크고 선명한 한 장을 "남길 사진"으로 골랐어요. 사진을 눌러 바꿀 수 있어요.',
-                            style: TextStyle(color: dim, height: 1.4),
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(46)),
-                            onPressed: () => allMarked ? m.unmark(extras) : m.mark(extras),
-                            child: Text(
-                              allMarked ? '모두 선택 해제' : '남길 사진 빼고 모두 담기 (${count(extras.length)}장)',
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : _Group(groups[i - 1], key: ValueKey(groups[i - 1].keep)),
+          : Builder(
+              builder: (context) => ListView.builder(
+                padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 24),
+                itemCount: groups.length + 1,
+                itemBuilder: (context, i) => i == 0
+                    ? Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 2, 20, 8),
+                        child: Text(
+                          '‘모두 선택’을 누르면 묶음마다 가장 좋은 한 장은 남겨요. 길게 누르면 크게 볼 수 있어요.',
+                          style: note.copyWith(color: context.dim),
+                        ),
+                      )
+                    : _Group(groups[i - 1], key: ValueKey(groups[i - 1].keep)),
+              ),
             ),
     );
   }
@@ -63,52 +63,45 @@ class _Group extends StatelessWidget {
     final keep = m.item(group.keep);
     if (keep == null) return const SizedBox.shrink();
 
-    Widget tile(PhotoItem p, String label, {required bool recommended}) {
-      final marked = m.marked.contains(p.id);
-      return SizedBox(
-        width: 132,
-        child: Column(
-          children: [
-            Container(
-              height: 132,
-              decoration: BoxDecoration(
-                border: Border.all(width: 2, color: recommended && !marked ? ink : line),
-              ),
-              padding: const EdgeInsets.all(3),
-              child: SelectableThumb(
-                item: p,
-                selected: marked,
-                onTap: () => m.toggle(p.id),
-                onOpen: () => PhotoScreen.open(context, p.id),
-              ),
+    Widget tile(PhotoItem p, {required bool best}) => SizedBox(
+      width: 148,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 148,
+            child: PhotoTile(
+              item: p,
+              radius: 12,
+              selecting: true,
+              selected: m.marked.contains(p.id),
+              onTap: () => m.toggle(p.id),
+              onLongPress: () => PhotoScreen.open(context, p.id, group.ids, selecting: true),
             ),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: recommended ? ink : dim,
-              ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            best ? '가장 좋은 사진' : size(m.bytesOf(p.id)),
+            style: note.copyWith(
+              color: best ? context.ink : context.dim,
+              fontWeight: best ? FontWeight.w600 : null,
             ),
-            Text(size(m.bytesOf(p.id)), style: const TextStyle(color: dim, fontSize: 12)),
-          ],
-        ),
-      );
-    }
+          ),
+        ],
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Divider(color: line, height: 1),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 8, 4),
+          padding: const EdgeInsets.fromLTRB(20, 12, 8, 2),
           child: Row(
             children: [
               Expanded(
                 child: Text(
-                  '${keep.createdAt.year}.${keep.createdAt.month}.${keep.createdAt.day}'
-                  ' · ${group.ids.length}장',
+                  '${keep.createdAt.month}월 ${keep.createdAt.day}일 · ${group.ids.length}장',
+                  style: body.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
               TextButton(onPressed: () => m.keep(group.ids), child: const Text('모두 남기기')),
@@ -117,15 +110,14 @@ class _Group extends StatelessWidget {
         ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
           child: Row(
-            spacing: 10,
+            spacing: 8,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              tile(keep, '남길 사진', recommended: true),
-              for (final e in group.extras.entries)
-                if (m.item(e.key) case final p?)
-                  tile(p, '${(e.value * 100).toStringAsFixed(1)}% 일치', recommended: false),
+              tile(keep, best: true),
+              for (final id in group.extras.keys)
+                if (m.item(id) case final p?) tile(p, best: false),
             ],
           ),
         ),

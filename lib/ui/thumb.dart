@@ -52,93 +52,91 @@ class _ThumbState extends State<PhotoThumb> {
         fit: widget.fit,
         gaplessPlayback: true,
       ),
-      AsyncSnapshot(connectionState: ConnectionState.done) => const ColoredBox(
-        color: card,
-        child: Icon(Icons.broken_image_outlined, color: dim),
+      AsyncSnapshot(connectionState: ConnectionState.done) => ColoredBox(
+        color: context.card,
+        child: Icon(Icons.broken_image_outlined, color: context.dim),
       ),
-      _ => const ColoredBox(color: card),
+      _ => ColoredBox(color: context.card),
     },
   );
 }
 
-/// 고를 수 있는 사진 한 칸. 누르면 지울 목록에 넣고 빼며, 오른쪽 위 버튼으로 크게 본다.
-class SelectableThumb extends StatelessWidget {
-  const SelectableThumb({
+/// 사진 한 칸. 고르는 중에는 오른쪽 아래에 동그라미가 생긴다.
+class PhotoTile extends StatelessWidget {
+  const PhotoTile({
     super.key,
     required this.item,
+    required this.selecting,
     required this.selected,
     required this.onTap,
-    required this.onOpen,
+    this.onLongPress,
     this.caption,
+    this.radius = 0,
   });
 
   final PhotoItem item;
-  final bool selected;
+  final bool selecting, selected;
   final VoidCallback onTap;
-  final VoidCallback onOpen;
+  final VoidCallback? onLongPress;
   final String? caption;
+  final double radius;
+
+  static const _onPhoto = TextStyle(
+    color: Colors.white,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    shadows: [Shadow(color: Colors.black87, blurRadius: 4)],
+  );
+
+  String get _length =>
+      '${item.duration.inMinutes}:${'${item.duration.inSeconds % 60}'.padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    selected: selected,
-    label: selected ? '지울 목록에 담긴 사진' : '사진',
+    selected: selecting ? selected : null,
+    label: '${item.isVideo ? '동영상' : '사진'} ${item.createdAt.month}월 ${item.createdAt.day}일',
     child: GestureDetector(
       onTap: onTap,
-      onLongPress: onOpen,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          PhotoThumb(item.id),
-          // 흰 캡처가 배경에 묻히지 않게 한다.
-          DecoratedBox(
-            decoration: BoxDecoration(border: Border.all(color: Colors.black12, width: 0.5)),
-          ),
-          // 색을 쓰지 않고, 고른 사진을 하얗게 가라앉혀 구분한다.
-          if (selected) ColoredBox(color: paper.withValues(alpha: 0.62)),
-          Align(
-            alignment: Alignment.topLeft,
-            child: Container(
-              width: 24,
-              height: 24,
-              margin: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: selected ? ink : Colors.black26,
-                border: Border.all(color: paper, width: 1.5),
-              ),
-              child: selected ? const Icon(Icons.check, color: paper, size: 15) : null,
-            ),
-          ),
-          Align(
-            alignment: Alignment.topRight,
-            child: IconButton(
-              tooltip: '크게 보기',
-              iconSize: 18,
-              color: Colors.white,
-              style: IconButton.styleFrom(
-                backgroundColor: Colors.black38,
-                minimumSize: const Size.square(28),
-                padding: EdgeInsets.zero,
-              ),
-              onPressed: onOpen,
-              icon: const Icon(Icons.open_in_full),
-            ),
-          ),
-          if (caption != null)
-            Align(
-              alignment: Alignment.bottomLeft,
-              child: Container(
-                margin: const EdgeInsets.all(6),
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      onLongPress: onLongPress,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              PhotoThumb(item.id),
+              // 배경과 같은 색의 캡처가 묻히지 않게 한다.
+              DecoratedBox(
                 decoration: BoxDecoration(
-                  color: Colors.black54,
-                  borderRadius: BorderRadius.circular(99),
+                  borderRadius: BorderRadius.circular(radius),
+                  border: Border.all(color: context.ink.withValues(alpha: 0.08), width: 0.5),
                 ),
-                child: Text(caption!, style: const TextStyle(fontSize: 12, color: paper)),
               ),
-            ),
-        ],
+              if (selected) ColoredBox(color: context.paper.withValues(alpha: 0.5)),
+              if (caption != null)
+                Positioned(left: 6, bottom: 5, child: Text(caption!, style: _onPhoto)),
+              if (item.isVideo && !selecting)
+                Positioned(right: 6, bottom: 5, child: Text(_length, style: _onPhoto)),
+              if (selecting)
+                Positioned(
+                  right: 5,
+                  bottom: 5,
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: selected ? Colors.black : Colors.black26,
+                      border: Border.all(color: Colors.white, width: 1.5),
+                    ),
+                    child: selected ? const Icon(Icons.check, color: Colors.white, size: 14) : null,
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     ),
   );

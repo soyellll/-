@@ -2,16 +2,16 @@ import 'dart:typed_data';
 
 /// 사진이 들어갈 폴더.
 enum PhotoCategory {
-  food('음식사진'),
+  food('음식'),
   selfie('셀카'),
   people('인물'),
   pet('동물'),
   travel('여행·풍경'),
-  shopping('물건·위시리스트'),
+  shopping('물건'),
   document('문서·영수증'),
   screenshot('스크린샷'),
   video('동영상'),
-  unsure('애매한 것');
+  unsure('기타');
 
   const PhotoCategory(this.label);
   final String label;

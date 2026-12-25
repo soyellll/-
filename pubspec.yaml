@@ -7,6 +7,8 @@ environment:
   sdk: ^3.14.4
 
 dependencies:
+  cupertino_icons: ^2.0.0
+  cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
   google_mlkit_face_detection: ^1.0.3
@@ -32,8 +34,6 @@ flutter:
   fonts:
     - family: Pretendard
       fonts:
-        - asset: assets/fonts/Pretendard-Light.otf
-          weight: 300
         - asset: assets/fonts/Pretendard-Regular.otf
           weight: 400
         - asset: assets/fonts/Pretendard-SemiBold.otf

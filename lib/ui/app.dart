@@ -45,9 +45,16 @@ class _TidyAppState extends State<TidyApp> {
       title: '사진정리',
       debugShowCheckedModeBanner: false,
       navigatorKey: widget.navigatorKey,
-      // 앱바가 없는 화면에서도 상태 표시줄 글자를 검게 한다.
-      builder: (_, child) => AnnotatedRegion(value: SystemUiOverlayStyle.dark, child: child!),
-      theme: buildTheme(),
+      // 앱바가 없는 화면에서도 상태 표시줄 글자가 보이게 한다.
+      builder: (context, child) => AnnotatedRegion(
+        value: Theme.of(context).brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        child: child!,
+      ),
+      // 휴대폰의 라이트·다크 설정을 따른다.
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
       home: const HomeScreen(),
     ),
   );

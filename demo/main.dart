@@ -1,7 +1,4 @@
-import 'dart:async';
 import 'dart:convert';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,38 +8,25 @@ import 'package:photo_tidy/data/gallery.dart';
 import 'package:photo_tidy/data/store.dart';
 import 'package:photo_tidy/data/tidy_model.dart';
 import 'package:photo_tidy/ui/app.dart';
-import 'package:photo_tidy/ui/scan_art.dart';
 import 'package:photo_tidy/ui/style.dart';
-import 'package:photo_tidy/ui/thumb.dart';
 
 /// 브라우저에서 앱을 만져보는 체험판. 화면·분류 규칙·중복 판정은 앱과 같은 코드이고,
 /// 갤러리와 AI가 읽은 라벨만 미리 준비한 예시다. 빌드: tool/build_demo.sh
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final list = jsonDecode(await rootBundle.loadString('demo/photos.json')) as List;
   final samples = {
     for (final j in list.cast<Map<String, Object?>>()) j['id']! as String: _Sample(j),
   };
 
-  TidyModel? running;
-  // 그림을 고를 때마다 처음 상태로 돌아가, 정리되는 모습을 다시 볼 수 있다.
-  void restart(int style) {
-    running?.stopScan();
-    ThumbCache.clear();
-    artStyle.value = ArtStyle.values[style];
-    final navigator = GlobalKey<NavigatorState>();
-    final model = running = TidyModel(
-      gallery: _DemoGallery(samples, navigator),
-      analyzer: _DemoAnalyzer(samples),
-      store: _MemoryStore(),
-    );
-    runApp(TidyApp(key: UniqueKey(), model: model, navigatorKey: navigator));
-    unawaited(model.start());
-  }
-
-  // 페이지의 번호 버튼이 부른다.
-  globalContext['showArt'] = restart.toJS;
-  restart(0);
+  final navigator = GlobalKey<NavigatorState>();
+  final model = TidyModel(
+    gallery: _DemoGallery(samples, navigator),
+    analyzer: _DemoAnalyzer(samples),
+    store: _MemoryStore(),
+  );
+  runApp(TidyApp(model: model, navigatorKey: navigator));
+  await model.start();
 }
 
 class _Sample {
@@ -125,11 +109,13 @@ class _DemoGallery implements Gallery {
       await showDialog<bool>(
         context: _navigator.currentContext!,
         builder: (context) => AlertDialog(
-          backgroundColor: paper,
-          title: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-          content: const Text('실제 앱에서는 휴대폰이 직접 띄우는 확인 창이에요.', style: TextStyle(color: dim)),
+          backgroundColor: Theme.of(context).bottomSheetTheme.backgroundColor,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          title: Text(text, style: body.copyWith(fontWeight: FontWeight.w600)),
+          content: Text('실제 앱에서는 휴대폰이 띄우는 확인 창이에요.', style: note.copyWith(color: context.dim)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('거부')),
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('취소')),
             TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('허용')),
           ],
         ),

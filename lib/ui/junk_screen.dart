@@ -12,52 +12,67 @@ class JunkScreen extends StatelessWidget {
     final m = ModelScope.of(context);
     final junk = m.junk;
     return Scaffold(
-      appBar: AppBar(title: const Text('지워도 될 것')),
+      extendBody: true,
+      appBar: AppBar(title: const Text('지워도 될 사진')),
       bottomNavigationBar: const MarkBar(),
       body: junk.isEmpty
-          ? const Center(
-              child: Text('확인할 사진이 없어요', style: TextStyle(color: dim)),
+          ? Center(
+              child: Text('확인할 사진 없음', style: body.copyWith(color: context.dim)),
             )
-          : CustomScrollView(
-              slivers: [
-                const SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
-                    child: Text(
-                      '얼굴이 나온 사진, 영수증·계약서, 즐겨찾기는 후보에서 뺐어요. 눈으로 보고 골라 주세요.',
-                      style: TextStyle(color: dim, height: 1.4),
-                    ),
-                  ),
-                ),
-                for (final e in junk.entries) ...[
+          : Builder(
+              builder: (context) => CustomScrollView(
+                slivers: [
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 14, 8, 6),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '${e.key.label} ${count(e.value.length)}',
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                          TextButton(onPressed: () => m.keep(e.value), child: const Text('모두 남기기')),
-                          m.marked.containsAll(e.value)
-                              ? TextButton(
-                                  onPressed: () => m.unmark(e.value),
-                                  child: const Text('선택 해제'),
-                                )
-                              : TextButton(
-                                  onPressed: () => m.mark(e.value),
-                                  child: const Text('모두 담기'),
-                                ),
-                        ],
+                      padding: const EdgeInsets.fromLTRB(20, 2, 20, 4),
+                      child: Text(
+                        '얼굴, 영수증, 즐겨찾기 사진은 넣지 않았어요. 길게 누르면 크게 볼 수 있어요.',
+                        style: note.copyWith(color: context.dim),
                       ),
                     ),
                   ),
-                  PhotoGrid(e.value),
+                  for (final e in junk.entries) ...[
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 16, 8, 4),
+                        // 글자를 키워 좁아지면 버튼이 다음 줄로 내려간다.
+                        child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              '${e.key.label} ${count(e.value.length)}',
+                              style: body.copyWith(fontWeight: FontWeight.w600),
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TextButton(
+                                  onPressed: () => m.keep(e.value),
+                                  child: const Text('남기기'),
+                                ),
+                                m.marked.containsAll(e.value)
+                                    ? TextButton(
+                                        onPressed: () => m.unmark(e.value),
+                                        child: const Text('선택 해제'),
+                                      )
+                                    : TextButton(
+                                        onPressed: () => m.mark(e.value),
+                                        child: const Text('모두 선택'),
+                                      ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    PhotoGrid(e.value, selecting: true),
+                  ],
+                  SliverPadding(
+                    padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 24),
+                  ),
                 ],
-              ],
+              ),
             ),
     );
   }

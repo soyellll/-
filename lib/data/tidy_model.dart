@@ -20,7 +20,9 @@ enum ScanRange {
 class TrashResult {
   const TrashResult(this.ids, this.bytes);
   final Set<String> ids;
-  final int bytes;
+
+  /// 용량을 모르면 null.
+  final int? bytes;
 }
 
 /// 앱 전체 상태. 화면은 이것만 보고 그린다.
@@ -56,10 +58,6 @@ class TidyModel extends ChangeNotifier {
   int scanDone = 0;
   int scanTotal = 0;
 
-  /// 분석이 끝난 사진 id를 하나씩 흘려보낸다(스캔 화면 연출용).
-  final _scanned = StreamController<String>.broadcast();
-  Stream<String> get scanned => _scanned.stream;
-
   // ---- 불러오기 ----
 
   Future<void> start() async {
@@ -94,7 +92,11 @@ class TidyModel extends ChangeNotifier {
     if (access == GalleryAccess.full) {
       final before = _analyses.length;
       _analyses.removeWhere((id, _) => !_byId.containsKey(id));
-      if (_analyses.length != before) await store.rewrite(_analyses.values);
+      if (_analyses.length != before) {
+        // 분석 중에도 삭제·복구를 할 수 있어 파일 쓰기가 겹치지 않게 줄을 세운다.
+        _writes = _writes.then((_) => store.rewrite([..._analyses.values]));
+        await _writes;
+      }
     }
     await _regroup();
   }
@@ -122,6 +124,7 @@ class TidyModel extends ChangeNotifier {
     notifyListeners();
 
     var next = 0;
+    final sinceNotice = Stopwatch()..start();
     final unsaved = <Analysis>[];
     Future<void> flush() async {
       if (unsaved.isEmpty) return;
@@ -140,8 +143,11 @@ class TidyModel extends ChangeNotifier {
           unsaved.add(a);
         }
         scanDone++;
-        _scanned.add(p.id);
-        notifyListeners();
+        // 사진마다 화면을 다시 그리면 느려져서 가끔만 알린다.
+        if (sinceNotice.elapsedMilliseconds >= 200) {
+          sinceNotice.reset();
+          notifyListeners();
+        }
         if (unsaved.length >= 50) await flush();
       }
     }
@@ -188,6 +194,10 @@ class TidyModel extends ChangeNotifier {
   PhotoItem? item(String id) => _byId[id];
   Analysis? analysis(String id) => _analyses[id];
   int bytesOf(String id) => _analyses[id]?.bytes ?? 0;
+
+  /// 아직 분석하지 않아 용량을 모르는 사진이 섞여 있으면 null.
+  int? knownBytes(Iterable<String> ids) =>
+      ids.every(_analyses.containsKey) ? bytesOfAll(ids) : null;
   int bytesOfAll(Iterable<String> ids) => ids.fold(0, (s, id) => s + bytesOf(id));
 
   int get analyzedCount => items.where((p) => _analyses.containsKey(p.id)).length;
@@ -286,7 +296,7 @@ class TidyModel extends ChangeNotifier {
     } finally {
       _asking = false;
     }
-    final result = TrashResult(gone, bytesOfAll(gone));
+    final result = TrashResult(gone, knownBytes(gone));
     if (gone.isNotEmpty) {
       items = [
         for (final p in items)
@@ -321,7 +331,6 @@ class TidyModel extends ChangeNotifier {
 
   @override
   void dispose() {
-    _scanned.close();
     analyzer.close();
     super.dispose();
   }
