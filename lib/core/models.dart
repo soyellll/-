@@ -5,7 +5,7 @@ enum PhotoCategory {
   food('음식사진'),
   selfie('셀카'),
   people('인물'),
-  pet('반려동물'),
+  pet('동물'),
   travel('여행·풍경'),
   shopping('물건·위시리스트'),
   document('문서·영수증'),

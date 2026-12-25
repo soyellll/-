@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,11 @@ Analysis run(PhotoItem p, Signals s) => classify(p, s, bytes: 1000);
 
 void main() {
   group('폴더 분류', () {
+    test('규칙의 라벨은 모두 ML Kit 모델에 실제로 있다', () {
+      final real = File('test/fixtures/mlkit_labels.txt').readAsLinesSync().toSet();
+      expect(labelRules.values.expand((e) => e).toSet().difference(real), isEmpty);
+    });
+
     test('라벨과 얼굴로 폴더를 정한다', () {
       final p = photo('a');
       PhotoCategory c(Signals s) => run(p, s).category;

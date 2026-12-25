@@ -20,7 +20,10 @@ class DeviceAnalyzer implements Analyzer {
 
   final Gallery _gallery;
   final _labeler = ImageLabeler(options: ImageLabelerOptions(confidenceThreshold: 0.5));
-  final _faces = FaceDetector(options: FaceDetectorOptions(minFaceSize: 0.1));
+  // 얼굴 사진은 삭제 후보에서 빼야 하므로 속도보다 놓치지 않는 쪽을 고른다.
+  final _faces = FaceDetector(
+    options: FaceDetectorOptions(minFaceSize: 0.05, performanceMode: FaceDetectorMode.accurate),
+  );
   late final _koreanText = TextRecognizer(script: TextRecognitionScript.korean);
 
   /// ML Kit의 iOS판은 한글을 읽지 못해 Apple Vision을 쓴다(AppDelegate.swift).
@@ -31,7 +34,7 @@ class DeviceAnalyzer implements Analyzer {
 
   @override
   Future<Signals> read(PhotoItem item) async {
-    final small = await _gallery.thumbnail(item.id, 512);
+    final small = await _gallery.thumbnail(item.id, 640);
     if (small == null) return const Signals();
 
     final metrics = compute(computeMetrics, small);

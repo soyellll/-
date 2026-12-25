@@ -124,31 +124,33 @@ class _DoneScreenState extends State<DoneScreen> {
     final n = widget.result.ids.length;
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Spacer(),
-              Text(
-                _restored == null ? '정리 완료' : '${count(_restored!)}장을 되돌렸어요',
-                style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 12),
-              if (_restored == null)
+        child: FillScroll(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Spacer(),
                 Text(
-                  '${count(n)}장, ${size(widget.result.bytes)}를 휴지통으로 보냈어요.\n'
-                  '${ios ? '사진 앱 → 최근 삭제된 항목' : '갤러리 앱 → 휴지통'}을 비워야 저장 공간이 늘어나요.',
-                  style: const TextStyle(color: dim, fontSize: 16, height: 1.5),
+                  _restored == null ? '정리 완료' : '${count(_restored!)}장을 되돌렸어요',
+                  style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
                 ),
-              const Spacer(),
-              FilledButton(
-                onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
-                child: const Text('계속 정리하기'),
-              ),
-              if (m.gallery.canRestore && _restored == null)
-                TextButton(onPressed: _restore, child: const Text('방금 지운 사진 되돌리기')),
-            ],
+                const SizedBox(height: 12),
+                if (_restored == null)
+                  Text(
+                    '${count(n)}장, ${size(widget.result.bytes)}를 휴지통으로 보냈어요.\n'
+                    '${ios ? '사진 앱 → 최근 삭제된 항목' : '갤러리 앱 → 휴지통'}을 비워야 저장 공간이 늘어나요.',
+                    style: const TextStyle(color: dim, fontSize: 16, height: 1.5),
+                  ),
+                const Spacer(),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
+                  child: const Text('계속 정리하기'),
+                ),
+                if (m.gallery.canRestore && _restored == null)
+                  TextButton(onPressed: _restore, child: const Text('방금 지운 사진 되돌리기')),
+              ],
+            ),
           ),
         ),
       ),

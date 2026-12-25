@@ -66,7 +66,10 @@ class ResultView extends StatelessWidget {
                         backgroundColor: panel,
                         isScrollControlled: true,
                         builder: (_) => const SafeArea(
-                          child: Padding(padding: EdgeInsets.all(20), child: RangePicker()),
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.all(20),
+                            child: RangePicker(),
+                          ),
                         ),
                       ),
                       child: const Text('나머지 사진 분석하기'),

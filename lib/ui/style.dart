@@ -69,3 +69,14 @@ String size(int bytes) {
   if (bytes >= 1 << 20) return '${(bytes / (1 << 20)).toStringAsFixed(1)}MB';
   return '${(bytes / 1024).ceil()}KB';
 }
+
+/// 평소에는 화면을 꽉 채우고, 글자를 키워 내용이 넘치면 스크롤된다.
+class FillScroll extends StatelessWidget {
+  const FillScroll({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomScrollView(slivers: [SliverFillRemaining(hasScrollBody: false, child: child)]);
+}

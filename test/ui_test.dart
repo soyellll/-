@@ -195,6 +195,7 @@ void main() {
     t.platformDispatcher.textScaleFactorTestValue = 1.6;
     addTearDown(t.platformDispatcher.clearAllTestValues);
     await settle(t, 3);
+    expect(t.takeException(), isNull, reason: '시작 화면');
     await t.runAsync(() => model.scan(ScanRange.all));
     model.mark(['cat-0']);
     await settle(t);

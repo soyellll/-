@@ -60,18 +60,20 @@ class _Message extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 12),
-            Text(body, style: const TextStyle(color: dim, fontSize: 16, height: 1.5)),
-            const SizedBox(height: 28),
-            action,
-          ],
+      child: FillScroll(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 12),
+              Text(body, style: const TextStyle(color: dim, fontSize: 16, height: 1.5)),
+              const SizedBox(height: 28),
+              action,
+            ],
+          ),
         ),
       ),
     ),
@@ -86,22 +88,24 @@ class _Start extends StatelessWidget {
     final m = ModelScope.of(context);
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            const SizedBox(height: 40),
-            Text(
-              '${count(m.items.length)}장',
-              style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800),
-            ),
-            const Text('갤러리에 있는 사진과 동영상', style: TextStyle(color: dim)),
-            Expanded(
-              child: Swarm(
-                ids: const Stream.empty(),
-                seedIds: [for (final p in m.items.take(240)) p.id],
+        child: FillScroll(
+          child: Column(
+            children: [
+              const SizedBox(height: 40),
+              Text(
+                '${count(m.items.length)}장',
+                style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800),
               ),
-            ),
-            const Padding(padding: EdgeInsets.fromLTRB(20, 0, 20, 20), child: RangePicker()),
-          ],
+              const Text('갤러리에 있는 사진과 동영상', style: TextStyle(color: dim)),
+              Expanded(
+                child: Swarm(
+                  ids: const Stream.empty(),
+                  seedIds: [for (final p in m.items.take(240)) p.id],
+                ),
+              ),
+              const Padding(padding: EdgeInsets.fromLTRB(20, 0, 20, 20), child: RangePicker()),
+            ],
+          ),
         ),
       ),
     );
@@ -132,17 +136,33 @@ class _RangePickerState extends State<RangePicker> {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final r in ScanRange.values)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            onTap: () => setState(() => _range = r),
-            leading: Icon(
-              r == _range ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: r == _range ? Colors.white : dim,
-            ),
-            title: Text(r.label, style: const TextStyle(fontWeight: FontWeight.w600)),
-            trailing: Text(
-              m.pendingIn(r) == 0 ? '분석 완료' : '${count(m.pendingIn(r))}장 분석',
-              style: const TextStyle(color: dim),
+          Semantics(
+            inMutuallyExclusiveGroup: true,
+            checked: r == _range,
+            child: InkWell(
+              onTap: () => setState(() => _range = r),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Row(
+                  children: [
+                    Icon(
+                      r == _range ? Icons.radio_button_checked : Icons.radio_button_off,
+                      color: r == _range ? Colors.white : dim,
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        r.label,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    Text(
+                      m.pendingIn(r) == 0 ? '분석 완료' : '${count(m.pendingIn(r))}장 분석',
+                      style: const TextStyle(color: dim),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         const SizedBox(height: 8),

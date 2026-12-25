@@ -47,30 +47,32 @@ class _ScanScreenState extends State<ScanScreen> {
       },
       child: Scaffold(
         body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 40),
-              Text(
-                '${count(m.scanDone)}장',
-                style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800),
-              ),
-              Text('사진 읽는 중 · 전체 ${count(m.scanTotal)}장', style: const TextStyle(color: dim)),
-              Expanded(child: Swarm(ids: m.scanned)),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                child: Column(
-                  children: [
-                    LinearProgressIndicator(value: progress, minHeight: 3, backgroundColor: line),
-                    const SizedBox(height: 14),
-                    const Text(
-                      '앱을 켜 둔 상태에서 진행돼요. 멈춰도 여기까지는 저장돼요.',
-                      style: TextStyle(color: dim, fontSize: 13),
-                    ),
-                    TextButton(onPressed: m.stopScan, child: const Text('여기까지만 하기')),
-                  ],
+          child: FillScroll(
+            child: Column(
+              children: [
+                const SizedBox(height: 40),
+                Text(
+                  '${count(m.scanDone)}장',
+                  style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800),
                 ),
-              ),
-            ],
+                Text('사진 읽는 중 · 전체 ${count(m.scanTotal)}장', style: const TextStyle(color: dim)),
+                Expanded(child: Swarm(ids: m.scanned)),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  child: Column(
+                    children: [
+                      LinearProgressIndicator(value: progress, minHeight: 3, backgroundColor: line),
+                      const SizedBox(height: 14),
+                      const Text(
+                        '앱을 켜 둔 상태에서 진행돼요. 멈춰도 여기까지는 저장돼요.',
+                        style: TextStyle(color: dim, fontSize: 13),
+                      ),
+                      TextButton(onPressed: m.stopScan, child: const Text('여기까지만 하기')),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
