@@ -5,7 +5,7 @@ import '../data/tidy_model.dart';
 import 'result_view.dart';
 import 'scan_screen.dart';
 import 'style.dart';
-import 'dot_disk.dart';
+import 'scan_art.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -99,7 +99,7 @@ class _Start extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: DotDisk(
+                  child: ScanArt(
                     ids: const Stream.empty(),
                     seedIds: [for (final p in m.items.take(60)) p.id],
                   ),
@@ -189,7 +189,7 @@ class _RangePickerState extends State<RangePicker> {
         ),
         const SizedBox(height: 10),
         const Text(
-          '분석만 하고 아무것도 지우지 않아요. 사진은 기기 밖으로 나가지 않아요.',
+          '분석만 하고 아무것도 지우지 않아요.\n사진은 기기 밖으로 나가지 않아요.',
           textAlign: TextAlign.center,
           style: TextStyle(color: dim, fontSize: 13),
         ),

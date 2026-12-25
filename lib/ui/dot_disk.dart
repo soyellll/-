@@ -115,6 +115,14 @@ class _DotDiskState extends State<DotDisk> with SingleTickerProviderStateMixin {
         Paint()..filterQuality = FilterQuality.medium,
       );
       canvas.restore();
+      // 흰 캡처도 둥근 모양이 보이게 한다.
+      canvas.drawOval(
+        _slotRect(slot).deflate(2),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..color = const Color(0x22000000),
+      );
       _born[slot] = _time.value;
       image.dispose();
     }

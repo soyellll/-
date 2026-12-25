@@ -5,7 +5,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../data/tidy_model.dart';
 import 'style.dart';
-import 'dot_disk.dart';
+import 'scan_art.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key, required this.range});
@@ -58,7 +58,7 @@ class _ScanScreenState extends State<ScanScreen> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(24),
-                    child: DotDisk(ids: m.scanned),
+                    child: ScanArt(ids: m.scanned),
                   ),
                 ),
                 Padding(

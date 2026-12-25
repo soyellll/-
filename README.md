@@ -46,3 +46,15 @@ flutter test                 # 분류·중복·삭제 흐름
 | `ios/Runner/AppDelegate.swift` | iOS 한글 글자 인식 |
 
 `test/fixtures`의 사진은 scikit-image 예제 데이터에서 만들었고, 캡처·영수증은 가짜로 그린 것이다.
+
+## 웹 체험판
+
+예시 사진으로 앱 화면을 브라우저에서 눌러볼 수 있다. 결과는 `build/web`에 생기고, 예시 사진은 휴대폰 앱에 들어가지 않는다.
+
+```bash
+pip download --no-deps -d wheels scikit-image scikit-learn
+tool/build_demo.sh wheels/scikit_image-*.whl wheels/scikit_learn-*.whl
+```
+
+정리 중에 보이는 그림은 `lib/ui/scan_art.dart`의 `artStyle` 기본값으로 정한다(`dots`, `shelves`, `album`, `wall`).
+글꼴은 Pretendard(SIL OFL 1.1, `assets/fonts/LICENSE.txt`).

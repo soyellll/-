@@ -9,6 +9,7 @@ import 'package:photo_tidy/core/models.dart';
 import 'package:photo_tidy/data/gallery.dart';
 import 'package:photo_tidy/data/store.dart';
 import 'package:photo_tidy/data/tidy_model.dart';
+import 'package:photo_tidy/ui/scan_art.dart';
 import 'package:photo_tidy/ui/app.dart';
 import 'package:photo_tidy/ui/photo_screen.dart';
 import 'package:photo_tidy/ui/thumb.dart';
@@ -183,6 +184,25 @@ void main() {
     await tap(t, find.text('문서·영수증').last);
     expect(model.categoryOf('otp-0'), PhotoCategory.document);
   });
+
+  for (final style in ArtStyle.values) {
+    testWidgets('정리 그림 ${style.name}: 큰 글자·작은 화면에서도 끝까지 진행된다', (t) async {
+      artStyle.value = style;
+      addTearDown(() => artStyle.value = ArtStyle.dots);
+      await launch(t);
+      await settle(t, 6);
+      await shot(t, 'art_${style.name}_1');
+      await t.tap(find.text('정리 시작'));
+      await settle(t, 8);
+      await shot(t, 'art_${style.name}_2');
+      t.view.physicalSize = const Size(640, 1136);
+      t.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(t.platformDispatcher.clearAllTestValues);
+      await settle(t, 60);
+      expect(t.takeException(), isNull);
+      expect(find.text('16장을 나눴어요'), findsOneWidget);
+    });
+  }
 
   testWidgets('권한을 거절하면 설정으로 안내한다', (t) async {
     gallery.access = GalleryAccess.denied;
