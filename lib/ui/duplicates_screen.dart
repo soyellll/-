@@ -72,10 +72,7 @@ class _Group extends StatelessWidget {
             Container(
               height: 132,
               decoration: BoxDecoration(
-                border: Border.all(
-                  width: 2,
-                  color: marked ? red : (recommended ? Colors.white : line),
-                ),
+                border: Border.all(width: 2, color: recommended && !marked ? ink : line),
               ),
               padding: const EdgeInsets.all(3),
               child: SelectableThumb(
@@ -91,7 +88,7 @@ class _Group extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: recommended ? Colors.white : red,
+                color: recommended ? ink : dim,
               ),
             ),
             Text(size(m.bytesOf(p.id)), style: const TextStyle(color: dim, fontSize: 12)),

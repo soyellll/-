@@ -196,6 +196,8 @@ final _place = RegExp(
 );
 final _chatTime = RegExp(r'(오전|오후)\s*\d{1,2}:\d{2}|\d{1,2}:\d{2}\s*(AM|PM)', caseSensitive: false);
 
+final _anyTime = RegExp(r'\d{1,2}:\d{2}');
+
 /// 흔들림 판정 기준. test/metrics_test.dart 에서 실제 사진으로 확인한다.
 const blurryBelow = 25.0;
 
@@ -220,7 +222,8 @@ ShotKind classifyShot(String text) {
   if (_delivery.hasMatch(text) && !shopping) return ShotKind.delivery;
   if (_place.hasMatch(text)) return ShotKind.place;
   if (shopping) return ShotKind.shopping;
-  if (_chatTime.allMatches(text).length >= 2) return ShotKind.chat;
+  // 글자 인식이 '오후'를 놓치기도 해서, 하나만 온전하면 나머지는 시각만 본다.
+  if (_chatTime.hasMatch(text) && _anyTime.allMatches(text).length >= 2) return ShotKind.chat;
   return ShotKind.other;
 }
 

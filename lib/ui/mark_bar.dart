@@ -11,32 +11,36 @@ class MarkBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = ModelScope.of(context);
     if (m.marked.isEmpty) return const SizedBox.shrink();
-    return Material(
-      color: panel,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 10, 12, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '지울 목록 ${count(m.marked.length)}장 · ${size(m.bytesOfAll(m.marked))}',
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: Material(
+          color: ink,
+          borderRadius: BorderRadius.circular(32),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 8, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${count(m.marked.length)}장 · ${size(m.bytesOfAll(m.marked))}',
+                    style: const TextStyle(color: paper, fontWeight: FontWeight.w600),
+                  ),
                 ),
-              ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: red,
-                  foregroundColor: ink,
-                  minimumSize: const Size(0, 44),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: paper,
+                    foregroundColor: ink,
+                    minimumSize: const Size(0, 48),
+                  ),
+                  onPressed: () =>
+                      Navigator.of(context)
+                          .push(MaterialPageRoute<void>(builder: (_) => const ReviewScreen())),
+                  child: const Text('확인하고 지우기'),
                 ),
-                onPressed: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => const ReviewScreen())),
-                child: const Text('확인하고 지우기'),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -8,10 +8,10 @@ import 'package:flutter/scheduler.dart';
 
 import 'style.dart';
 
-/// 분석이 끝난 사진이 한 장씩 나타나 넓은 원반처럼 천천히 도는 화면.
-/// 썸네일을 이미지 한 장(아틀라스)에 모아 한 번에 그려 수백 장도 가볍다.
-class Swarm extends StatefulWidget {
-  const Swarm({super.key, required this.ids, this.seedIds = const []});
+/// 점으로 채운 원판. 사진을 읽을 때마다 점 하나가 그 사진으로 바뀐다.
+/// 썸네일을 이미지 한 장(아틀라스)에 모아 한 번에 그려 가볍다.
+class DotDisk extends StatefulWidget {
+  const DotDisk({super.key, required this.ids, this.seedIds = const []});
 
   /// 새로 나타날 사진.
   final Stream<String> ids;
@@ -20,12 +20,19 @@ class Swarm extends StatefulWidget {
   final List<String> seedIds;
 
   @override
-  State<Swarm> createState() => _SwarmState();
+  State<DotDisk> createState() => _DotDiskState();
 }
 
-class _SwarmState extends State<Swarm> with SingleTickerProviderStateMixin {
-  static const _cols = 32, _rows = 20, _cell = 40;
-  static const _capacity = _cols * _rows;
+class _DotDiskState extends State<DotDisk> with SingleTickerProviderStateMixin {
+  static const _cols = 13, _cell = 64;
+
+  /// 가운데 1개 + 안쪽부터 6, 12, 18 … 42개인 고리 일곱 겹.
+  static const _rings = 7;
+  static const _capacity = 1 + 3 * _rings * (_rings + 1);
+  static const _rows = _capacity ~/ _cols;
+
+  /// 사진이 한쪽부터 차지 않고 원판 곳곳에 흩어지게 하는 순서.
+  static final _order = List.generate(_capacity, (i) => i)..shuffle(Random(7));
 
   late final Ticker _ticker;
   final _time = ValueNotifier<double>(0);
@@ -54,12 +61,12 @@ class _SwarmState extends State<Swarm> with SingleTickerProviderStateMixin {
     _busy = true;
     try {
       while (_waiting.isNotEmpty && mounted) {
-        final n = min(16, _waiting.length);
+        final n = min(6, _waiting.length);
         final batch = _waiting.sublist(0, n);
         _waiting.removeRange(0, n);
         final model = ModelScope.read(context);
         final images = [
-          for (final i in await Future.wait(batch.map((id) => _decode(model.thumbnail(id, 80)))))
+          for (final i in await Future.wait(batch.map((id) => _decode(model.thumbnail(id, 96)))))
             ?i,
         ];
         if (!mounted) {
@@ -93,8 +100,10 @@ class _SwarmState extends State<Swarm> with SingleTickerProviderStateMixin {
     final canvas = Canvas(recorder);
     if (_atlas case final old?) canvas.drawImage(old, Offset.zero, Paint());
     for (final image in images) {
-      final slot = _next++ % _capacity;
+      final slot = _order[_next++ % _capacity];
       final side = min(image.width, image.height).toDouble();
+      canvas.save();
+      canvas.clipPath(Path()..addOval(_slotRect(slot).deflate(1)));
       canvas.drawImageRect(
         image,
         Rect.fromCenter(
@@ -105,6 +114,7 @@ class _SwarmState extends State<Swarm> with SingleTickerProviderStateMixin {
         _slotRect(slot),
         Paint()..filterQuality = FilterQuality.medium,
       );
+      canvas.restore();
       _born[slot] = _time.value;
       image.dispose();
     }
@@ -135,12 +145,12 @@ class _SwarmState extends State<Swarm> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => RepaintBoundary(
-    child: CustomPaint(size: Size.infinite, painter: _SwarmPainter(_atlas, _born, _time)),
+    child: CustomPaint(size: Size.infinite, painter: _DotDiskPainter(_atlas, _born, _time)),
   );
 }
 
-class _SwarmPainter extends CustomPainter {
-  _SwarmPainter(this.atlas, this.born, this.time) : super(repaint: time);
+class _DotDiskPainter extends CustomPainter {
+  _DotDiskPainter(this.atlas, this.born, this.time) : super(repaint: time);
 
   final ui.Image? atlas;
   final Float64List born;
@@ -148,56 +158,55 @@ class _SwarmPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final image = atlas;
-    if (image == null) return;
     final t = time.value;
-    final dots = <(double, int, double, double, double, double)>[];
-    final alive = born.where((b) => b >= 0).length;
-    // 사진이 적으면 원반을 좁은 범위로 채우되 조각을 키운다.
-    final spread = max(40, alive);
-    final zoom = 1 + 1.6 * (1 - alive / born.length);
-    for (var i = 0; i < born.length; i++) {
-      if (born[i] < 0) continue;
-      // 황금각으로 고르게 흩뿌린다.
-      final radius = sqrt((i + 0.5) / spread);
-      final angle = i * 2.39996 + t * 0.12;
-      final x = cos(angle) * radius, depth = sin(angle) * radius;
-      final near = (depth + 1) / 2;
-      final appear = Curves.easeOutCubic.transform(((t - born[i]) / 0.9).clamp(0, 1));
-      dots.add((
-        depth,
-        i,
-        size.width / 2 + x * size.width * 0.56,
-        size.height * 0.5 +
-            depth * size.height * 0.36 +
-            sin(i * 1.7 + t * 0.6) * 5 -
-            (1 - appear) * 60,
-        (0.22 + near * 0.42) * zoom * (0.4 + 0.6 * appear),
-        (0.25 + near * 0.75) * appear,
-      ));
-    }
-    dots.sort((a, b) => a.$1.compareTo(b.$1));
-    canvas.drawAtlas(
-      image,
-      [
-        for (final d in dots)
+    final center = size.center(Offset.zero);
+    final gap = min(size.width, size.height) / 2 / (_DotDiskState._rings + 0.6);
+    if (gap <= 0) return;
+    final dots = Paint()..color = ink;
+    final transforms = <RSTransform>[];
+    final sources = <Rect>[];
+    final colors = <Color>[];
+    var slot = 0;
+    for (var ring = 0; ring <= _DotDiskState._rings; ring++) {
+      final n = ring == 0 ? 1 : ring * 6;
+      // 고리마다 번갈아 아주 천천히 돈다.
+      final turn = (ring.isEven ? 1 : -1) * t * 0.05;
+      for (var k = 0; k < n; k++, slot++) {
+        final angle = k / n * 2 * pi + turn;
+        final at = center + Offset(cos(angle), sin(angle)) * (ring * gap);
+        final age = born[slot] < 0
+            ? 0.0
+            : Curves.easeOutBack.transform(((t - born[slot]) / 0.6).clamp(0, 1));
+        if (age <= 0 || atlas == null) {
+          canvas.drawCircle(at, 1.4, dots);
+          continue;
+        }
+        transforms.add(
           RSTransform.fromComponents(
             rotation: 0,
-            scale: d.$5,
-            anchorX: 20,
-            anchorY: 20,
-            translateX: d.$3,
-            translateY: d.$4,
+            scale: age * gap * 0.9 / _DotDiskState._cell,
+            anchorX: _DotDiskState._cell / 2,
+            anchorY: _DotDiskState._cell / 2,
+            translateX: at.dx,
+            translateY: at.dy,
           ),
-      ],
-      [for (final d in dots) _SwarmState._slotRect(d.$2)],
-      [for (final d in dots) Color.fromRGBO(255, 255, 255, d.$6)],
+        );
+        sources.add(_DotDiskState._slotRect(slot));
+        colors.add(const Color(0xFFFFFFFF));
+      }
+    }
+    if (transforms.isEmpty) return;
+    canvas.drawAtlas(
+      atlas!,
+      transforms,
+      sources,
+      colors,
       BlendMode.modulate,
       null,
-      Paint()..filterQuality = FilterQuality.low,
+      Paint()..filterQuality = FilterQuality.medium,
     );
   }
 
   @override
-  bool shouldRepaint(_SwarmPainter old) => old.atlas != atlas;
+  bool shouldRepaint(_DotDiskPainter old) => old.atlas != atlas;
 }

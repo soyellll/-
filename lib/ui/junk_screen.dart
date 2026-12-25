@@ -48,7 +48,6 @@ class JunkScreen extends StatelessWidget {
                                   child: const Text('선택 해제'),
                                 )
                               : TextButton(
-                                  style: TextButton.styleFrom(foregroundColor: red),
                                   onPressed: () => m.mark(e.value),
                                   child: const Text('모두 담기'),
                                 ),

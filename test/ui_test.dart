@@ -15,7 +15,7 @@ import 'package:photo_tidy/ui/thumb.dart';
 
 import 'fakes.dart';
 
-/// 화면을 PNG로 남기려면: SHOTS=폴더 FONT=한글폰트 ICONS=MaterialIcons flutter test test/ui_test.dart
+/// 화면을 PNG로 남기려면: SHOTS=폴더 ICONS=MaterialIcons flutter test test/ui_test.dart
 final _shots = Platform.environment['SHOTS'];
 
 void main() {
@@ -30,7 +30,9 @@ void main() {
       await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)))).load();
     }
 
-    await font('Shot', Platform.environment['FONT']);
+    for (final w in ['Light', 'Regular', 'SemiBold', 'Bold']) {
+      await font('Pretendard', 'assets/fonts/Pretendard-$w.otf');
+    }
     await font('MaterialIcons', Platform.environment['ICONS']);
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockDecodedMessageHandler<Object?>(
@@ -102,7 +104,7 @@ void main() {
     t.view.physicalSize = const Size(780, 1688);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
-    await t.pumpWidget(TidyApp(model: model, fontFamily: _shots == null ? null : 'Shot'));
+    await t.pumpWidget(TidyApp(model: model));
     await t.runAsync(model.start);
     await settle(t);
   }

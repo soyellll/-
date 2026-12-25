@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/gallery.dart';
@@ -6,10 +7,10 @@ import 'home_screen.dart';
 import 'style.dart';
 
 class TidyApp extends StatefulWidget {
-  const TidyApp({super.key, required this.model, this.fontFamily});
+  const TidyApp({super.key, required this.model, this.navigatorKey});
 
   final TidyModel model;
-  final String? fontFamily;
+  final GlobalKey<NavigatorState>? navigatorKey;
 
   @override
   State<TidyApp> createState() => _TidyAppState();
@@ -43,7 +44,10 @@ class _TidyAppState extends State<TidyApp> {
     child: MaterialApp(
       title: '사진정리',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(widget.fontFamily),
+      navigatorKey: widget.navigatorKey,
+      // 앱바가 없는 화면에서도 상태 표시줄 글자를 검게 한다.
+      builder: (_, child) => AnnotatedRegion(value: SystemUiOverlayStyle.dark, child: child!),
+      theme: buildTheme(),
       home: const HomeScreen(),
     ),
   );

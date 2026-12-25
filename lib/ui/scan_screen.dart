@@ -5,7 +5,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../data/tidy_model.dart';
 import 'style.dart';
-import 'swarm.dart';
+import 'dot_disk.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key, required this.range});
@@ -49,16 +49,33 @@ class _ScanScreenState extends State<ScanScreen> {
         body: SafeArea(
           child: FillScroll(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 40),
-                Text(
-                  '${count(m.scanDone)}장',
-                  style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(24, 28, 24, 0),
+                  child: Text('사진 읽는 중', style: heading),
                 ),
-                Text('사진 읽는 중 · 전체 ${count(m.scanTotal)}장', style: const TextStyle(color: dim)),
-                Expanded(child: Swarm(ids: m.scanned)),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: DotDisk(ids: m.scanned),
+                  ),
+                ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${(progress * 100).floor()}%', style: figure),
+                      Text(
+                        '전체 ${count(m.scanTotal)}장 중 ${count(m.scanDone)}장',
+                        style: const TextStyle(color: dim),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 20, 20),
                   child: Column(
                     children: [
                       LinearProgressIndicator(value: progress, minHeight: 3, backgroundColor: line),

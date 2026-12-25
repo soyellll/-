@@ -72,7 +72,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     const SizedBox(height: 10),
                     Text(
                       '비슷한 사진 ${count(whole)}묶음은 한 장도 남지 않아요. 확인해 주세요.',
-                      style: const TextStyle(color: red, fontWeight: FontWeight.w700),
+                      style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ],
@@ -85,7 +85,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 10, 20, 16),
         child: FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: red, foregroundColor: ink),
           onPressed: n == 0 || _busy ? null : _trash,
           child: Text(n == 0 ? '선택한 사진이 없어요' : '${count(n)}장 갤러리에서 지우기'),
         ),
@@ -133,7 +132,11 @@ class _DoneScreenState extends State<DoneScreen> {
                 const Spacer(),
                 Text(
                   _restored == null ? '정리 완료' : '${count(_restored!)}장을 되돌렸어요',
-                  style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                    fontSize: 40,
+                    fontWeight: FontWeight.w300,
+                    letterSpacing: -1,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 if (_restored == null)

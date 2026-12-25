@@ -53,10 +53,10 @@ class _ThumbState extends State<PhotoThumb> {
         gaplessPlayback: true,
       ),
       AsyncSnapshot(connectionState: ConnectionState.done) => const ColoredBox(
-        color: panel,
+        color: card,
         child: Icon(Icons.broken_image_outlined, color: dim),
       ),
-      _ => const ColoredBox(color: panel),
+      _ => const ColoredBox(color: card),
     },
   );
 }
@@ -90,24 +90,26 @@ class SelectableThumb extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           PhotoThumb(item.id),
-          if (selected)
-            DecoratedBox(
+          // 흰 캡처가 배경에 묻히지 않게 한다.
+          DecoratedBox(
+            decoration: BoxDecoration(border: Border.all(color: Colors.black12, width: 0.5)),
+          ),
+          // 색을 쓰지 않고, 고른 사진을 하얗게 가라앉혀 구분한다.
+          if (selected) ColoredBox(color: paper.withValues(alpha: 0.62)),
+          Align(
+            alignment: Alignment.topLeft,
+            child: Container(
+              width: 24,
+              height: 24,
+              margin: const EdgeInsets.all(7),
               decoration: BoxDecoration(
-                color: red.withValues(alpha: 0.28),
-                border: Border.all(color: red, width: 3),
+                shape: BoxShape.circle,
+                color: selected ? ink : Colors.black26,
+                border: Border.all(color: paper, width: 1.5),
               ),
+              child: selected ? const Icon(Icons.check, color: paper, size: 15) : null,
             ),
-          if (selected)
-            const Align(
-              alignment: Alignment.topLeft,
-              child: Padding(
-                padding: EdgeInsets.all(6),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                  child: Icon(Icons.check_circle, color: red, size: 24),
-                ),
-              ),
-            ),
+          ),
           Align(
             alignment: Alignment.topRight,
             child: IconButton(
@@ -127,10 +129,13 @@ class SelectableThumb extends StatelessWidget {
             Align(
               alignment: Alignment.bottomLeft,
               child: Container(
-                margin: const EdgeInsets.all(4),
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                color: Colors.black54,
-                child: Text(caption!, style: const TextStyle(fontSize: 11)),
+                margin: const EdgeInsets.all(6),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(caption!, style: const TextStyle(fontSize: 12, color: paper)),
               ),
             ),
         ],

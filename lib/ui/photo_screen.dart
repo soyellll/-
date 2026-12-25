@@ -18,7 +18,7 @@ class PhotoScreen extends StatelessWidget {
     final now = m.categoryOf(id);
     final to = await showModalBottomSheet<PhotoCategory>(
       context: context,
-      backgroundColor: panel,
+      backgroundColor: paper,
       isScrollControlled: true,
       builder: (context) => SafeArea(
         child: SingleChildScrollView(
@@ -89,9 +89,6 @@ class PhotoScreen extends StatelessWidget {
                     ),
                   Expanded(
                     child: FilledButton(
-                      style: marked
-                          ? null
-                          : FilledButton.styleFrom(backgroundColor: red, foregroundColor: ink),
                       onPressed: () => m.toggle(id),
                       child: Text(marked ? '목록에서 빼기' : '지울 목록에 담기'),
                     ),

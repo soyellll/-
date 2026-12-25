@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -19,12 +20,13 @@ class ResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = ModelScope.of(context);
-    final categories = m.categories.entries.toList()
+    final folders = m.categories.entries.toList()
       ..sort((a, b) => b.value.length.compareTo(a.value.length));
-    final biggest = categories.isEmpty ? 1 : categories.first.value.length;
-    final duplicates = m.duplicates;
-    final extras = [for (final g in duplicates) ...g.extras.keys];
+    final groups = m.duplicates;
+    final extras = [for (final g in groups) ...g.extras.keys];
     final junk = m.junk.values.expand((e) => e).toList();
+    // 비슷한 사진이면서 흔들린 사진을 두 번 세지 않는다.
+    final candidates = {...extras, ...junk};
     final pending = m.pendingIn(ScanRange.all);
 
     void open(Widget screen) =>
@@ -37,84 +39,87 @@ class ResultView extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 28, 20, 8),
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
               sliver: SliverList.list(
                 children: [
-                  Text(
-                    '${count(m.analyzedCount)}장을 나눴어요',
-                    style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+                  Text('${count(m.analyzedCount)}장을 나눴어요', style: heading),
+                  const SizedBox(height: 36),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(size(m.bytesOfAll(candidates)), style: figure),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    pending == 0 ? '갤러리 전체를 분석했어요' : '아직 분석하지 않은 사진 ${count(pending)}장',
+                    candidates.isEmpty
+                        ? '비울 만한 사진이 없어요'
+                        : '비울 수 있어요 · 사진 ${count(candidates.length)}장',
                     style: const TextStyle(color: dim),
                   ),
-                  if (m.access == GalleryAccess.limited) ...[
-                    const SizedBox(height: 14),
-                    _Notice(
-                      text: '허용한 일부 사진만 보여요. 전체를 정리하려면 "모두 허용"으로 바꿔 주세요.',
-                      action: '설정',
-                      onTap: m.gallery.openSettings,
+                  const SizedBox(height: 24),
+                  IntrinsicHeight(
+                    child: Row(
+                      spacing: 10,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _Card(
+                            label: '비슷한 사진',
+                            value: '${count(extras.length)}장',
+                            note: '${count(groups.length)}묶음',
+                            onTap: extras.isEmpty ? null : () => open(const DuplicatesScreen()),
+                          ),
+                        ),
+                        Expanded(
+                          child: _Card(
+                            label: '지워도 될 것',
+                            value: '${count(junk.length)}장',
+                            note: '흔들림·지난 캡처',
+                            onTap: junk.isEmpty ? null : () => open(const JunkScreen()),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                   if (pending > 0) ...[
-                    const SizedBox(height: 14),
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(46)),
-                      onPressed: () => showModalBottomSheet<void>(
+                    const SizedBox(height: 10),
+                    _Card(
+                      label: '아직 분석하지 않은 사진',
+                      value: '${count(pending)}장',
+                      note: '이어서 분석하기',
+                      onTap: () => showModalBottomSheet<void>(
                         context: context,
-                        backgroundColor: panel,
+                        backgroundColor: paper,
                         isScrollControlled: true,
                         builder: (_) => const SafeArea(
                           child: SingleChildScrollView(
-                            padding: EdgeInsets.all(20),
+                            padding: EdgeInsets.all(24),
                             child: RangePicker(),
                           ),
                         ),
                       ),
-                      child: const Text('나머지 사진 분석하기'),
                     ),
                   ],
-                  const SizedBox(height: 22),
-                  _CleanRow(
-                    title: '비슷한 사진',
-                    detail: extras.isEmpty
-                        ? '비슷한 사진이 없어요'
-                        : '${count(duplicates.length)}묶음 · 한 장씩만 남기면 ${size(m.bytesOfAll(extras))}',
-                    n: extras.length,
-                    onTap: extras.isEmpty ? null : () => open(const DuplicatesScreen()),
-                  ),
-                  const Divider(color: line, height: 1),
-                  _CleanRow(
-                    title: '지워도 될 것',
-                    detail: junk.isEmpty
-                        ? '골라낸 사진이 없어요'
-                        : '흔들림·빈 화면·지난 인증번호 · ${size(m.bytesOfAll(junk))}',
-                    n: junk.length,
-                    onTap: junk.isEmpty ? null : () => open(const JunkScreen()),
-                  ),
-                  const SizedBox(height: 26),
+                  if (m.access == GalleryAccess.limited) ...[
+                    const SizedBox(height: 10),
+                    _Card(
+                      label: '허용한 일부 사진만 보여요',
+                      value: '모두 허용하기',
+                      note: '설정 열기',
+                      onTap: m.gallery.openSettings,
+                    ),
+                  ],
+                  const SizedBox(height: 44),
                 ],
               ),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-              sliver: SliverGrid.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 26,
-                  crossAxisSpacing: 18,
-                  mainAxisExtent: 172 + MediaQuery.textScalerOf(context).scale(44) - 44,
-                ),
-                itemCount: categories.length,
-                itemBuilder: (_, i) => _Pile(
-                  category: categories[i].key,
-                  ids: categories[i].value,
-                  share: categories[i].value.length / biggest,
-                  cols: biggest > 24 ? 8 : 4,
-                  bytes: m.bytesOfAll(categories[i].value),
-                  onTap: () => open(CategoryScreen(categories[i].key)),
-                ),
+            SliverList.builder(
+              itemCount: folders.length,
+              itemBuilder: (_, i) => _Folder(
+                category: folders[i].key,
+                ids: folders[i].value,
+                bytes: m.bytesOfAll(folders[i].value),
+                onTap: () => open(CategoryScreen(folders[i].key)),
               ),
             ),
           ],
@@ -124,89 +129,72 @@ class ResultView extends StatelessWidget {
   }
 }
 
-class _Notice extends StatelessWidget {
-  const _Notice({required this.text, required this.action, required this.onTap});
+class _Card extends StatelessWidget {
+  const _Card({required this.label, required this.value, required this.note, required this.onTap});
 
-  final String text, action;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-    decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(12)),
-    child: Row(
-      children: [
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 13, height: 1.4))),
-        TextButton(onPressed: onTap, child: Text(action)),
-      ],
-    ),
-  );
-}
-
-class _CleanRow extends StatelessWidget {
-  const _CleanRow({
-    required this.title,
-    required this.detail,
-    required this.n,
-    required this.onTap,
-  });
-
-  final String title, detail;
-  final int n;
+  final String label, value, note;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: const EdgeInsets.symmetric(vertical: 4),
-    onTap: onTap,
-    title: Text(
-      title,
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.w700,
-        color: n > 0 ? red : Colors.white,
+  Widget build(BuildContext context) => Material(
+    color: card,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+      side: const BorderSide(color: line),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(label, style: const TextStyle(fontSize: 14, color: dim)),
+                ),
+                if (onTap != null) const Icon(Icons.arrow_outward, size: 16),
+              ],
+            ),
+            const SizedBox(height: 22),
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.w600,
+                color: onTap == null ? dim : ink,
+              ),
+            ),
+            Text(note, style: const TextStyle(fontSize: 13, color: dim)),
+          ],
+        ),
       ),
     ),
-    subtitle: Text(detail, style: const TextStyle(color: dim)),
-    trailing: n == 0
-        ? null
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                count(n),
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: red),
-              ),
-              const Icon(Icons.chevron_right, color: dim),
-            ],
-          ),
   );
 }
 
-/// 폴더 하나. 장수에 비례해 썸네일이 아래에서부터 쌓인다.
-class _Pile extends StatelessWidget {
-  const _Pile({
+/// 폴더 하나. 사진 몇 장을 겹쳐 놓고, 마지막 장은 흐리게 해 남은 장수를 적는다.
+class _Folder extends StatelessWidget {
+  const _Folder({
     required this.category,
     required this.ids,
-    required this.share,
-    required this.cols,
     required this.bytes,
     required this.onTap,
   });
 
   final PhotoCategory category;
   final List<String> ids;
-  final double share;
-
-  /// 한 줄에 놓을 칸 수. 사진이 적으면 크게 보여준다.
-  final int cols;
   final int bytes;
   final VoidCallback onTap;
 
+  static const _tilt = [-0.02, 0.035, -0.03, 0.025];
+
   @override
   Widget build(BuildContext context) {
-    final rows = cols * 3 ~/ 4;
-    final n = min(ids.length, max(1, (share * cols * rows).round()));
+    final shown = min(ids.length, 4);
+    final rest = ids.length - shown;
     return Semantics(
       button: true,
       label: '${category.label} ${ids.length}장',
@@ -214,53 +202,91 @@ class _Pile extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.folder, size: 18),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    category.label,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 48),
+          child: Column(
+            children: [
+              SizedBox(
+                height: 176,
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    const width = 122.0;
+                    final step = min(96.0, (box.maxWidth - width - 8) / 3);
+                    final left = (box.maxWidth - width - step * (shown - 1)) / 2;
+                    return Stack(
+                      children: [
+                        for (var i = 0; i < shown; i++)
+                          Positioned(
+                            left: left + step * i,
+                            top: i.isEven ? 10 : 4,
+                            width: width,
+                            height: 160,
+                            child: Transform.rotate(
+                              angle: _tilt[i],
+                              child: _Print(ids[i], more: i == 3 && rest > 0 ? rest : 0),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
-                Text(
-                  count(ids.length),
-                  style: const TextStyle(color: dim, fontWeight: FontWeight.w700),
-                ),
-              ],
-            ),
-            Text(size(bytes), style: const TextStyle(color: dim, fontSize: 12)),
-            const SizedBox(height: 8),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final cell = min(box.maxWidth / cols, box.maxHeight / rows);
-                  return Stack(
-                    children: [
-                      for (var i = 0; i < n; i++)
-                        AnimatedPositioned(
-                          key: ValueKey(ids[i]),
-                          duration: const Duration(milliseconds: 300),
-                          left: i % cols * cell,
-                          bottom: i ~/ cols * cell,
-                          width: cell - 1,
-                          height: cell - 1,
-                          child: PhotoThumb(ids[i], size: 80),
-                        ),
-                    ],
-                  );
-                },
               ),
-            ),
-            const Divider(color: line, height: 1),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                category.label,
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '${count(ids.length)}장 · ${size(bytes)}',
+                style: const TextStyle(fontSize: 14, color: dim),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _Print extends StatelessWidget {
+  const _Print(this.id, {required this.more});
+
+  final String id;
+  final int more;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: paper,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: const [BoxShadow(color: Color(0x1F000000), blurRadius: 10, offset: Offset(0, 3))],
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(3),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(11),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (more == 0)
+              PhotoThumb(id)
+            else ...[
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 9, sigmaY: 9),
+                child: PhotoThumb(id),
+              ),
+              ColoredBox(color: paper.withValues(alpha: 0.55)),
+              Center(
+                child: Text(
+                  '+${count(more)}',
+                  style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w300),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
 }

@@ -5,7 +5,7 @@ import '../data/tidy_model.dart';
 import 'result_view.dart';
 import 'scan_screen.dart';
 import 'style.dart';
-import 'swarm.dart';
+import 'dot_disk.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -67,7 +67,7 @@ class _Message extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+              Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600)),
               const SizedBox(height: 12),
               Text(body, style: const TextStyle(color: dim, fontSize: 16, height: 1.5)),
               const SizedBox(height: 28),
@@ -90,20 +90,32 @@ class _Start extends StatelessWidget {
       body: SafeArea(
         child: FillScroll(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 40),
-              Text(
-                '${count(m.items.length)}장',
-                style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(24, 28, 24, 0),
+                child: Text('사진정리', style: heading),
               ),
-              const Text('갤러리에 있는 사진과 동영상', style: TextStyle(color: dim)),
               Expanded(
-                child: Swarm(
-                  ids: const Stream.empty(),
-                  seedIds: [for (final p in m.items.take(240)) p.id],
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: DotDisk(
+                    ids: const Stream.empty(),
+                    seedIds: [for (final p in m.items.take(60)) p.id],
+                  ),
                 ),
               ),
-              const Padding(padding: EdgeInsets.fromLTRB(20, 0, 20, 20), child: RangePicker()),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${count(m.items.length)}장', style: figure),
+                    const Text('갤러리에 있는 사진과 동영상', style: TextStyle(color: dim)),
+                  ],
+                ),
+              ),
+              const Padding(padding: EdgeInsets.fromLTRB(24, 0, 24, 20), child: RangePicker()),
             ],
           ),
         ),
@@ -147,7 +159,7 @@ class _RangePickerState extends State<RangePicker> {
                   children: [
                     Icon(
                       r == _range ? Icons.radio_button_checked : Icons.radio_button_off,
-                      color: r == _range ? Colors.white : dim,
+                      color: r == _range ? ink : faint,
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -179,7 +191,7 @@ class _RangePickerState extends State<RangePicker> {
         const Text(
           '분석만 하고 아무것도 지우지 않아요. 사진은 기기 밖으로 나가지 않아요.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: dim, fontSize: 12.5),
+          style: TextStyle(color: dim, fontSize: 13),
         ),
       ],
     );

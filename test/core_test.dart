@@ -55,7 +55,8 @@ void main() {
       expect(classifyShot('오늘의 특가 무료 배송 장바구니 32,000원'), ShotKind.shopping);
       expect(classifyShot('연남동 맛집 영업 중 방문자 리뷰 312'), ShotKind.place);
       expect(classifyShot('오후 3:20 안녕 오후 3:25 응'), ShotKind.chat);
-      expect(classifyShot('아무 글자'), ShotKind.other);
+      expect(classifyShot('좋아 2¢3:20 f 오후 3:25 출발할게'), ShotKind.chat);
+      expect(classifyShot('9:41 아무 글자'), ShotKind.other);
     });
   });
 

@@ -2,50 +2,85 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/tidy_model.dart';
 
-// PDF의 화면처럼 거의 검은 배경, 흰 글씨, 강조는 빨강 하나.
-const ink = Color(0xFF0B0C0E);
-const panel = Color(0xFF17191D);
-const line = Color(0xFF2A2D33);
-const dim = Color(0xFF9A9EA6);
-const red = Color(0xFFF0685C);
+// 흰 바탕에 검정과 회색만 쓴다. 색은 사진에서만 나온다.
+const paper = Color(0xFFFFFFFF);
+const card = Color(0xFFF6F6F6);
+const line = Color(0xFFE6E6E6);
+const faint = Color(0xFFC4C4C4);
+const dim = Color(0xFF6E6E6E);
+const ink = Color(0xFF111111);
 
-ThemeData buildTheme(String? fontFamily) => ThemeData(
-  brightness: Brightness.dark,
-  fontFamily: fontFamily,
-  scaffoldBackgroundColor: ink,
-  colorScheme: const ColorScheme.dark(
-    primary: Colors.white,
-    onPrimary: ink,
-    surface: ink,
-    error: red,
-    onError: ink,
-  ),
-  appBarTheme: const AppBarTheme(backgroundColor: ink, scrolledUnderElevation: 0),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      minimumSize: const Size.fromHeight(52),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      textStyle: TextStyle(fontFamily: fontFamily, fontSize: 16, fontWeight: FontWeight.w700),
+const _font = 'Pretendard';
+
+/// 화면 맨 위의 큰 숫자.
+const figure = TextStyle(
+  fontSize: 64,
+  height: 1.05,
+  fontWeight: FontWeight.w300,
+  letterSpacing: -2.5,
+);
+const heading = TextStyle(fontSize: 26, height: 1.25, fontWeight: FontWeight.w600);
+
+ThemeData buildTheme() {
+  const button = TextStyle(fontFamily: _font, fontSize: 16, fontWeight: FontWeight.w600);
+  return ThemeData(
+    brightness: Brightness.light,
+    fontFamily: _font,
+    scaffoldBackgroundColor: paper,
+    canvasColor: paper,
+    colorScheme: const ColorScheme.light(
+      primary: ink,
+      onPrimary: paper,
+      secondary: ink,
+      onSecondary: paper,
+      surface: paper,
+      onSurface: ink,
+      error: ink,
+      onError: paper,
+      outline: line,
     ),
-  ),
-  chipTheme: ChipThemeData(
-    backgroundColor: ink,
-    selectedColor: Colors.white,
-    checkmarkColor: ink,
-    side: const BorderSide(color: line),
-    labelStyle: TextStyle(
-      fontFamily: fontFamily,
-      color: WidgetStateColor.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? ink : Colors.white,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: paper,
+      foregroundColor: ink,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleTextStyle: TextStyle(
+        fontFamily: _font,
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        color: ink,
       ),
     ),
-  ),
-  snackBarTheme: const SnackBarThemeData(
-    backgroundColor: panel,
-    contentTextStyle: TextStyle(color: Colors.white),
-    behavior: SnackBarBehavior.floating,
-  ),
-);
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(56),
+        shape: const StadiumBorder(),
+        textStyle: button,
+        disabledBackgroundColor: line,
+        disabledForegroundColor: dim,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(56),
+        shape: const StadiumBorder(),
+        side: const BorderSide(color: line),
+        foregroundColor: ink,
+        textStyle: button,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(foregroundColor: ink, textStyle: button.copyWith(fontSize: 14)),
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      backgroundColor: ink,
+      contentTextStyle: TextStyle(fontFamily: _font, color: paper),
+      behavior: SnackBarBehavior.floating,
+      shape: StadiumBorder(),
+    ),
+  );
+}
 
 class ModelScope extends InheritedNotifier<TidyModel> {
   const ModelScope({super.key, required TidyModel model, required super.child})
