@@ -32,11 +32,11 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: subosito/flutter-action@v2
         with: { flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
-      - run: flutter build apk --release --target-platform android-arm64
+      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
           name: photo-tidy-android
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
   # 에뮬레이터의 실제 갤러리에서 분석 → 삭제 → 복구
   android-real-gallery:
