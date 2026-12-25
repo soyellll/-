@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 책장</title>
+<meta name="claude:search" content="책등이 꽂힌 모습으로 책을 정리하는 독서 기록 책장 시안. 책등을 누르면 그 자리에서 표지가 펼쳐지고 별점, 날짜, 한줄평을 고칠 수 있다. 책 추가, 검색, 색깔순 정렬, 표지 보기를 지원한다. 흰 바탕에 색색의 책등이 선반에 늘어선 bookshelf, reading tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#111,#f2f2f0);--sub:light-dark(#666,#aaa);--rule:light-dark(#d9d9d9,#3a3a3a);--soft:light-dark(#f3f3f2,#212120);--red:light-dark(#c8321f,#ff8069);--row:316px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 64px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font-size:clamp(34px,5vw,50px);font-weight:900;letter-spacing:-.05em;line-height:1.05;margin:0}
+h2{font-size:21px;font-weight:900;letter-spacing:-.03em;margin:0}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.top p{margin:8px 0 0;color:var(--sub)}
+.main{background:var(--ink);color:var(--bg);font-weight:700;min-height:44px;padding:0 20px;border-radius:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px;padding-top:16px;border-top:2px solid var(--ink)}
+.tools input{flex:1 1 200px}
+input,select,textarea{background:var(--bg);border:1px solid var(--rule);border-radius:4px;min-height:44px;padding:8px 12px;width:100%}
+.tools select{width:auto}
+.seg{display:inline-flex;background:var(--soft);border-radius:4px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border-radius:3px;color:var(--sub);white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0003}
+section{margin-top:32px}
+.head{display:flex;gap:8px;align-items:baseline}.head span{color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;padding:0 4px;min-height:var(--row);background:repeating-linear-gradient(transparent 0 calc(var(--row) - 3px),var(--ink) calc(var(--row) - 3px) var(--row))}
+.slot{height:var(--row);padding-bottom:3px;display:flex;align-items:flex-end;margin-right:1px}
+.none{align-self:center;color:var(--sub);padding-left:8px}
+.book{position:relative;width:var(--w);height:var(--h);background:var(--c);color:var(--f);overflow:hidden;border-radius:2px 2px 0 0;transition:width .35s cubic-bezier(.3,.8,.3,1),transform .2s}
+.book:hover{transform:translateY(-8px)}
+.book:focus-visible{outline-offset:-3px;z-index:1}
+.spine{position:absolute;inset:0 auto 0 0;width:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:14px 0 10px;white-space:nowrap;line-height:1.15;background:linear-gradient(90deg,#0003,#fff2 18%,#fff0 45%,#0000 75%,#0002)}
+.spine b,.spine small{writing-mode:vertical-rl}
+.spine b,.cover b{font-weight:var(--fw)}
+.spine b{font-size:var(--fs);flex:0 1 auto;min-height:0;overflow:hidden;text-overflow:ellipsis;z-index:1;letter-spacing:.01em}
+.spine small{font-size:12px;flex:none;max-height:72px;overflow:hidden;z-index:1}
+.s1{border-bottom:44px solid var(--a)}
+.s2::before{content:"";position:absolute;inset:8px 0 auto;height:3px;background:var(--a);box-shadow:0 5px var(--a)}
+.s2{padding-top:26px}
+.s3 b{background:var(--a);color:var(--c);padding:7px 3px}
+.s4{border-top:14px solid var(--a);border-bottom:14px solid var(--a)}
+.s1 small{margin-bottom:2px}
+.cover{position:absolute;inset:0;width:var(--cw);opacity:0;transition:opacity .25s;background:var(--c);text-align:left;display:block;padding:16px 12px 0 18px}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover b,.cover small{display:block;position:relative}
+.cover b{font-size:22px;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere}
+.cover small{font-size:13px;margin-top:5px;line-height:1.3}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#fff3 3%,#0002 5%,#0000 8%)}
+.open{width:var(--cw);margin:0 7px;border-radius:2px 4px 0 0;box-shadow:3px 0 10px #0004}
+.open .cover{opacity:1}.open .spine{visibility:hidden}
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 40px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.note h3{font-size:25px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:0}
+.note p{margin:3px 0 14px;color:var(--sub)}
+.stars{display:flex;margin-left:-8px}.stars button{width:44px;height:44px;font-size:27px;line-height:1;color:var(--rule)}.stars .on{color:var(--red)}
+label{display:block;font-size:14px;color:var(--sub)}label :is(input,select,textarea){color:var(--ink);font-size:16px;margin-top:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.bar{height:4px;background:var(--rule);margin:14px 0 4px}.bar i{display:block;height:100%;background:var(--ink)}
+.text{min-height:44px;color:var(--sub);text-decoration:underline;text-underline-offset:4px;margin-right:18px}
+dialog{border:0;border-radius:8px;background:var(--bg);color:var(--ink);padding:24px;width:min(720px,calc(100vw - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:#000a}
+dialog h2{margin-bottom:16px;font-size:25px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:24px}
+.form>div>label,.form fieldset{margin-bottom:12px}
+fieldset{border:0;padding:0;margin:0}legend{font-size:14px;color:var(--sub);padding:0}
+.sw{display:flex;flex-wrap:wrap;gap:4px}.sw button{width:44px;height:44px;border:4px solid var(--bg);border-radius:50%;box-shadow:inset 0 0 0 1px #0002}.sw [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.prev{display:flex;align-items:flex-end;border-bottom:3px solid var(--ink);height:300px;pointer-events:none}
+.acts{display:flex;justify-content:flex-end;gap:16px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 18px;border-radius:4px;display:flex;gap:16px;align-items:center;white-space:nowrap;z-index:5}
+#toast[hidden]{display:none}#toast button{min-height:44px;font-weight:700;text-decoration:underline}
+footer{margin-top:44px;color:var(--sub);font-size:14px}
+@media(max-width:640px){.note{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}.prev{display:none}.tools input{flex-basis:100%}.tools select,.tools .seg{flex:1 1 130px}.tools .seg button{flex:1}}
+@media(min-width:900px){#shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}[data-s=done]{grid-column:1/-1}[data-s=now] .note,[data-s=wish] .note{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div><h1>나의 책장</h1><p id="sum"></p></div><button class="main" id="add">책 추가</button></div>
+<div class="tools">
+<input id="q" type="search" placeholder="제목, 저자, 한줄평 검색" aria-label="책 검색">
+<select id="sort" aria-label="꽂는 순서"><option value="date">날짜순</option><option value="color">색깔순</option><option value="title">제목순</option><option value="pages">두꺼운 순</option></select>
+<div class="seg" id="view" role="group" aria-label="보기"><button data-v="spine">책등</button><button data-v="cover">표지</button></div>
+</div>
+<div id="shelves"></div>
+<footer>예시 책장입니다. 표지와 책등은 실제 디자인이 아니라 새로 그린 그림이고, 쪽수·날짜·별점·한줄평은 예시 값입니다. 수정한 내용은 지금 쓰는 브라우저에만 저장됩니다. <button class="text" id="reset">예시로 되돌리기</button></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt">책 추가</h2><div class="form"><div>
+<label>제목<input id="f-title" required maxlength="80"></label>
+<label>저자<input id="f-author" maxlength="60"></label>
+<div class="two"><label>쪽수<input id="f-pages" type="number" min="1" max="3000" value="280" required></label>
+<label>꽂을 곳<select id="f-status"><option value="now">읽는 중</option><option value="done">다 읽은 책</option><option value="wish">읽고 싶은 책</option></select></label></div>
+<fieldset><legend>책등 색</legend><div class="sw" id="sw"></div></fieldset>
+<label>책등 모양<select id="f-style"><option value="0">단색</option><option value="1">아래 색 띠</option><option value="2">윗줄 장식</option><option value="3">제목 상자</option><option value="4">위아래 띠</option></select></label>
+</div><div class="prev" id="prev"></div></div>
+<div class="acts"><button type="button" class="text" id="cancel">취소</button><button class="main">책장에 꽂기</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='my-bookshelf-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SH=[['now','읽는 중'],['wish','읽고 싶은 책'],['done','다 읽은 책']];
+const FONT=['"Noto Sans KR",sans-serif','"Nanum Myeongjo",serif','"Gowun Batang",serif','"Black Han Sans",sans-serif'];
+// 제목, 저자, 쪽수, [바탕, 글자, 포인트], 책등 모양, 글꼴, 그림, 상태, 시작, 완독, 별점, 한줄평, 읽은 쪽
+const SEED=[
+['데미안','헤르만 헤세',240,['#1f3a5f','#f7efdc','#e9b44c'],1,1,'moon','now','2026-12-14','',0,'',132],
+['월든','헨리 데이비드 소로',480,['#2f5d50','#f3efe0','#a8c686'],2,2,'hill','now','2026-12-02','',0,'',96],
+['날개','이상',160,['#f4f1ea','#161616','#d8412f'],3,3,'bird','now','2026-12-20','',0,'',40],
+['어린 왕자','생텍쥐페리',136,['#f5c842','#1d2b4f','#1d2b4f'],1,2,'star','done','2026-01-03','2026-01-05',5,'어른이 되어 읽으니 여우보다 비행사가 보인다.'],
+['진달래꽃','김소월',184,['#e05a86','#fff','#7c1f45'],4,1,'petal','done','2026-01-10','2026-01-18',4,'소리 내어 읽어야 제맛인 시집.'],
+['변신','프란츠 카프카',144,['#161616','#e8e4d8','#7fb03c'],3,0,'rings','done','2026-02-01','2026-02-03',4,'가족이 변하는 이야기였다.'],
+['오만과 편견','제인 오스틴',528,['#9cc3d5','#24333d','#fdf3e3'],1,1,'petal','done','2026-02-09','2026-03-01',5,'다 아는 결말인데도 끝까지 설렌다.'],
+['하늘과 바람과 별과 시','윤동주',168,['#22264d','#fff','#8ea6e8'],2,2,'star','done','2026-03-08','2026-03-14',5,'한 편씩 아껴 읽었다.'],
+['모비 딕','허먼 멜빌',720,['#0f6b7a','#fff','#cfe9e6'],1,3,'wave','done','2026-03-20','2026-05-02',3,'고래 백과사전을 건너면 바다가 나온다.'],
+['이방인','알베르 카뮈',208,['#f0772b','#fff','#6e2408'],4,0,'sun','done','2026-05-05','2026-05-08',4,'햇빛이 눈부셔서 책을 덮었다.'],
+['메밀꽃 필 무렵','이효석',200,['#efeadd','#37432f','#6d8a5b'],1,2,'moon','done','2026-05-16','2026-05-20',4,'달밤의 길을 같이 걷는 기분.'],
+['프랑켄슈타인','메리 셸리',320,['#5a2d6e','#f1e6f5','#b8e04a'],3,0,'hill','done','2026-06-01','2026-06-11',5,'괴물보다 외로움이 무서운 책.'],
+['제인 에어','샬럿 브론테',608,['#b3262e','#fff3e6','#f0c987'],2,1,'house','done','2026-06-15','2026-07-09',5,'단단한 사람을 만났다.'],
+['동백꽃','김유정',176,['#f7e9e2','#b3262e','#b3262e'],1,3,'petal','done','2026-07-12','2026-07-14',4,'감자 세 알에 이렇게 웃을 줄이야.'],
+['자기만의 방','버지니아 울프',192,['#d7c3e8','#3b2a56','#3b2a56'],4,1,'house','done','2026-08-02','2026-08-07',5,'문장마다 밑줄을 긋다 포기했다.'],
+['위대한 개츠비','F. 스콧 피츠제럴드',256,['#114b3f','#f2d16b','#f2d16b'],2,1,'rings','done','2026-09-03','2026-09-10',4,'초록 불빛 하나로 남는 소설.'],
+['님의 침묵','한용운',172,['#c9d3c0','#28352c','#54705c'],0,2,'wave','done','2026-10-04','2026-10-09',3,'천천히 다시 읽을 책.'],
+['죄와 벌','표도르 도스토옙스키',800,['#3a3a3c','#fff','#c8321f'],1,0,'house','done','2026-10-12','2026-11-28',5,'겨울 초입에 읽어서 더 추웠다.'],
+['상록수','심훈',360,['#7da33f','#fff','#2d4a1c'],1,3,'hill','wish'],
+['폭풍의 언덕','에밀리 브론테',512,['#51607a','#f5f1e8','#d6b36a'],4,2,'hill','wish'],
+['탁류','채만식',560,['#a8763e','#fff8ea','#5c3a16'],2,3,'wave','wish'],
+['싯다르타','헤르만 헤세',216,['#f6dfb5','#6b2f1a','#d9652b'],3,1,'sun','wish'],
+['안나 카레니나','레프 톨스토이',900,['#6f1530','#fbe9e4','#e7a6a0'],2,1,'petal','wish'],
+['무정','이광수',440,['#dfe3e6','#1c2a3a','#3c6fb0'],1,0,'rings','wish']];
+const seed=()=>SEED.map((r,i)=>({id:'s'+i,title:r[0],author:r[1],pages:r[2],col:r[3],style:r[4],font:r[5],art:r[6],status:r[7],start:r[8]||'',end:r[9]||'',stars:r[10]||0,memo:r[11]||'',at:r[12]||0}));
+let books,open='s0',sort='date',view='spine',undo,timer;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.books)){books=s.books;sort=s.sort||sort;view=s.view||view;open=null}}catch{}
+books??=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({books,sort,view}))}catch{}};
+const PAL=['#b3262e','#f0772b','#f5c842','#7da33f','#114b3f','#0f6b7a','#1f3a5f','#5a2d6e','#e05a86','#a8763e','#f4f1ea','#161616'];
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000};
+const pal=c=>lum(c)>145?[c,'#161616','#161616']:[c,'#fff','#f2e3c0'];
+const hue=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,M=Math.max(r,g,b),d=M-Math.min(r,g,b);if(d<30)return 400+M;const t=M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d;return(t*60+360)%360};
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const star=(x,y,r)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="var(--a)"/>`;
+const ART={
+moon:'<circle cx="98" cy="118" r="34" fill="var(--a)"/><circle cx="112" cy="108" r="30" fill="var(--c)"/><path d="M0 172Q50 146 90 168T150 160V220H0Z" fill="var(--a)" opacity=".45"/>',
+hill:'<circle cx="104" cy="104" r="19" fill="var(--a)"/><path d="M0 170L46 112L88 165L112 136L150 178V220H0Z" fill="var(--f)" opacity=".28"/><path d="M0 190Q60 150 150 186V220H0Z" fill="var(--a)"/>',
+bird:'<path d="M18 146Q48 92 74 142Q100 82 138 112Q104 116 78 170Q54 134 18 146Z" fill="var(--a)"/>',
+star:star(96,112,34)+star(42,142,17)+star(118,166,11)+star(66,92,8),
+petal:[0,72,144,216,288].map(a=>`<ellipse cx="82" cy="108" rx="16" ry="28" fill="var(--a)" transform="rotate(${a} 82 134)"/>`).join('')+'<circle cx="82" cy="134" r="10" fill="var(--c)"/>',
+rings:[48,36,24,12].map((r,i)=>`<circle cx="84" cy="134" r="${r}" fill="${i%2?'var(--c)':'var(--a)'}"/>`).join(''),
+wave:[0,1,2,3].map(i=>`<path d="M-10 ${108+i*26}q20-24 40 0t40 0t40 0t40 0t40 0" fill="none" stroke="var(--a)" stroke-width="9"/>`).join(''),
+sun:'<circle cx="75" cy="156" r="46" fill="var(--a)"/><path d="M0 158H150V220H0Z" fill="var(--c)"/><path d="M0 164H150M20 176H130M42 188H108" stroke="var(--a)" stroke-width="4"/>',
+house:'<path d="M28 134L78 92L128 134V186H28Z" fill="var(--a)"/><rect x="64" y="132" width="28" height="32" fill="var(--c)"/><path d="M78 132V164M64 148H92" stroke="var(--a)" stroke-width="3"/>'};
+const face=(b,o)=>{const h=hash(b.title),w=Math.round(Math.min(78,31+b.pages/18)),H=238+h%5*11;
+return`<button class="book${o?' open':''}" data-id="${esc(b.id)}" aria-expanded="${!!o}" aria-label="${esc(b.title)}, ${esc(b.author)}" title="${esc(b.title)}" style="--w:${w}px;--h:${H}px;--cw:${Math.round(H*.68)}px;--fw:${b.font===3?400:700};--fs:${Math.max(14,Math.min(w<41?18:w<55?21:26,Math.floor((H-125)/b.title.length)))}px;--c:${esc(b.col[0])};--f:${esc(b.col[1])};--a:${esc(b.col[2])};font-family:${esc(FONT[b.font]||FONT[0])}"><span class="spine s${+b.style}"><b>${esc(b.title)}</b><small>${esc(b.author.split(' ').pop())}</small></span><span class="cover"><svg viewBox="0 0 150 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[b.art]||ART.rings}</svg><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span></button>`};
+const SORT={date:(a,b)=>(a.end||a.start||'9').localeCompare(b.end||b.start||'9'),color:(a,b)=>hue(a.col[0])-hue(b.col[0]),title:(a,b)=>a.title.localeCompare(b.title,'ko'),pages:(a,b)=>b.pages-a.pages};
+const sum=()=>{const d=books.filter(b=>b.status==='done');$('sum').textContent=`모두 ${books.length}권, 다 읽은 책 ${d.length}권 ${d.reduce((s,b)=>s+b.pages,0).toLocaleString()}쪽`};
+const pct=b=>Math.min(100,Math.round(b.at/b.pages*100));
+const note=b=>`<div class="note"><div><h3>${esc(b.title)}</h3><p>${esc(b.author||'저자 미입력')} · ${b.pages}쪽</p><div class="seg" role="group" aria-label="읽기 상태">${SH.map(s=>`<button data-status="${s[0]}" aria-pressed="${b.status===s[0]}">${s[0]==='done'?'완독':s[0]==='now'?'읽는 중':'읽고 싶음'}</button>`).join('')}</div>${b.status==='now'?`<div class="bar"><i style="width:${pct(b)}%"></i></div><span id="pct">${pct(b)}% 읽음</span>`:''}</div><div>${b.status==='done'?`<div class="stars" role="group" aria-label="별점">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=b.stars?'on':''}" aria-pressed="${n===b.stars}" aria-label="별점 ${n}점">★</button>`).join('')}</div>`:''}${b.status==='wish'?'':`<div class="two"><label>시작한 날<input id="n-start" type="date" data-k="start" value="${esc(b.start)}"></label>${b.status==='done'?`<label>다 읽은 날<input id="n-end" type="date" data-k="end" value="${esc(b.end)}"></label>`:`<label>읽은 쪽<input id="n-at" type="number" min="0" max="${b.pages}" data-k="at" value="${+b.at}"></label>`}</div>`}<label>${b.status==='wish'?'읽고 싶은 이유':'한줄평'}<textarea id="n-memo" data-k="memo" rows="2" maxlength="300">${esc(b.memo)}</textarea></label><button class="text" data-del>책장에서 빼기</button><button class="text" data-close>덮기</button></div></div>`;
+const hit=b=>{const q=$('q').value.trim().toLowerCase();return!q||(b.title+' '+b.author+' '+b.memo).toLowerCase().includes(q)};
+const draw=()=>{sum();$('sort').value=sort;$('view').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===view));
+$('shelves').innerHTML=SH.map(([k,n])=>{const l=books.filter(b=>b.status===k&&hit(b)).sort(SORT[sort]);
+return`<section data-s="${k}"><div class="head"><h2>${n}</h2><span>${l.length}권</span></div><div class="row">${l.map(b=>`<div class="slot">${face(b,view==='cover'||b.id===open)}</div>`).join('')||`<span class="none">${$('q').value?'찾는 책이 없습니다.':'아직 꽂힌 책이 없습니다.'}</span>`}</div><div class="detail"></div></section>`}).join('');detail()};
+const detail=()=>{document.querySelectorAll('.detail').forEach(e=>e.innerHTML='');document.querySelectorAll('#shelves .book').forEach(e=>{const o=e.dataset.id===open;e.classList.toggle('open',o||view==='cover');e.setAttribute('aria-expanded',o)});
+const b=books.find(b=>b.id===open),s=b&&hit(b)&&document.querySelector(`[data-s="${b.status}"] .detail`);if(s)s.innerHTML=note(b)};
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const refocus=s=>document.querySelector(s)?.focus({preventScroll:true});
+$('shelves').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,b=books.find(b=>b.id===open);
+if(d.id){open=open===d.id?null:d.id;detail()}
+else if(!b)return;
+else if(d.status){b.status=d.status;if(d.status!=='wish')b.start||=today();if(d.status==='done')b.end||=today();else b.end='';save();draw();refocus(`[data-status="${d.status}"]`)}
+else if(d.star){b.stars=b.stars===+d.star?0:+d.star;save();detail();refocus(`[data-star="${d.star}"]`)}
+else if('close'in d){open=null;detail();refocus(`[data-id="${b.id}"]`)}
+else if('del'in d){undo=[b,books.indexOf(b)];books=books.filter(x=>x!==b);open=null;save();draw();toast(`'${b.title.slice(0,12)}' 뺐습니다`,true)}};
+$('shelves').oninput=e=>{const k=e.target.dataset.k,b=books.find(b=>b.id===open);if(!k||!b)return;
+b[k]=k==='at'?Math.max(0,Math.min(b.pages,+e.target.value||0)):e.target.value;save();
+if(k==='at'){document.querySelector('.bar i').style.width=pct(b)+'%';$('pct').textContent=pct(b)+'% 읽음'}};
+$('shelves').onkeydown=e=>{const b=e.target.closest('.book');if(b&&/^Arrow(Left|Right)$/.test(e.key)){const l=[...document.querySelectorAll('#shelves .book')],n=l[l.indexOf(b)+(e.key==='ArrowRight'?1:-1)];if(n){e.preventDefault();n.focus()}}};
+const toast=(m,u)=>{clearTimeout(timer);const t=$('toast');t.hidden=false;t.firstChild.textContent=m;t.lastChild.hidden=!u;timer=setTimeout(()=>t.hidden=true,7000)};
+$('toast').lastChild.onclick=()=>{if(!undo)return;if(Array.isArray(undo[0]))books=undo[0];else{books.splice(undo[1],0,undo[0]);open=undo[0].id}undo=null;save();draw();$('toast').hidden=true};
+$('reset').onclick=()=>{undo=[books];books=seed();open=null;save();draw();toast('예시 책으로 되돌렸습니다',true)};
+$('q').oninput=draw;$('sort').onchange=e=>{sort=e.target.value;save();draw()};
+$('view').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;save();draw()}};
+let color=PAL[5];const F=['title','author','pages','status','style'];
+const draft=()=>{const v=i=>$('f-'+i).value.trim(),t=v('title')||'책 제목';return{id:'new',title:t,author:v('author'),pages:Math.max(1,Math.min(3000,Math.round(+v('pages'))||280)),col:pal(color),style:+v('style'),font:hash(t)%4,art:Object.keys(ART)[hash(t)%9],status:v('status'),start:'',end:'',stars:0,memo:'',at:0}};
+const preview=()=>{$('sw').innerHTML=PAL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="색 ${i+1}" aria-pressed="${c===color}"></button>`).join('');const b=draft();$('prev').innerHTML=(face(b)+face(b,true)).replaceAll('<button','<span').replaceAll('</button','</span').replaceAll('aria-expanded','data-x')};
+$('add').onclick=()=>{preview();$('dlg').showModal()};$('cancel').onclick=()=>$('dlg').close();
+$('form').oninput=preview;$('sw').onclick=e=>{const c=e.target.dataset.c;if(c){color=c;preview();refocus(`[data-c="${c}"]`)}};
+$('form').onsubmit=e=>{e.preventDefault();if(!$('f-title').value.trim()){$('f-title').value='';$('f-title').reportValidity();return}
+const b=draft();b.id='b'+Date.now().toString(36);if(b.status!=='wish')b.start=today();if(b.status==='done')b.end=today();
+books.push(b);open=b.id;$('q').value='';save();draw();$('form').reset();$('dlg').close();toast('책장에 꽂았습니다');document.querySelector(`[data-id="${b.id}"]`).scrollIntoView({block:'center'})};
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({open,color,q:$('q').value,dlg:$('dlg').open,f:F.map(i=>$('f-'+i).value)}));
+const start=d=>{if(d?.f){open=d.open;color=d.color;$('q').value=d.q;F.forEach((i,n)=>$('f-'+i).value=d.f[n])}draw();if(d?.dlg)$('add').click()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
