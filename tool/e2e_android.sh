@@ -11,7 +11,12 @@ fi
 
 camera=(cat cat_small coffee portrait rocket bike bike_blurry dark receipt)
 shots=(chat_a chat_b otp)
-adb shell mkdir -p /sdcard/DCIM/Camera /sdcard/DCIM/Screenshots
+# 부팅 직후에는 저장소가 아직 쓰기를 받지 않을 수 있다.
+for _ in $(seq 60); do
+  adb shell 'mkdir -p /sdcard/DCIM/Camera /sdcard/DCIM/Screenshots &&
+    touch /sdcard/DCIM/Camera/ready.jpg && rm /sdcard/DCIM/Camera/ready.jpg' 2>/dev/null && break
+  sleep 2
+done
 for f in "${camera[@]}"; do adb push "test/fixtures/$f.jpg" /sdcard/DCIM/Camera/ >/dev/null; done
 for f in "${shots[@]}"; do adb push "test/fixtures/$f.jpg" /sdcard/DCIM/Screenshots/ >/dev/null; done
 adb shell content call --uri content://media --method scan_volume --arg external_primary >/dev/null
