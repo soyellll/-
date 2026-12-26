@@ -1,8 +1,5 @@
-import 'dart:async';
-
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons, CupertinoSwitch;
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../core/models.dart';
 import '../data/gallery.dart';
@@ -10,6 +7,8 @@ import '../data/tidy_model.dart';
 import 'category_screen.dart';
 import 'duplicates_screen.dart';
 import 'junk_screen.dart';
+import 'scan.dart';
+import 'scan_show.dart';
 import 'style.dart';
 import 'thumb.dart';
 
@@ -25,14 +24,11 @@ class _TidyTabState extends State<TidyTab> {
   ScanRange? _picked;
 
   Future<void> _start(ScanRange range) async {
-    // 화면이 꺼지면 분석이 멈추므로 켜 둔다. 실패해도 분석에는 지장이 없다.
-    unawaited(WakelockPlus.enable().catchError((_) {}));
-    try {
-      await ModelScope.read(context).scan(range);
-    } finally {
-      unawaited(WakelockPlus.disable().catchError((_) {}));
-      if (mounted) setState(() => _picked = null);
-    }
+    final m = ModelScope.read(context);
+    // 휴대폰에서 '동작 줄이기'를 켰으면 애니메이션을 띄우지 않는다.
+    final show = m.animate && !MediaQuery.disableAnimationsOf(context);
+    await (show ? ScanShow.open(context, range) : scanAwake(m, range));
+    if (mounted) setState(() => _picked = null);
   }
 
   void _open(Widget screen) =>
@@ -194,6 +190,23 @@ class _TidyTabState extends State<TidyTab> {
                   last: r == ScanRange.values.last,
                 ),
               ),
+            const SizedBox(height: 14),
+            MergeSemantics(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 16, 4),
+                child: Row(
+                  children: [
+                    const Expanded(child: Text('정리 애니메이션', style: body)),
+                    CupertinoSwitch(
+                      value: ModelScope.of(context).animate,
+                      activeTrackColor: context.ink,
+                      thumbColor: context.paper,
+                      onChanged: m.setAnimate,
+                    ),
+                  ],
+                ),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
               child: Column(

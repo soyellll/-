@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSwitch;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,7 @@ import 'package:photo_tidy/data/tidy_model.dart';
 import 'package:photo_tidy/ui/app.dart';
 import 'package:photo_tidy/ui/category_screen.dart';
 import 'package:photo_tidy/ui/photo_screen.dart';
+import 'package:photo_tidy/ui/style.dart' show size;
 import 'package:photo_tidy/ui/thumb.dart';
 
 import 'fakes.dart';
@@ -82,6 +84,8 @@ void main() {
       now: () => now,
     );
   });
+  // 애니메이션을 끈 흐름이 기본이고, 켠 흐름은 따로 확인한다.
+  setUp(() => File('${dir.path}/plain').writeAsStringSync(''));
   tearDown(() => dir.deleteSync(recursive: true));
 
   /// 이미지 디코딩·파일 쓰기는 진짜 시간이 필요하다.
@@ -160,6 +164,62 @@ void main() {
 
     await tap(t, find.text('되돌리기'));
     expect(gallery.photos, hasLength(16));
+  });
+
+  Future<void> startShow(WidgetTester t) async {
+    await launch(t);
+    await tap(t, find.text('정리'));
+    await tap(t, find.byType(CupertinoSwitch));
+    expect(File('${dir.path}/plain').existsSync(), isFalse, reason: '고른 설정이 저장된다');
+    await t.tap(find.text('정리 시작'));
+    await t.pump();
+  }
+
+  testWidgets('정리 애니메이션이 끝까지 나오고 실제 결과를 보여준다', (t) async {
+    await startShow(t);
+    final seen = <String>{};
+    for (var i = 0; i < 260 && find.text('결과 보기').evaluate().isEmpty; i++) {
+      await settle(t, 1);
+      expect(t.takeException(), isNull);
+      for (final w in t.widgetList<Text>(find.byType(Text))) {
+        if (w.data case final s? when seen.add(s)) await shot(t, 'show_${seen.length}');
+      }
+    }
+    await settle(t, 20);
+    final spare = {
+      for (final g in model.duplicates) ...g.extras.keys,
+      for (final ids in model.junk.values) ...ids,
+    };
+    expect(seen, containsAll(['내용 읽는 중', '비슷한 사진 발견', '앨범으로 나누는 중']));
+    expect(find.text(size(model.bytesOfAll(spare))), findsOneWidget);
+    expect(find.text('16장 가운데 ${spare.length}장'), findsOneWidget);
+    expect(gallery.trashCalls, isEmpty, reason: '흩어지는 연출은 실제 삭제가 아니다');
+    expect(gallery.photos, hasLength(16));
+    await tap(t, find.text('결과 보기'));
+    expect(find.text('앨범'), findsOneWidget);
+  });
+
+  testWidgets('애니메이션을 작게 보기로 닫아도 분석은 이어진다', (t) async {
+    await startShow(t);
+    await settle(t, 6);
+    await tap(t, find.text('작게 보기'));
+    await settle(t, 60);
+    expect(find.text('작게 보기'), findsNothing);
+    expect(model.analyzedCount, 16);
+    expect(find.text('앨범'), findsOneWidget);
+  });
+
+  testWidgets('작은 화면·큰 글자에서도 애니메이션이 넘치지 않는다', (t) async {
+    await startShow(t);
+    t.view.physicalSize = const Size(640, 1136);
+    t.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(t.platformDispatcher.clearAllTestValues);
+    for (var i = 0; i < 260 && find.text('결과 보기').evaluate().isEmpty; i++) {
+      await settle(t, 1);
+      expect(t.takeException(), isNull);
+    }
+    await tap(t, find.text('결과 보기'));
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('보관함: 분석하지 않아도 골라서 지우고, 크게 보다가 지우고 되돌린다', (t) async {

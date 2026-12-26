@@ -8,10 +8,14 @@ import '../core/models.dart';
 class Store {
   Store(Directory dir)
     : _analyses = File('${dir.path}/analyses.jsonl'),
-      _choices = File('${dir.path}/choices.json');
+      _choices = File('${dir.path}/choices.json'),
+      _plain = File('${dir.path}/plain');
 
   final File _analyses;
   final File _choices;
+
+  /// 이 파일이 있으면 정리 애니메이션을 끈 것이다.
+  final File _plain;
 
   Future<Map<String, Analysis>> loadAnalyses() async {
     final out = <String, Analysis>{};
@@ -64,6 +68,16 @@ class Store {
       'kept': kept.toList(),
     }),
   );
+
+  Future<bool> loadAnimate() async => !await _plain.exists();
+
+  Future<void> saveAnimate(bool on) async {
+    if (!on) {
+      await _plain.writeAsString('');
+    } else if (await _plain.exists()) {
+      await _plain.delete();
+    }
+  }
 
   Future<void> _replace(File target, String text) async {
     final temp = File('${target.path}.tmp');

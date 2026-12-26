@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <base href="$FLUTTER_BASE_HREF">
 <title>사진정리 체험판</title>
-<meta name="claude:search" content="휴대폰 사진을 앨범으로 나누고 비슷한 사진과 흔들린 사진을 골라 지우는 앱 '사진정리'의 웹 체험판. 예시 사진 46장으로 보관함, 정리, 앨범, 삭제, 되돌리기를 직접 눌러볼 수 있다. 애플 사진 앱처럼 단순한 흑백 화면이고 라이트와 다크를 따른다.">
+<meta name="claude:search" content="휴대폰 사진을 앨범으로 나누고 비슷한 사진과 흔들린 사진을 골라 지우는 앱 '사진정리'의 웹 체험판. 예시 사진 381장으로 보관함, 정리, 앨범, 삭제, 되돌리기를 직접 눌러볼 수 있다. 애플 사진 앱처럼 단순한 흑백 화면이고 라이트와 다크를 따른다.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:Pretendard;font-weight:400;src:url(assets/assets/fonts/Pretendard-Regular.otf)}
@@ -22,13 +22,18 @@ p{margin:0;color:var(--dim)}
 ul{list-style:none;margin:32px 0;padding:0;border-top:1px solid var(--line)}
 li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
 li b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.pick{display:flex;gap:4px;margin:24px 0 0;padding:4px;border-radius:14px;background:var(--line);max-width:320px}
+.pick button{flex:1;font:600 15px/1 Pretendard,-apple-system,sans-serif;letter-spacing:-.015em;height:36px;border:0;border-radius:10px;background:none;color:var(--dim);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.pick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 small{display:block;font-size:13px;line-height:1.5;color:var(--dim)}
 @media(max-width:820px){
  main{display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch}
- .phone{order:-1;width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);min-height:480px;margin:0;padding:0;border-radius:0;background:none}
+ .phone{order:-1;width:100%;height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:480px;margin:0;padding:0;border-radius:0;background:none}
  #app{border-radius:0;border-bottom:1px solid var(--line)}
- .about{padding:10px 20px 40px}
- h1{font-size:15px;line-height:24px;letter-spacing:-.01em;font-weight:600;margin:0 0 28px;text-align:center}
+ .about{display:flex;flex-direction:column;padding:8px 20px 40px}
+ .pick{order:-1;width:100%;margin:0 auto 28px}
+ h1{font-size:15px;line-height:24px;letter-spacing:-.01em;font-weight:600;margin:0 0 4px}
 }
 </style>
 </head>
@@ -36,16 +41,28 @@ small{display:block;font-size:13px;line-height:1.5;color:var(--dim)}
 <main>
  <div class="about">
   <h1>사진정리 체험판</h1>
-  <p>예시 사진 46장으로 움직여요. 내 갤러리와는 연결되지 않아요.</p>
+  <p>예시 사진 381장으로 움직여요. 내 갤러리와는 연결되지 않아요.</p>
+  <div class="pick" role="group" aria-label="버전">
+   <button type="button" aria-pressed="true">애니메이션</button>
+   <button type="button" aria-pressed="false">기본</button>
+  </div>
   <ul>
    <li><b>보관함</b>모든 사진을 봐요. 눌러서 크게 보고, ‘선택’으로 여러 장을 골라요.</li>
-   <li><b>정리</b>‘정리 시작’을 누르면 음식, 인물, 여행 같은 앨범으로 나눠요.</li>
+   <li><b>정리</b>‘정리 시작’을 누르면 음식, 인물, 여행 같은 앨범으로 나눠요. 애니메이션 버전은 그 모습이 전체 화면으로 나오고, 기본 버전은 진행 막대만 나와요. 버전 버튼을 다시 누르면 처음부터 볼 수 있어요.</li>
    <li><b>비슷한 사진 · 지워도 될 사진</b>지울 만한 사진을 모아 보여줘요. 고른 뒤 ‘삭제’를 누르면 한 번 더 확인해요.</li>
   </ul>
-  <small>체험판은 사진 속 내용을 미리 적어 두었고, 삭제 확인 창은 흉내예요. 실제 앱은 휴대폰 안의 AI가 사진을 읽고, 휴대폰이 띄우는 창에서 허용해야 갤러리에서 지워져요. 아이폰에서는 되돌리기 대신 사진 앱의 ‘최근 삭제된 항목’에서 복구해요.<br><br>예시 사진: scikit-image 예제 이미지, 누각 danielbuechele, 꽃 vultilion(Flickr, CC BY 2.0). 일부는 잘라내거나 흐리게 바꿨고, 캡처와 영수증은 지어낸 예시예요. 글꼴 Pretendard(SIL OFL 1.1).</small>
+  <small>체험판은 사진 속 내용을 미리 적어 두었고, 삭제 확인 창은 흉내예요. 실제 앱은 휴대폰 안의 AI가 사진을 읽고, 휴대폰이 띄우는 창에서 허용해야 갤러리에서 지워져요. 아이폰에서는 되돌리기 대신 사진 앱의 ‘최근 삭제된 항목’에서 복구해요.<br><br>예시 사진: scikit-image 예제 이미지, 누각 danielbuechele, 꽃 vultilion(Flickr, CC BY 2.0). 일부는 잘라내거나 흐리게 바꿨고, 노을 그림, 캡처, 영수증은 지어낸 예시예요. 글꼴 Pretendard(SIL OFL 1.1).</small>
  </div>
  <div class="phone"><div id="app"><p id="wait">불러오는 중</p></div></div>
 </main>
+<script>
+const versions=[...document.querySelectorAll('.pick button')];
+versions.forEach((b,i)=>b.addEventListener('click',()=>{
+ if(!window.showVersion)return;
+ versions.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ window.showVersion(i===0);
+}));
+</script>
 <script src="flutter_bootstrap.js"></script>
 </body>
 </html>

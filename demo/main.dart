@@ -1,14 +1,18 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:photo_tidy/core/metrics.dart';
 import 'package:photo_tidy/core/models.dart';
 import 'package:photo_tidy/data/gallery.dart';
 import 'package:photo_tidy/data/store.dart';
 import 'package:photo_tidy/data/tidy_model.dart';
 import 'package:photo_tidy/ui/app.dart';
 import 'package:photo_tidy/ui/style.dart';
+import 'package:photo_tidy/ui/thumb.dart';
 
 /// 브라우저에서 앱을 만져보는 체험판. 화면·분류 규칙·중복 판정은 앱과 같은 코드이고,
 /// 갤러리와 AI가 읽은 라벨만 미리 준비한 예시다. 빌드: tool/build_demo.sh
@@ -19,19 +23,29 @@ Future<void> main() async {
     for (final j in list.cast<Map<String, Object?>>()) j['id']! as String: _Sample(j),
   };
 
-  final navigator = GlobalKey<NavigatorState>();
-  final model = TidyModel(
-    gallery: _DemoGallery(samples, navigator),
-    analyzer: _DemoAnalyzer(samples),
-    store: _MemoryStore(),
-  );
-  runApp(TidyApp(model: model, navigatorKey: navigator));
-  await model.start();
+  TidyModel? running;
+  // 버전을 누를 때마다 처음 상태로 돌아가, 정리되는 모습을 다시 볼 수 있다.
+  void restart(bool animate) {
+    running?.stopScan();
+    ThumbCache.clear();
+    final navigator = GlobalKey<NavigatorState>();
+    final model = running = TidyModel(
+      gallery: _DemoGallery(samples, navigator),
+      analyzer: _DemoAnalyzer(samples),
+      store: _MemoryStore(animate),
+    );
+    runApp(TidyApp(key: UniqueKey(), model: model, navigatorKey: navigator));
+    unawaited(model.start());
+  }
+
+  // 페이지의 버전 버튼이 부른다.
+  globalContext['showVersion'] = restart.toJS;
+  restart(true);
 }
 
 class _Sample {
   _Sample(Map<String, Object?> j)
-    : file = j['file']! as String,
+    : data = base64Decode(j['data']! as String),
       bytes = j['bytes']! as int,
       signals = Signals(
         labels: (j['labels'] as Map<String, Object?>? ?? {}).map(
@@ -40,8 +54,17 @@ class _Sample {
         faceCount: j['faces'] as int? ?? 0,
         largestFace: (j['face'] as num? ?? 0).toDouble(),
         text: j['text'] as String? ?? '',
+        metrics: _metrics(j['m']! as Map<String, Object?>),
       ),
       item = _item(j);
+
+  static ImageMetrics _metrics(Map<String, Object?> j) => ImageMetrics(
+    hash: Uint32List.fromList((j['h']! as List).cast<int>()),
+    color: j['rgb']! as int,
+    sharpness: (j['sh']! as num).toDouble(),
+    contrast: (j['ct']! as num).toDouble(),
+    highlight: (j['hl']! as num).toDouble(),
+  );
 
   static PhotoItem _item(Map<String, Object?> j) {
     final at = DateTime.now().subtract(Duration(minutes: j['ago']! as int));
@@ -57,14 +80,10 @@ class _Sample {
     );
   }
 
-  final String file;
+  final Uint8List data;
   final int bytes;
   final Signals signals;
   final PhotoItem item;
-
-  late final Future<Uint8List> data = rootBundle
-      .load('demo/$file')
-      .then((d) => d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes));
 }
 
 class _DemoGallery implements Gallery {
@@ -130,17 +149,9 @@ class _DemoAnalyzer implements Analyzer {
 
   @override
   Future<Signals> read(PhotoItem item) async {
-    final sample = _samples[item.id]!;
     // 휴대폰에서 한 장을 읽는 데 걸리는 시간을 흉내 낸다.
-    await Future<void>.delayed(const Duration(milliseconds: 450));
-    final s = sample.signals;
-    return Signals(
-      labels: s.labels,
-      faceCount: s.faceCount,
-      largestFace: s.largestFace,
-      text: s.text,
-      metrics: computeMetrics(await sample.data),
-    );
+    await Future<void>.delayed(const Duration(milliseconds: 60));
+    return _samples[item.id]!.signals;
   }
 
   @override
@@ -148,6 +159,10 @@ class _DemoAnalyzer implements Analyzer {
 }
 
 class _MemoryStore implements Store {
+  _MemoryStore(this._animate);
+
+  final bool _animate;
+
   @override
   Future<Map<String, Analysis>> loadAnalyses() async => {};
   @override
@@ -157,6 +172,10 @@ class _MemoryStore implements Store {
   @override
   Future<(Map<String, PhotoCategory>, Set<String>)> loadChoices() async =>
       (<String, PhotoCategory>{}, <String>{});
+  @override
+  Future<bool> loadAnimate() async => _animate;
+  @override
+  Future<void> saveAnimate(bool on) async {}
   @override
   Future<void> saveChoices(Map<String, PhotoCategory> moved, Set<String> kept) async {}
 }

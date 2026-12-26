@@ -53,6 +53,15 @@ class TidyModel extends ChangeNotifier {
   /// 지울 목록. 시스템 확인 창을 통과하기 전에는 아무것도 지우지 않는다.
   final marked = <String>{};
 
+  /// 정리할 때 전체 화면 애니메이션을 보여줄지. 끄면 진행 막대만 나온다.
+  bool animate = true;
+
+  Future<void> setAnimate(bool on) async {
+    animate = on;
+    notifyListeners();
+    await store.saveAnimate(on);
+  }
+
   bool scanning = false;
   bool _stop = false;
   int scanDone = 0;
@@ -67,6 +76,7 @@ class TidyModel extends ChangeNotifier {
       final (moved, kept) = await store.loadChoices();
       _moved = moved;
       _kept = kept;
+      animate = await store.loadAnimate();
       await _reload();
     }
     loading = false;
@@ -112,11 +122,12 @@ class TidyModel extends ChangeNotifier {
   bool _isAnalyzed(PhotoItem p) => _analyses[p.id]?.isFreshFor(p) ?? false;
 
   int countIn(ScanRange r) => _inRange(r).length;
+  List<PhotoItem> pendingItems(ScanRange r) => _inRange(r).where((p) => !_isAnalyzed(p)).toList();
   int pendingIn(ScanRange r) => _inRange(r).where((p) => !_isAnalyzed(p)).length;
 
   Future<void> scan(ScanRange range) async {
     if (scanning) return;
-    final queue = _inRange(range).where((p) => !_isAnalyzed(p)).toList();
+    final queue = pendingItems(range);
     scanning = true;
     _stop = false;
     scanDone = 0;
