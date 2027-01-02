@@ -75,7 +75,7 @@ final class BookshelfUITests: XCTestCase {
         let top = titleY(web)
         XCTAssertGreaterThan(top, XCUIScreen.main.screenshot().image.size.height > 700 ? 58 : 30, "제목이 시계에 가리면 안 된다")
         XCTAssertLessThan(top, 200)
-        tap(web.buttons["추가"])
+        tap(web.buttons["추가"], until: any(web, "빠른 입력"))
         // 켜고 끄는 단추는 iOS 판에 따라 단추가 아닌 스위치로 잡힌다
         tap(any(web, "빠른 입력"))
         let line = web.textViews["추가할 작품 검색"].exists ? web.textViews["추가할 작품 검색"] : web.textFields["추가할 작품 검색"]
@@ -91,7 +91,7 @@ final class BookshelfUITests: XCTestCase {
         let kept = web.buttons.matching(NSPredicate(format: "label CONTAINS 'Test Book'")).firstMatch
         XCTAssertTrue(kept.waitForExistence(timeout: 60), "껐다 켜도 남아 있어야 한다")
         sleep(3)
-        tap(web.buttons["추가"])
+        tap(web.buttons["추가"], until: web.buttons["바코드로 넣기"])
         tap(web.buttons["바코드로 넣기"], until: web.staticTexts["바코드 찍기"])
         sleep(3)
         shot("4-barcode")
