@@ -1,0 +1,54 @@
+{
+  "identifier": "6F1C2A90",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9900",
+      "familyShareable": false,
+      "internalID": "6750000001",
+      "localizations": [
+        {
+          "description": "제한 없이 쓰고, 캘린더와 오답노트까지. 내보낼 때 광고도 없어요.",
+          "displayName": "평생 이용권",
+          "locale": "ko"
+        },
+        {
+          "description": "No limits, no ads, plus calendar and more.",
+          "displayName": "Lifetime Access",
+          "locale": "en_US"
+        },
+        {
+          "description": "制限と広告なし。カレンダーと間違いノートも使えます。",
+          "displayName": "買い切り版",
+          "locale": "ja"
+        },
+        {
+          "description": "无数量限制、无广告，并可使用日历和错题本。",
+          "displayName": "终身版",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "無數量限制、無廣告，並可使用行事曆和錯題本。",
+          "displayName": "終身版",
+          "locale": "zh_TW"
+        }
+      ],
+      "productID": "com.leylos.mynotes.lifetime",
+      "referenceName": "Lifetime Access",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6750000000",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "ko",
+    "_storefront": "KOR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

@@ -1,0 +1,52 @@
+name: 나의 노트 아이폰 앱
+
+on:
+  push:
+    paths: ['paper-notes/app/**', 'paper-notes/native/**', '.github/workflows/notes-ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notes-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    strategy: # 빈 맥이 없어 못 도는 때가 있어 두 종류에서 돌린다
+      fail-fast: false
+      matrix:
+        mac: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - name: 빌드 (시뮬레이터)
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -project paper-notes/native/ios/MyNotes.xcodeproj -scheme MyNotes -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGN_IDENTITY=- build | grep -E "error:|warning:|BUILD" | sort -u
+      - name: 빌드 (아이폰, 서명 없이)
+        run: |
+          set -o pipefail
+          xcodebuild -project paper-notes/native/ios/MyNotes.xcodeproj -scheme MyNotes -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning:|BUILD" | sort -u
+      - name: 켜서 PDF 넣고 쓰기, 다시 켜서 남아 있는지 보기
+        run: bash paper-notes/native/ios/check.sh iPhone
+      - name: 평생 이용권 사고, 되살리고, 환불해 보기
+        timeout-minutes: 30 # 바쁜 맥에서는 시뮬레이터가 켜지는 데만 10분이 넘는다
+        run: |
+          set -o pipefail
+          # iOS 26.3~26.5 시뮬레이터는 명령줄 시험에서 시험용 상품을 비워 돌려준다(애플 FB22237318). 그 밖의 가장 새 버전에서 시험한다
+          read -r os dev < <(xcrun simctl list devices available -j | python3 -c "
+          import json, re, sys
+          got = [([int(n) for n in re.findall(r'\d+', r.split('iOS-')[1])], d['udid']) for r, l in json.load(sys.stdin)['devices'].items() if 'iOS-' in r for d in l if d['name'].startswith('iPhone')]
+          v, dev = max(x for x in got if not [26, 3] <= x[0][:2] <= [26, 5])
+          print('.'.join(map(str, v)), dev)")
+          echo "SHOP iOS $os"
+          xcodebuild test -project paper-notes/native/ios/MyNotes.xcodeproj -scheme MyNotes -destination "id=$dev" -derivedDataPath build CODE_SIGN_IDENTITY=- | grep --line-buffered -E "error:|SHOP|Test Case|Testing|TEST"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notes-ios-screens-${{ matrix.mac }}
+          path: shots

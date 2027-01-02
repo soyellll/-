@@ -1,0 +1,47 @@
+{
+ "ko": {
+  "paper": ["논문 옆 여백에\n바로 적어요", "본문과 메모를 선으로 이어요"],
+  "clinical": ["케이스마다\n배운 것을 남겨요", "준비, 과정, 소견, 배운 점까지"],
+  "score": ["악보에 쓰면서\n메트로놈을 켜요", "키와 곡의 순서도 적어 둬요"],
+  "meeting": ["회의에서 정한 것과\n할 일을 한눈에", "기한을 달면 캘린더에 모여요"],
+  "lab": ["실험 과정과 결과를\n한 장에", "사진도 기록 옆에 함께 남겨요"],
+  "exam": ["기출문제와 답안지를\n한 화면에", "시간을 재고 바로 채점해요"],
+  "home": ["하는 일마다\n그 일에 맞는 노트", "제목과 요약으로 찾고 상태별로 모아 봐요"]
+ },
+ "en": {
+  "paper": ["Take notes in the\nmargins of papers", "Link the text to your memo with a line"],
+  "clinical": ["Keep what you\nlearn from each case", "Preparation, steps, findings, takeaways"],
+  "score": ["Mark up scores\nwith a metronome", "Keep the key and song order, too"],
+  "meeting": ["Decisions and tasks\nfrom every meeting", "Due dates gather in one calendar"],
+  "lab": ["Methods and results\non one page", "Keep photos next to your record"],
+  "exam": ["Practice exams with\nan answer sheet", "Time yourself and grade right away"],
+  "home": ["The right note for\neverything you do", "Search notes and filter by status"]
+ },
+ "ja": {
+  "paper": ["論文の余白に\nそのまま書き込む", "本文とメモを線でつなげます"],
+  "clinical": ["症例ごとに\n学んだことを残す", "準備、手順、所見、学んだ点まで"],
+  "score": ["楽譜に書きながら\nメトロノームも", "キーと曲の構成も残せます"],
+  "meeting": ["決まったことも\nやることも一目で", "期限はカレンダーに集まります"],
+  "lab": ["実験の手順と結果を\n1枚に", "写真も記録と一緒に残せます"],
+  "exam": ["過去問は解答用紙を\n開いたまま", "時間を計って、すぐに採点"],
+  "home": ["やることごとに\nぴったりのノート", "タイトルや要約で検索、状態で絞り込み"]
+ },
+ "hans": {
+  "paper": ["论文笔记\n直接写在页边", "用线把正文和批注连起来"],
+  "clinical": ["每个病例\n都留下所学", "准备、过程、所见、心得一一写下"],
+  "score": ["一边标注乐谱\n一边打开节拍器", "调号和段落顺序也能记下"],
+  "meeting": ["会议决定和待办\n一目了然", "加上期限，就会汇总到日历"],
+  "lab": ["实验过程和结果\n记在一页", "照片也和记录放在一起"],
+  "exam": ["做真题时\n答题卡就在旁边", "计时作答，马上评分"],
+  "home": ["每件事都有\n合适的笔记", "按标题和摘要搜索，按状态筛选"]
+ },
+ "hant": {
+  "paper": ["論文筆記\n直接寫在頁邊", "用線把內文和註記連起來"],
+  "clinical": ["每個病例\n都留下所學", "準備、過程、所見、心得一一寫下"],
+  "score": ["一邊標註樂譜\n一邊打開節拍器", "調號和段落順序也能記下"],
+  "meeting": ["會議決定和待辦\n一目了然", "加上期限，就會彙整到行事曆"],
+  "lab": ["實驗過程和結果\n記在一頁", "照片也和紀錄放在一起"],
+  "exam": ["寫考古題時\n答案卡就在旁邊", "計時作答，馬上評分"],
+  "home": ["每件事都有\n合適的筆記", "依標題和摘要搜尋，依狀態篩選"]
+ }
+}

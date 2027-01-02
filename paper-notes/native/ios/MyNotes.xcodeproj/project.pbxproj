@@ -1,0 +1,120 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		A07E00000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000003; };
+		A07E00000000000000000006 /* app in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000005; };
+		A07E00000000000000000008 /* web in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000007; };
+		A07E00000000000000000019 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000001; };
+		A07E00000000000000000048 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000040; };
+		A07E00000000000000000049 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000040; };
+		A07E0000000000000000004A /* MyNotesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000041; };
+		A07E0000000000000000004B /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000044; };
+		A07E0000000000000000004C /* Pretendard-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000045; };
+		A07E0000000000000000004D /* MyNotesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000046; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A07E00000000000000000061 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000060; };
+		A07E00000000000000000062 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000060; };
+		A07E00000000000000000071 /* Shop.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000070; };
+		A07E00000000000000000090 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000091; };
+		A07E00000000000000000094 /* Translate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000095; };
+		A07E00000000000000000075 /* ShopTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000074; };
+		A07E00000000000000000076 /* MyNotes.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A07E00000000000000000072; };
+		A07E000000000000000000A0 /* Ads.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E000000000000000000A1; };
+		A07E000000000000000000A2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A07E000000000000000000A3; };
+		A07E000000000000000000A4 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = A07E000000000000000000A5; };
+/* End PBXBuildFile section */
+/* Begin PBXContainerItemProxy section */
+		A07E00000000000000000053 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = A07E0000000000000000001F; proxyType = 1; remoteGlobalIDString = A07E00000000000000000051; remoteInfo = MyNotesWidget; };
+		A07E0000000000000000007A /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = A07E0000000000000000001F; proxyType = 1; remoteGlobalIDString = A07E0000000000000000001E; remoteInfo = MyNotes; };
+/* End PBXContainerItemProxy section */
+/* Begin PBXCopyFilesBuildPhase section */
+		A07E00000000000000000054 /* Embed Foundation Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (A07E0000000000000000004D, ); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+/* Begin PBXFileReference section */
+		A07E00000000000000000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		A07E00000000000000000002 /* MyNotes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A07E00000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		A07E00000000000000000005 /* app */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app; path = "../../app"; sourceTree = "<group>"; };
+		A07E00000000000000000007 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = "../web"; sourceTree = "<group>"; };
+		A07E00000000000000000040 /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Board.swift"; path = "Board.swift"; sourceTree = "<group>"; };
+		A07E00000000000000000041 /* MyNotesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MyNotesWidget.swift"; path = "MyNotesWidget.swift"; sourceTree = "<group>"; };
+		A07E00000000000000000042 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "Info.plist"; sourceTree = "<group>"; };
+		A07E00000000000000000043 /* MyNotes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "MyNotes.entitlements"; path = "MyNotes.entitlements"; sourceTree = "<group>"; };
+		A07E00000000000000000092 /* MyNotes-iCloud.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "MyNotes-iCloud.entitlements"; path = "MyNotes-iCloud.entitlements"; sourceTree = "<group>"; };
+		A07E00000000000000000044 /* Pretendard-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pretendard-Regular.otf"; path = "fonts/Pretendard-Regular.otf"; sourceTree = "<group>"; };
+		A07E00000000000000000045 /* Pretendard-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Pretendard-SemiBold.otf"; path = "fonts/Pretendard-SemiBold.otf"; sourceTree = "<group>"; };
+		A07E00000000000000000046 /* MyNotesWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyNotesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A07E00000000000000000060 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		A07E00000000000000000070 /* Shop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shop.swift; sourceTree = "<group>"; };
+		A07E00000000000000000091 /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		A07E00000000000000000095 /* Translate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translate.swift; sourceTree = "<group>"; };
+		A07E00000000000000000072 /* MyNotes.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MyNotes.storekit; sourceTree = "<group>"; };
+		A07E00000000000000000073 /* MyNotesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyNotesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A07E00000000000000000074 /* ShopTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopTests.swift; sourceTree = "<group>"; };
+		A07E000000000000000000A1 /* Ads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ads.swift; sourceTree = "<group>"; };
+		A07E000000000000000000A3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		A07E00000000000000000022 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A07E000000000000000000A4, ); runOnlyForDeploymentPostprocessing = 0; };
+		A07E00000000000000000050 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A07E0000000000000000007C /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		A07E0000000000000000001A = {isa = PBXGroup; children = (A07E0000000000000000001B, A07E00000000000000000047, A07E00000000000000000077, A07E0000000000000000001C, A07E00000000000000000043, A07E00000000000000000092, A07E00000000000000000060, A07E00000000000000000072, A07E0000000000000000001D, ); sourceTree = "<group>"; };
+		A07E0000000000000000001B /* MyNotes */ = {isa = PBXGroup; children = (A07E00000000000000000001, A07E000000000000000000A1, A07E000000000000000000A3, A07E00000000000000000070, A07E00000000000000000091, A07E00000000000000000095, A07E00000000000000000003, ); path = MyNotes; sourceTree = "<group>"; };
+		A07E0000000000000000001C /* 웹 화면 */ = {isa = PBXGroup; children = (A07E00000000000000000005, A07E00000000000000000007, ); name = "웹 화면"; sourceTree = "<group>"; };
+		A07E0000000000000000001D /* Products */ = {isa = PBXGroup; children = (A07E00000000000000000002, A07E00000000000000000046, A07E00000000000000000073, ); name = Products; sourceTree = "<group>"; };
+		A07E00000000000000000047 /* MyNotesWidget */ = {isa = PBXGroup; children = (A07E00000000000000000040, A07E00000000000000000041, A07E00000000000000000042, A07E00000000000000000044, A07E00000000000000000045, ); path = MyNotesWidget; sourceTree = "<group>"; };
+		A07E00000000000000000077 /* MyNotesTests */ = {isa = PBXGroup; children = (A07E00000000000000000074, ); path = MyNotesTests; sourceTree = "<group>"; };
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		A07E0000000000000000001E /* MyNotes */ = {isa = PBXNativeTarget; buildConfigurationList = A07E00000000000000000028; buildPhases = (A07E00000000000000000020, A07E00000000000000000022, A07E00000000000000000021, A07E00000000000000000054, ); packageProductDependencies = (A07E000000000000000000A5, ); buildRules = (); dependencies = (A07E00000000000000000052, ); name = MyNotes; productName = MyNotes; productReference = A07E00000000000000000002; productType = "com.apple.product-type.application"; };
+		A07E00000000000000000051 /* MyNotesWidget */ = {isa = PBXNativeTarget; buildConfigurationList = A07E00000000000000000057; buildPhases = (A07E0000000000000000004E, A07E00000000000000000050, A07E0000000000000000004F, ); buildRules = (); dependencies = (); name = MyNotesWidget; productName = MyNotesWidget; productReference = A07E00000000000000000046; productType = "com.apple.product-type.app-extension"; };
+		A07E00000000000000000078 /* MyNotesTests */ = {isa = PBXNativeTarget; buildConfigurationList = A07E0000000000000000007F; buildPhases = (A07E0000000000000000007B, A07E0000000000000000007C, A07E0000000000000000007D, ); buildRules = (); dependencies = (A07E00000000000000000079, ); name = MyNotesTests; productName = MyNotesTests; productReference = A07E00000000000000000073; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		A07E0000000000000000001F /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; }; buildConfigurationList = A07E00000000000000000027; packageReferences = (A07E000000000000000000A6, ); compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, ko, ja, "zh-Hans", "zh-Hant", Base, ); mainGroup = A07E0000000000000000001A; productRefGroup = A07E0000000000000000001D; projectDirPath = ""; projectRoot = ""; targets = (A07E0000000000000000001E, A07E00000000000000000051, A07E00000000000000000078, ); };
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		A07E00000000000000000021 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A07E00000000000000000004, A07E000000000000000000A2, A07E00000000000000000006, A07E00000000000000000008, A07E00000000000000000061, ); runOnlyForDeploymentPostprocessing = 0; };
+		A07E0000000000000000004F /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A07E0000000000000000004B, A07E0000000000000000004C, A07E00000000000000000062, ); runOnlyForDeploymentPostprocessing = 0; };
+		A07E0000000000000000007D /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A07E00000000000000000076, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		A07E00000000000000000020 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A07E00000000000000000019, A07E000000000000000000A0, A07E00000000000000000071, A07E00000000000000000090, A07E00000000000000000094, A07E00000000000000000048, ); runOnlyForDeploymentPostprocessing = 0; };
+		A07E0000000000000000004E /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A07E00000000000000000049, A07E0000000000000000004A, ); runOnlyForDeploymentPostprocessing = 0; };
+		A07E0000000000000000007B /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A07E00000000000000000075, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin PBXTargetDependency section */
+		A07E00000000000000000052 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = A07E00000000000000000051; targetProxy = A07E00000000000000000053; };
+		A07E00000000000000000079 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = A07E0000000000000000001E; targetProxy = A07E0000000000000000007A; };
+/* End PBXTargetDependency section */
+/* Begin XCBuildConfiguration section */
+		A07E00000000000000000023 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; NOTES_AD_APP = "ca-app-pub-3940256099942544~1458002511"; NOTES_AD_UNIT = "ca-app-pub-3940256099942544/4411468910"; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.5; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; NOTES_ID = com.leylos.mynotes.test; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		A07E00000000000000000024 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; NOTES_AD_APP = "ca-app-pub-3940256099942544~1458002511"; NOTES_AD_UNIT = "ca-app-pub-3940256099942544/4411468910"; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.5; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; NOTES_ID = com.leylos.mynotes; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+		A07E00000000000000000025 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = MyNotes.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "MyNotes-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "My Notes"; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_NSCameraUsageDescription = "Used only when you take a photo from the file picker."; INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used only when you record a video from the file picker."; INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Used only when you save an exported image to Photos."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(NOTES_ID)"; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A07E00000000000000000026 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = "MyNotes-iCloud.entitlements"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "MyNotes-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "My Notes"; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_NSCameraUsageDescription = "Used only when you take a photo from the file picker."; INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used only when you record a video from the file picker."; INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Used only when you save an exported image to Photos."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(NOTES_ID)"; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A07E00000000000000000055 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_ENTITLEMENTS = MyNotes.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = MyNotesWidget/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "My Notes"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(NOTES_ID).widget"; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A07E00000000000000000056 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_ENTITLEMENTS = MyNotes.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = MyNotesWidget/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = "My Notes"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(NOTES_ID).widget"; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A07E0000000000000000007E /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(NOTES_ID).tests"; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyNotes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyNotes"; }; name = Debug; };
+		A07E00000000000000000080 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(NOTES_ID).tests"; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyNotes.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyNotes"; }; name = Release; };
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		A07E00000000000000000027 = {isa = XCConfigurationList; buildConfigurations = (A07E00000000000000000023, A07E00000000000000000024, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A07E00000000000000000028 = {isa = XCConfigurationList; buildConfigurations = (A07E00000000000000000025, A07E00000000000000000026, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A07E00000000000000000057 = {isa = XCConfigurationList; buildConfigurations = (A07E00000000000000000055, A07E00000000000000000056, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A07E0000000000000000007F = {isa = XCConfigurationList; buildConfigurations = (A07E0000000000000000007E, A07E00000000000000000080, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		A07E000000000000000000A6 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git"; requirement = { kind = exactVersion; version = 13.13.0; }; };
+/* End XCRemoteSwiftPackageReference section */
+/* Begin XCSwiftPackageProductDependency section */
+		A07E000000000000000000A5 /* GoogleMobileAds */ = {isa = XCSwiftPackageProductDependency; package = A07E000000000000000000A6; productName = GoogleMobileAds; };
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A07E0000000000000000001F;
+}

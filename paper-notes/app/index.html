@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나의 노트</title>
+<meta name="claude:search" content="PDF 논문·전공서적·기출문제·악보·학습노트를 읽으며 필기하는 앱. 기출문제는 OMR 답안지, 제한 시간 타이머, 시험 디데이, 채점이 있다. PDF 좌우에 줄노트·도트노트·민노트를 펴고, 안 읽는 부분을 접고, 두 곳을 연결해 오간다. PubMed에서 서지를 채우고 EndNote RIS를 읽고 쓰며, 참고문헌을 뽑고 번역·요약한다. 모르는 단어를 문장과 함께 모아 뜻과 예문을 채우고 나의 단어장으로 보낸다. 실험노트나 수술 기록처럼 나만의 카테고리를 만들 수 있다. 흑백 화면에 Pretendard 글꼴. A PDF reader and annotation notebook, similar to LiquidText or GoodNotes, with a reference library.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="library">
+  <div class="shelf">
+    <header>
+      <div class="top"><div><h1 id="ltitle"></h1><p id="sync" role="status"></p></div><div class="tmenu" id="tmenu"></div></div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="제목, 저자, 요약 검색" aria-label="서재에서 찾기">
+        <select id="stf" aria-label="상태"></select>
+        <select id="sby" aria-label="묶는 방법"></select>
+        <select id="ssort" aria-label="순서"><option value="open">최근에 연 순</option><option value="add">최근에 넣은 순</option><option value="title">제목 순</option><option value="author">저자 순</option><option value="year">최근 연도 순</option></select>
+      </div>
+      <div class="tabs" id="plist" role="group" hidden></div>
+      <div class="tabs" id="tlist" role="group" aria-label="주제"></div>
+      <div id="pickbar" hidden><b id="pickn"></b><button type="button" class="txt" id="pconti" hidden>콘티 만들기</button><button type="button" class="txt" id="ptwo" hidden>동시에 보기</button><button type="button" class="txt" id="pcmp" hidden>비교표</button><button type="button" class="txt" id="pgrp" hidden>묶기</button><button type="button" class="txt" id="ptopic">주제 정하기</button><button type="button" class="txt" id="pmove">카테고리 옮기기</button><button type="button" class="txt" id="pexp">EndNote로</button><button type="button" class="txt" id="pdel">삭제</button><button type="button" class="txt" id="pend">해제</button></div>
+    </header>
+    <div id="items"></div>
+  </div>
+  <div id="dock"><nav id="kinds" aria-label="카테고리"></nav><button type="button" id="badd" aria-haspopup="true" aria-expanded="false"></button></div>
+</main>
+
+<main id="reader" hidden>
+  <header>
+    <div class="bar">
+      <button type="button" class="ib" id="bback" aria-label="서재로"></button>
+      <div class="rt"><h1 id="rtitle"></h1><button type="button" id="bpage" title="쪽 이동과 찾기"></button></div>
+      <button type="button" class="tb" id="bundo" aria-label="되돌리기"></button><button type="button" class="tb" id="bredo" aria-label="다시 하기"></button>
+      <button type="button" class="tb" id="bnote" aria-label="노트" aria-haspopup="true"></button><button type="button" class="tb" id="bomr" aria-label="OMR" hidden></button><button type="button" class="tb" id="bdue" aria-label="캘린더" hidden></button><button type="button" class="tb" id="bquick" aria-label="최근 노트"></button><button type="button" class="tb" id="bmet" aria-label="메트로놈" hidden></button><button type="button" class="tb" id="bpanel" aria-label="정리 칸"></button><button type="button" class="tb" id="bmoreR" aria-label="더 보기" aria-haspopup="true"></button>
+    </div>
+    <div class="bar two"><div id="tools" role="toolbar" aria-label="도구"></div></div>
+    <div id="flow" role="group" aria-label="곡의 흐름" hidden></div>
+  </header>
+  <div class="work">
+    <div id="vwrap">
+      <div id="sc" tabindex="-1"><div id="content"></div></div>
+      <canvas id="live"></canvas>
+      <div id="opts"></div>
+      <div id="vload" role="status"></div>
+      <div id="linkbar" hidden><span>연결할 자리를 누르세요</span><button type="button" id="lcancel">취소</button></div>
+      <button type="button" id="goback" hidden>보던 곳으로</button>
+      <div id="zoombar"><button type="button" class="ib" id="bzout" aria-label="작게"></button><button type="button" id="bfit"></button><button type="button" class="ib" id="bzin" aria-label="크게"></button></div>
+      <section id="omr" aria-label="OMR 답안지" hidden></section>
+      <div id="pip" hidden></div>
+      <div id="metro" hidden></div>
+      <div id="pop" hidden></div>
+    </div>
+    <aside id="panel"><div class="ph"><div id="ptabs" class="tabs" role="tablist"></div><button type="button" class="ib" id="pclose" aria-label="정리 칸 닫기"></button></div><div id="pbody"></div></aside>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<datalist id="topics"></datalist>
+<input type="file" id="file" multiple hidden><input type="file" id="media" multiple hidden><input type="file" id="file1" accept="application/pdf,.pdf" hidden>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="js/say.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/util.js"></script>
+<script src="js/bib.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/types.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services.js"></script>
+<script src="js/pro.js"></script>
+<script src="js/words.js"></script>
+<script src="js/sym.js"></script>
+<script src="js/due.js"></script>
+<script src="js/doc.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/glyphs.js"></script>
+<script src="js/music.js"></script>
+<script src="js/media.js"></script>
+<script src="js/song.js"></script>
+<script src="js/float.js"></script>
+<script src="js/metro.js"></script>
+<script src="js/cal.js"></script>
+<script src="js/cite.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/toc.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/group.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/case.js"></script>
+<script src="js/proto.js"></script>
+<script src="js/run.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/tape.js"></script>
+<script src="js/recall.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/wrong.js"></script>
+<script src="js/trans.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/cats.js"></script>
+<script src="js/stat.js"></script>
+<script src="js/papers.js"></script>
+<script src="js/quick.js"></script>
+<script src="js/library.js"></script>
+<script src="js/export.js"></script>
+<script src="js/reper.js"></script>
+<script src="js/conti.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/main.js"></script>
+<script>
+for (const [i, n] of [['bback', 'back'], ['bzout', 'minus'], ['bzin', 'plus'], ['pclose', 'x']]) $('#' + i).append(icon(n));
+for (const [i, n, t] of [['bundo', 'undo', '되돌리기'], ['bredo', 'redo', '다시'], ['bnote', 'notes', '노트'], ['bomr', 'omr', 'OMR'], ['bmet', 'metro', '메트로놈'], ['bdue', 'cal', '캘린더'], ['bquick', 'recent', '최근'], ['bpanel', 'sum', '정리'], ['bmoreR', 'more', '더 보기']]) $('#' + i).append(icon(n), h('span', {}, $t(t)));
+App.start();
+</script>
+</body>
+</html>
