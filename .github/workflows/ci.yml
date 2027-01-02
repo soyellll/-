@@ -68,12 +68,16 @@ jobs:
           if-no-files-found: ignore
 
   ios:
-    runs-on: macos-latest
+    # arm64 맥(macos-latest)은 자리가 모자라 배정이 안 될 때가 많다.
+    runs-on: macos-15-intel
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
-      - run: flutter build ios --release --no-codesign
+      - run: |
+          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer
+          flutter build ios --release --no-codesign
       - name: 언어별 앱 이름과 알림 문구가 들어갔는지
         run: |
           cd build/ios/iphoneos/Runner.app
@@ -92,7 +96,6 @@ jobs:
           done
 
   ios-real-albums:
-    # arm64 맥(macos-latest)은 자리가 모자라 배정이 안 될 때가 많다.
     runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
