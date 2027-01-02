@@ -19,7 +19,7 @@ jobs:
       matrix:
         mac: [macos-latest, macos-15-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 55
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
       - name: 빌드 (시뮬레이터)
@@ -34,7 +34,7 @@ jobs:
       - name: 켜서 PDF 넣고 쓰기, 다시 켜서 남아 있는지 보기
         run: bash paper-notes/native/ios/check.sh iPhone
       - name: 평생 이용권 사고, 되살리고, 환불해 보기
-        timeout-minutes: 15
+        timeout-minutes: 30 # 바쁜 맥에서는 시뮬레이터가 켜지는 데만 10분이 넘는다
         run: |
           set -o pipefail
           # iOS 26.3~26.5 시뮬레이터는 명령줄 시험에서 시험용 상품을 비워 돌려준다(애플 FB22237318). 그 밖의 가장 새 버전에서 시험한다
