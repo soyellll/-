@@ -8,27 +8,27 @@
       "internalID": "6750000001",
       "localizations": [
         {
-          "description": "비교, 카테고리, 콘티, 기출 채점은 제한 없이, 오답노트까지 써요.",
+          "description": "제한 없이 쓰고, 캘린더와 오답노트까지. 내보낼 때 광고도 없어요.",
           "displayName": "평생 이용권",
           "locale": "ko"
         },
         {
-          "description": "No limits, plus the mistakes notebook.",
+          "description": "No limits, no ads, plus calendar and more.",
           "displayName": "Lifetime Access",
           "locale": "en_US"
         },
         {
-          "description": "比較、カテゴリ、採点などが無制限に。間違いノートも使えます。",
+          "description": "制限と広告なし。カレンダーと間違いノートも使えます。",
           "displayName": "買い切り版",
           "locale": "ja"
         },
         {
-          "description": "论文比较、类别、曲目单、批改不限数量，并可使用错题本。",
+          "description": "无数量限制、无广告，并可使用日历和错题本。",
           "displayName": "终身版",
           "locale": "zh_CN"
         },
         {
-          "description": "論文比較、類別、曲目單、批改不限數量，並可使用錯題本。",
+          "description": "無數量限制、無廣告，並可使用行事曆和錯題本。",
           "displayName": "終身版",
           "locale": "zh_TW"
         }

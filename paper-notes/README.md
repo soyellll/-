@@ -106,7 +106,8 @@ node test/e2e.js      # 실제 브라우저에서 펜·손가락 입력까지 (p
 
 ## 평생 이용권 (앱내 결제)
 
-- 한 번 사는 상품 하나(`com.leylos.mynotes.lifetime`, 9,900원)다. 무료 한도는 `app/js/pro.js`의 `FREE`: 논문 비교 3편, 새 카테고리 2개, 홈 화면 카테고리 4개, 콘티 5개, 기출 채점은 시험지 3개. 오답노트는 이용권이 있어야 만든다(이미 만든 것은 그대로 쓴다). 테이프와 백지학습은 무료다.
+- 한 번 사는 상품 하나(`com.leylos.mynotes.lifetime`, 9,900원)다. 무료 한도는 `app/js/pro.js`의 `FREE`: 논문 비교 3편, 새 카테고리 2개, 홈 화면 카테고리 4개, 콘티 5개, 기출 채점은 시험지 3개, 테이프 레이어는 노트마다 1개. 오답노트는 이용권이 있어야 만든다(이미 만든 것은 그대로 쓴다). 캘린더(앱의 창과 홈 화면 위젯)는 흐리게 비치고 자물쇠가 보이며, 노트에 적은 기한은 그대로 쓴다. 백지학습은 무료다.
+- 광고(`Ads.swift`, 구글 애드몹)는 무료에서 PDF로 내보낼 때만 나온다. 이용권이 있으면 광고 도구를 켜지 않는다. 맞춤형 광고와 추적 권한은 쓰지 않는다. 광고 번호는 Xcode의 `NOTES_AD_APP`, `NOTES_AD_UNIT`이고, 시험용 번호로 올린 앱에는 광고가 나오지 않는다. 개인정보 신고 답안은 `store/개인정보_신고.md`에 있다.
 - 한도는 새로 더할 때만 본다. 이미 있는 자료, 백업, 내보내기는 막지 않는다. 앱스토어가 없는 곳(브라우저)에는 한도도 메뉴도 없다.
 - 사고, 되살리고, 환불을 아는 일은 `native/ios/MyNotes/Shop.swift`가 하고, `native/ios/MyNotesTests`가 `MyNotes.storekit`으로 시험한다. 한도와 창은 `test/native.js`가 본다.
 
@@ -129,6 +130,6 @@ VEROVIO=verovio node store/shots.js out/fonts out/shots ko,en,ja,hans,hant iphon
 node store/pack.js out/shots out/fonts out/listing.json out/올릴것
 ```
 
-개인정보 처리방침은 `docs/privacy.html` 한 장에 다섯 언어가 있다. 글을 고치면 `docs/fonts`의 글꼴도 다시 줄인다: `python3 -m fontTools.subset ../assets/fonts/Pretendard-Regular.otf --text-file=docs/privacy.html --flavor=woff2 --output-file=docs/fonts/regular.woff2` (bold, jp-regular, jp-bold도 같다). 새로 밖으로 보내는 정보가 생기면 3번을 고친다.
+개인정보 처리방침은 `docs/privacy.html` 한 장에 다섯 언어가 있다. 글을 고치면 `docs/fonts`의 글꼴도 다시 줄인다: `python3 -m fontTools.subset ../assets/fonts/Pretendard-Regular.otf --text-file=docs/privacy.html --flavor=woff2 --output-file=docs/fonts/regular.woff2` (bold, jp-regular, jp-bold도 같다). 새로 밖으로 보내는 정보가 생기면 3번을, 광고가 바뀌면 4번과 `store/개인정보_신고.md`를 고친다.
 
 안드로이드 앱은 아직 없어 구글 화면 사진은 없다. 소개 글과 그림만 있다.

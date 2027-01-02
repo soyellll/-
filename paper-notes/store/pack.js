@@ -33,6 +33,7 @@ h1{font-size:76px;letter-spacing:-.04em;line-height:1.15}p{font-size:29px;font-w
     fs.writeFileSync(path.join(out, name, '개인정보_처리방침.txt'), await p.evaluate(() => [...document.querySelector('article:not([hidden])').children].flatMap(e => e.tagName === 'UL' ? [...e.children].map(x => '• ' + x.innerText) : [(e.tagName === 'H2' ? '\n' : '') + e.innerText]).join('\n') + '\n')); await p.close();
     console.log(name);
   }));
+  fs.copyFileSync(path.join(__dirname, '개인정보_신고.md'), path.join(out, '개인정보_신고.md'));
   fs.cpSync(path.join(root, 'docs'), path.join(out, '개인정보_처리방침_웹페이지'), {recursive: true});
   await b.close();
 })().catch(e => { console.error(e); process.exit(1); });
