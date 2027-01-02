@@ -92,8 +92,7 @@ final class BookshelfUITests: XCTestCase {
         XCTAssertTrue(kept.waitForExistence(timeout: 60), "껐다 켜도 남아 있어야 한다")
         sleep(3)
         tap(web.buttons["추가"])
-        tap(web.buttons["바코드로 넣기"])
-        XCTAssertTrue(web.staticTexts["바코드 찍기"].waitForExistence(timeout: 10))
+        tap(web.buttons["바코드로 넣기"], until: web.staticTexts["바코드 찍기"])
         sleep(3)
         shot("4-barcode")
         tap(web.buttons["닫기"], until: web.buttons["취소"])
@@ -265,12 +264,17 @@ final class BookshelfUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(web.staticTexts["나의 책장"].waitForExistence(timeout: 60))
         sleep(2)
-        tap(any(web, "둘러보기"), until: web.buttons["구입하기"])
+        tap(any(web, "둘러보기"), until: web.buttons["잠긴 기능. 이용권 보기"])
+        sleep(1)
+        shot("p-locked")
+        tap(web.buttons["잠긴 기능. 이용권 보기"], until: web.buttons["구입하기"])
         let price = web.staticTexts.matching(NSPredicate(format: "label CONTAINS '12,000'")).firstMatch
         let shown = price.waitForExistence(timeout: 30)
         shot("p-buy")
         if !shown {
             // 잠금을 풀어 두어야 뒤 시험이 함께 실패하지 않는다
+            web.buttons.matching(NSPredicate(format: "label == '닫기'")).allElementsBoundByIndex.last(where: \.isHittable)?.tap()
+            sleep(1)
             tap(web.buttons["닫기"])
             sleep(1)
             tap(any(web, "설정"), until: any(web, "유료 기능 다시 열기"))
