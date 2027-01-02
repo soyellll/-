@@ -1,6 +1,6 @@
 import StoreKit
 
-/// 한 번만 사는 전체 기능. 가격은 App Store Connect에 정한 값을 그대로 받아 보여 준다.
+/// 한 번만 사는 전체 이용권. 가격은 App Store Connect에 정한 값을 그대로 받아 보여 준다.
 enum Store {
     static let id = "com.leylos.mybooks.pro"
     private static var watch: Task<Void, Never>?

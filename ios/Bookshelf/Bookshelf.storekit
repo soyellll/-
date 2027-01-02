@@ -11,17 +11,17 @@
       "localizations" : [
         {
           "description" : "둘러보기, 정산 비디오, 내 영화, 위젯, 컬렉션",
-          "displayName" : "전체 기능",
+          "displayName" : "전체 이용권",
           "locale" : "ko"
         },
         {
           "description" : "Look around, report video, films and widgets",
-          "displayName" : "Full version",
+          "displayName" : "Full pass",
           "locale" : "en_US"
         }
       ],
       "productID" : "com.leylos.mybooks.pro",
-      "referenceName" : "전체 기능",
+      "referenceName" : "전체 이용권",
       "type" : "NonConsumable"
     }
   ],
