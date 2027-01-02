@@ -5,6 +5,12 @@
 const PAGE = 'https://raw.githubusercontent.com/leyloslog/myseries/claude/awesome-cray-xw9wqj/index.html';
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
+// 소개 글에서 꾸밈 기호를 빼고 글자만 남깁니다
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', mdash: '—', ndash: '–' };
+const plain = t => String(t || '').replace(/<\s*(br|\/p|\/div|\/li)\b[^>]*>/gi, '\n').replace(/<[^>]*>/g, '')
+  .replace(/&(#x?[\da-f]+|\w+);/gi, (m, k) => { if (k[0] !== '#') return ENT[k.toLowerCase()] ?? m; const n = /^#x/i.test(k) ? parseInt(k.slice(2), 16) : +k.slice(1); return n > 31 && n < 0x110000 ? String.fromCodePoint(n) : ''; })
+  .replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500);
+
 const toBook = b => ({
   id: String(b.itemId),
   title: b.title || '',
@@ -15,6 +21,8 @@ const toBook = b => ({
   tall: b.length > 0 ? b.length : 0, // 책 세로 길이(mm)
   price: b.shopPrice > 0 ? Math.round(b.shopPrice) : 0, // 정가(원)
   genre: (b.goodsSortNm || '').split('-').slice(1, 2).join('').trim(),
+  intro: plain(b.contentDetail?.bookIntroduction), // 책 소개
+  plot: plain(b.contentDetail?.bookSummary), // 줄거리
 });
 
 // 예스24에 한 번 묻고, 책 목록이나 오류 응답을 돌려줍니다
@@ -51,7 +59,7 @@ async function books(q, id, key) {
   if (!Array.isArray(home)) { if (!away.length) return home; home = []; }
   const items = [], seen = new Set();
   for (let i = 0; i < Math.max(home.length, away.length); i++) for (const b of [home[i], away[i]]) if (b && !seen.has(b.id)) { seen.add(b.id); items.push(b); }
-  return json({ items: items.slice(0, 20) });
+  return json({ items: items.slice(0, 20).map(({ intro, plot, ...b }) => b) }); // 소개 글은 한 권을 열 때만 보냅니다
 }
 
 // 구글 북스 분류를 책장에서 쓰는 장르 이름으로 바꿉니다
@@ -64,7 +72,7 @@ const TOPIC = {
   cooking: '요리', travel: '여행', 'health & fitness': '건강 취미', 'sports & recreation': '건강 취미', 'crafts & hobbies': '건강 취미', 'house & home': '가정 살림', 'family & relationships': '가정 살림',
   'comics & graphic novels': '만화', 'foreign language study': '국어 외국어 사전', 'language arts & disciplines': '국어 외국어 사전',
 };
-const toGoogle = v => {
+const toGoogle = (v, one) => {
   const i = v.volumeInfo || {};
   const topic = String(i.categories?.[0] || '').split(' / ')[0].trim();
   return {
@@ -78,6 +86,7 @@ const toGoogle = v => {
     price: 0,
     genre: TOPIC[topic.toLowerCase()] || topic.slice(0, 20),
     cover: !!i.imageLinks,
+    ...(one ? { intro: plain(i.description) } : {}),
   };
 };
 
@@ -95,7 +104,7 @@ async function google(q, id, key, country) {
   if (id && res.status === 404) return json({ items: [] });
   if (res.status === 401 || res.status === 403 || res.status === 400 && /key/i.test(body?.error?.message || '')) return json({ error: '구글 북스 인증키를 확인해 주세요' }, 502);
   if (!res.ok || !body) return json({ error: '구글 북스가 응답하지 않습니다' }, 502);
-  return json({ items: (id ? [body] : body.items || []).filter(v => /^[\w-]{12}$/.test(v.id || '') && v.volumeInfo?.title).map(toGoogle) });
+  return json({ items: (id ? [body] : body.items || []).filter(v => /^[\w-]{12}$/.test(v.id || '') && v.volumeInfo?.title).map(v => toGoogle(v, !!id)) });
 }
 
 async function cover(id, part) {

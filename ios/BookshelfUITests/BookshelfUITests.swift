@@ -155,6 +155,10 @@ final class BookshelfUITests: XCTestCase {
         tap(web.buttons["이미지로 저장"], until: any(web, "표지 모음"))
         tap(any(web, "둘러보기"), until: any(web, "직접 고르기"))
         sleep(2)
+        shot("y-image")
+        tap(any(web, "나란히"))
+        tap(any(web, "비디오"), until: any(web, "비디오로 저장"))
+        sleep(2)
         shot("y-making")
         XCTAssertTrue(made(app, web), "정산 둘러보기 비디오가 만들어져야 한다")
         tap(any(web, "직접 고르기"))
@@ -176,6 +180,10 @@ final class BookshelfUITests: XCTestCase {
         XCTAssertTrue(web.staticTexts["나의 책장"].waitForExistence(timeout: 60))
         sleep(2)
         tap(any(web, "둘러보기"), until: any(web, "기울이기"))
+        // 길게 늘어선 모양으로 바꿔 비디오까지 만든다
+        tap(any(web, "길게"))
+        sleep(2)
+        shot("x-long")
         let done = web.staticTexts["비디오를 다 만들었습니다."]
         tap(any(web, "비디오"), until: any(web, "비디오로 저장"))
         sleep(6)
@@ -233,6 +241,7 @@ final class BookshelfUITests: XCTestCase {
         XCTAssertTrue(any(web, "책 정보 복사").waitForExistence(timeout: 15), "둘러보기 위에 기록 창이 떠야 한다")
         sleep(1)
         shot("w-record")
+        XCTAssertTrue(any(web, "컬렉션에 저장").exists, "아래 단추가 보여야 한다")
         // 창이 제목 높이로 쪼그라들면 닫기 단추가 화면 가운데에 온다
         XCTAssertLessThan(web.buttons.matching(NSPredicate(format: "label == '닫기'")).allElementsBoundByIndex.map(\.frame.midY).filter(\.isFinite).max() ?? .infinity, app.frame.height * 0.35, "기록 창에 내용이 보여야 한다")
     }

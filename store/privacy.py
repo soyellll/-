@@ -4,7 +4,7 @@
 import base64, io, os, sys
 from fontTools import subset
 
-fonts, date, mail = sys.argv[1], (sys.argv[2:] + ['2027-01-01'])[0], (sys.argv[3:] + ['leyloslog@gmail.com'])[0]
+fonts, date, mail = sys.argv[1], (sys.argv[2:] + ['2027-01-03'])[0], (sys.argv[3:] + ['leyloslog@gmail.com'])[0]
 A = lambda u, t: f'<a href="{u}">{t}</a>'
 CF, GG, WM, JD = 'https://www.cloudflare.com/privacypolicy/', 'https://policies.google.com/privacy', 'https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net'
 # (언어, 버튼 이름, 제목, 앱 이름, 시행일, 요약, [(소제목, [문단 또는 목록])])
@@ -17,7 +17,7 @@ P = [
  ('2. 검색할 때 보내는 정보', ['책이나 영화를 검색하거나 바코드를 찍거나 여러 제목을 한꺼번에 가져오면, 찾는 데 필요한 정보만 보내요. 별점, 메모, 사진은 보내지 않아요.',
   ['검색 서버(Cloudflare): 검색어, 바코드 번호, 고른 작품의 번호를 보내요. 인터넷에 접속할 때 전달되는 IP 주소와 기기 종류도 함께 전달돼요. 오류를 찾으려고 이런 요청 기록이 며칠 동안 남을 수 있어요. ' + A(CF, 'Cloudflare 개인정보처리방침'),
    '예스24, 영화진흥위원회, 구글 북스: 검색 서버가 대신 물어봐서 검색어나 작품 번호만 전달돼요. 구글 북스에는 접속한 나라도 전달돼요. 내 IP 주소는 전달하지 않아요. ' + A(GG, '구글 개인정보처리방침'),
-   '위키데이터: 영화를 여기서 찾을 때는 기기에서 바로 접속하므로 검색어와 IP 주소가 전달돼요. ' + A(WM, '위키미디어 개인정보 보호정책')]]),
+   '위키데이터, 위키백과: 영화를 여기서 찾거나 영화 창을 열어 소개 글을 볼 때는 기기에서 바로 접속하므로 검색어나 영화 제목, IP 주소가 전달돼요. ' + A(WM, '위키미디어 개인정보 보호정책')]]),
  ('3. 글꼴과 도구를 받을 때', ['화면 글꼴과, 바코드나 사진 속 글자를 읽는 도구는 jsDelivr에서 받아요. 이때 IP 주소와 기기 종류가 전달돼요. 바코드와 글자는 기기 안에서 읽고, 사진은 보내지 않아요. ' + A(JD, 'jsDelivr 개인정보처리방침')]),
  ('4. 권한', [['카메라: 바코드를 읽고 표지나 문장을 찍을 때 써요. 거절해도 직접 적거나 사진을 골라 넣을 수 있어요.', '사진에 저장: 정산 이미지와 비디오, 구절 이미지를 사진 앱에 넣을 때만 써요.', '움직임 센서: 둘러보기 화면에서 기울기에 따라 책장을 움직일 때만 써요. 측정값은 저장하거나 보내지 않아요.'], '권한은 기기 설정에서 언제든 바꿀 수 있어요.']),
  ('5. 보관과 삭제', ['기록은 직접 지우기 전까지 기기에 남아요. 앱을 지우면 함께 지워지고 되살릴 수 없으니, 필요하면 설정의 백업에서 파일로 저장해 두세요. 백업 파일은 직접 고른 곳에만 저장돼요. 내 계정에 남은 기기 백업은 기기 설정에서 지울 수 있어요.']),
@@ -32,7 +32,7 @@ P = [
  ('2. Information sent when you search', ['When you search for a book or film, scan a barcode, or import a list of titles, only what is needed to find them is sent. Your ratings, notes, and photos are not.',
   ['Search server (Cloudflare): receives your search text, barcode number, and the ID of the title you pick. Your IP address and device type are also passed along, as with any internet connection. Records of these requests may be kept for several days to find errors. ' + A(CF, 'Cloudflare Privacy Policy'),
    'YES24, the Korean Film Council, and Google Books: the search server asks on your behalf, so they receive only the search text or title ID. Google Books also receives the country you are connecting from. Your IP address is not passed on. ' + A(GG, 'Google Privacy Policy'),
-   'Wikidata: when films are looked up here, your device connects directly, so your search text and IP address are sent. ' + A(WM, 'Wikimedia Privacy Policy')]]),
+   'Wikidata, Wikipedia: when you look up films here, or open a film to read its introduction, your device connects directly, so your search text or the film title and your IP address are sent. ' + A(WM, 'Wikimedia Privacy Policy')]]),
  ('3. When the app gets fonts and tools', ['The display font and the tools that read barcodes and text in photos come from jsDelivr, which receives your IP address and device type. Barcodes and text are read on your device, and your photos are not sent. ' + A(JD, 'jsDelivr Privacy Policy')]),
  ('4. Permissions', [['Camera: used to read barcodes and to take pictures of covers or passages. If you decline, you can still type or choose a photo.', 'Add to Photos: used only to save report images and videos and quote images to your photo library.', 'Motion sensor: used only to move the shelf as you tilt your phone in Look around. Readings are never stored or sent.'], 'You can change permissions at any time in your device’s settings.']),
  ('5. Storage and deletion', ['Your records stay on your device until you delete them. Deleting the app deletes them too, and they cannot be recovered, so save a backup file from Settings if you want to keep them. Backup files are saved only where you choose. You can delete device backups in your account from your device’s settings.']),
@@ -47,7 +47,7 @@ P = [
  ('2. 検索するときに送信する情報', ['本や映画を検索したとき、バーコードを読み取ったとき、複数のタイトルをまとめて取り込んだときは、探すために必要な情報だけを送信します。評価、メモ、写真は送信しません。',
   ['検索サーバー（Cloudflare）：検索語、バーコード番号、選んだ作品の番号を送信します。インターネット接続時に伝わるIPアドレスと端末の種類も送信されます。不具合を調べるため、こうしたリクエストの記録が数日間残ることがあります。' + A(CF, 'Cloudflareのプライバシーポリシー'),
    'YES24、韓国映画振興委員会、Google Books：検索サーバーが代わりに問い合わせるため、検索語または作品番号だけが伝わります。Google Booksには接続元の国も伝わります。IPアドレスは伝えません。' + A(GG, 'Googleのプライバシーポリシー'),
-   'ウィキデータ：映画をここで探すときは端末から直接接続するため、検索語とIPアドレスが伝わります。' + A(WM, 'ウィキメディアのプライバシーポリシー')]]),
+   'ウィキデータ、ウィキペディア：映画をここで探すときや、映画を開いて紹介文を見るときは端末から直接接続するため、検索語または映画の題名とIPアドレスが伝わります。' + A(WM, 'ウィキメディアのプライバシーポリシー')]]),
  ('3. フォントとツールを受け取るとき', ['画面のフォントと、バーコードや写真の文字を読み取るツールはjsDelivrから受け取ります。このとき、IPアドレスと端末の種類が伝わります。バーコードと文字は端末の中で読み取り、写真は送信しません。' + A(JD, 'jsDelivrのプライバシーポリシー')]),
  ('4. 権限', [['カメラ：バーコードの読み取りと、表紙や文章の撮影に使います。許可しなくても、入力したり写真を選んだりできます。', '写真への追加：まとめの画像と動画、文章の画像を写真アプリに保存するときだけ使います。', 'モーションセンサー：「見てまわる」画面で、傾きに合わせて本棚を動かすときだけ使います。測定値は保存も送信もしません。'], '権限は端末の設定からいつでも変更できます。']),
  ('5. 保存と削除', ['記録は、ご自身で削除するまで端末に残ります。アプリを削除すると記録も削除され、元に戻せません。必要な場合は、設定のバックアップからファイルに保存してください。バックアップファイルは、ご自身で選んだ場所にだけ保存されます。アカウントに残った端末のバックアップは、端末の設定から削除できます。']),
@@ -62,7 +62,7 @@ P = [
  ('2. 搜索时发送的信息', ['搜索图书或电影、扫描条形码或批量导入名称时，只发送查找所需的信息，不会发送评分、笔记和照片。',
   ['搜索服务器（Cloudflare）：接收搜索词、条形码编号和所选作品的编号。连接网络时，IP 地址和设备类型也会一并传送。为查找错误，这些请求记录可能会保留数天。' + A(CF, 'Cloudflare 隐私政策'),
    'YES24、韩国电影振兴委员会和 Google Books：由搜索服务器代为查询，因此只会收到搜索词或作品编号。Google Books 还会收到你连接网络时所在的国家或地区。不会转发你的 IP 地址。' + A(GG, 'Google 隐私权政策'),
-   '维基数据：在此查找电影时，设备会直接连接，因此会发送搜索词和 IP 地址。' + A(WM, '维基媒体隐私政策')]]),
+   '维基数据、维基百科：在此查找电影，或打开电影查看简介时，设备会直接连接，因此会发送搜索词或电影名称以及 IP 地址。' + A(WM, '维基媒体隐私政策')]]),
  ('3. 获取字体和工具时', ['界面字体，以及识别条形码和照片文字的工具来自 jsDelivr，此时会传送 IP 地址和设备类型。条形码和文字识别在设备中完成，不会发送照片。' + A(JD, 'jsDelivr 隐私政策')]),
  ('4. 权限', [['相机：用于扫描条形码，以及拍摄封面或文字。拒绝后仍可手动输入或选择照片。', '添加到照片：仅用于将统计图片和视频、摘录图片保存到相册。', '运动传感器：仅用于在“浏览”画面中随倾斜移动书架。测量值不会保存或发送。'], '可以随时在设备设置中更改权限。']),
  ('5. 保存与删除', ['记录会一直保留在设备中，直到你自行删除。删除 App 时记录也会一并删除，且无法恢复，如需保留，请在设置的备份中保存为文件。备份文件只会保存到你选择的位置。账户中的设备备份可以在设备设置中删除。']),
