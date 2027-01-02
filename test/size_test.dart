@@ -14,6 +14,7 @@ import 'package:photo_tidy/ui/home_screen.dart';
 import 'package:photo_tidy/ui/photo_grid.dart';
 import 'package:photo_tidy/ui/photo_screen.dart';
 import 'package:photo_tidy/ui/style.dart';
+import 'package:photo_tidy/ui/swipe_screen.dart';
 import 'package:photo_tidy/ui/thumb.dart';
 
 import 'fakes.dart';
@@ -316,10 +317,10 @@ void main() {
     expect(AlbumBook.fromJson(old).libraryColumns, 5);
   });
 
-  testWidgets('광고는 정리 화면 아래에만 있고, 하단 탭과 떨어져 있고, 목록 끝을 가리지 않는다', (t) async {
-    addTearDown(() => adView = null);
-    adView = (_, spot) => ColoredBox(key: ValueKey(spot), color: const Color(0xFF888888));
-    final banner = find.byKey(const ValueKey(AdSpot.banner));
+  testWidgets('띠 광고는 정리 화면 아래에만 있고, 하단 탭과 떨어져 있고, 목록 끝을 가리지 않는다', (t) async {
+    addTearDown(() => ads = null);
+    ads = FakeAds();
+    final banner = find.byKey(FakeAds.bannerKey);
     await launch(t, scan: true);
     expect(banner, findsNothing, reason: '보관함');
     final tab = find.descendant(of: find.byType(HomeScreen), matching: find.text('정리'));
@@ -334,18 +335,130 @@ void main() {
     await t.drag(find.byType(CustomScrollView).last, const Offset(0, -4000));
     await settle(t);
     expect(t.getRect(find.byType(PhotoThumb).last).bottom, lessThan(t.getRect(banner).top));
-
-    // 정리하는 동안에는 띠 대신 큰 네모가 나온다.
-    m.scanning = true;
-    m.resizeAlbums(1);
+    m.earnAdFree();
     await settle(t);
-    await t.drag(find.byType(CustomScrollView).last, const Offset(0, 9000));
-    await settle(t);
-    expect(banner, findsNothing);
-    expect(t.getSize(find.byKey(const ValueKey(AdSpot.waiting))), const Size(300, 250));
-    m.scanning = false;
-    m.resizeAlbums(-1);
-    await settle(t);
-    expect(banner, findsOneWidget);
+    expect(banner, findsNothing, reason: '보상으로 쉬는 중');
   });
+
+  testWidgets('정리를 시작하면 보상형 광고를 권하고, 끝까지 봤을 때만 다른 광고가 쉰다', (t) async {
+    addTearDown(() => ads = null);
+    final fake = ads = FakeAds();
+    await launch(t);
+    final context = t.element(find.byType(HomeScreen));
+    Future<void> offer(int n, String? answer) async {
+      offerAd(context, n).ignore();
+      await settle(t);
+      if (answer != null) await t.tap(find.text(answer));
+      await settle(t);
+    }
+
+    await offer(99, null);
+    expect(find.text('광고 보기'), findsNothing, reason: '금방 끝나는 정리');
+    await offer(100, '괜찮아요');
+    expect((fake.rewards, m.adFree), (0, false));
+    await offer(100, '광고 보기');
+    expect((fake.rewards, m.adFree), (1, false), reason: '중간에 닫음');
+    fake.watched = true;
+    await offer(100, '광고 보기');
+    expect((fake.rewards, m.adFree), (2, true));
+    expect(find.text('24시간 동안 다른 광고가 나오지 않아요.'), findsOneWidget);
+    await offer(100, null);
+    expect(find.text('광고 보기'), findsNothing, reason: '쉬는 중');
+  });
+
+  testWidgets('정리 시작을 누르면 창이 떠 있어도 정리가 이어진다', (t) async {
+    addTearDown(() => ads = null);
+    ads = FakeAds();
+    await launch(t);
+    await t.tap(find.descendant(of: find.byType(HomeScreen), matching: find.text('정리')).last);
+    await settle(t);
+    await t.tap(find.text('정리 시작'));
+    await settle(t, 3);
+    expect(find.text('광고 보기'), findsOneWidget);
+    for (var i = 0; i < 200 && (m.scanning || !m.hasResults); i++) {
+      await settle(t, 1);
+    }
+    expect(m.scanning, isFalse);
+    expect(m.hasResults, isTrue);
+    expect(find.text('광고 보기'), findsOneWidget);
+  });
+
+  testWidgets('전체 화면 광고는 30장을 정리하고 나올 때 한 번만 나온다', (t) async {
+    addTearDown(() => ads = null);
+    final fake = ads = FakeAds();
+    await launch(t, scan: true);
+    final context = t.element(find.byType(HomeScreen));
+    final ids = [for (final p in m.items) p.id];
+    Future<void> swipe(Iterable<String> ids) async {
+      final done = openSwipe(context);
+      await settle(t);
+      await t.runAsync(() async {
+        for (final id in ids) {
+          await m.judge(id, Verdict.seen);
+        }
+      });
+      await settle(t);
+      expect(find.byType(SwipeScreen), findsOneWidget);
+      final before = fake.fulls;
+      nav.currentState!.pop();
+      await settle(t);
+      await done;
+      fakeShown = fake.fulls - before;
+    }
+
+    await swipe(ids.take(29));
+    expect(fakeShown, 0);
+    await swipe([ids[28], ids[29]]);
+    expect(fakeShown, 1, reason: '같은 사진은 한 번만 센다');
+    await swipe(ids.skip(30).take(5));
+    expect(fakeShown, 0);
+    m.earnAdFree();
+    await swipe(ids.skip(40).take(40));
+    expect(fakeShown, 0, reason: '쉬는 중');
+  });
+
+  test('광고를 쉬는 시간은 앱을 껐다 켜도 남고, 24시간이 지나면 끝난다', () async {
+    var clock = now;
+    TidyModel open() => TidyModel(
+      gallery: gallery,
+      analyzer: FakeAnalyzer(gallery.files),
+      store: Store(dir),
+      now: () => clock,
+    );
+    final a = open();
+    await a.start();
+    expect(a.adFree, isFalse);
+    a.earnAdFree();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    clock = now.add(const Duration(hours: 23));
+    final b = open();
+    await b.start();
+    expect(b.adFree, isTrue);
+    clock = now.add(const Duration(hours: 24));
+    expect(b.adFree, isFalse);
+    clock = now.subtract(const Duration(days: 30));
+    expect(b.adFree, isFalse, reason: '시계를 되돌림');
+  });
+}
+
+var fakeShown = 0;
+
+class FakeAds implements Ads {
+  static const bannerKey = ValueKey('banner');
+  var rewards = 0, fulls = 0, watched = false;
+
+  @override
+  Widget banner(BuildContext context) => const ColoredBox(key: bannerKey, color: Color(0xFF888888));
+
+  @override
+  bool get rewardReady => true;
+
+  @override
+  Future<bool> reward(BuildContext context) async {
+    rewards++;
+    return watched;
+  }
+
+  @override
+  Future<void> full(BuildContext context) async => fulls++;
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSwitch;
@@ -35,7 +36,12 @@ class _TidyTabState extends State<TidyTab> {
   ScanRange? _picked;
 
   Future<void> _start([ScanRange? range]) async {
-    await scanAwake(ModelScope.read(context), range);
+    final m = ModelScope.read(context);
+    final n = range == null ? m.newItems.length : m.pendingIn(range);
+    final work = scanAwake(m, range);
+    // 광고를 보든 말든 정리는 바로 시작한다.
+    unawaited(offerAd(context, n));
+    await work;
     if (mounted) setState(() => _picked = null);
   }
 
@@ -44,6 +50,11 @@ class _TidyTabState extends State<TidyTab> {
     setState(() => _adding = true);
     await makeOnPhone(context, gaps);
     if (mounted) setState(() => _adding = false);
+  }
+
+  Future<void> _tray() async {
+    await reviewTossed(context);
+    if (mounted) await adAfterTidying(context);
   }
 
   void _open(Widget screen) =>
@@ -95,10 +106,9 @@ class _TidyTabState extends State<TidyTab> {
                   Ic.oneByOne,
                   tr('한 장씩 정리'),
                   unseen == 0 ? tr('모두 봄') : count(unseen),
-                  () => _open(const SwipeScreen()),
+                  () => openSwipe(context),
                 ),
-                if (tossed > 0)
-                  (Ic.tray, tr('지우려고 모아 둔 사진'), count(tossed), () => reviewTossed(context)),
+                if (tossed > 0) (Ic.tray, tr('지우려고 모아 둔 사진'), count(tossed), _tray),
                 (
                   Ic.similar,
                   tr('비슷한 사진'),
@@ -269,8 +279,6 @@ class _TidyTabState extends State<TidyTab> {
             SoftButton(onPressed: m.stopScan, child: Text(tr('멈추기'))),
           ],
         ),
-        if (adView != null)
-          const Padding(padding: EdgeInsets.only(top: 20), child: AdBox(AdSpot.waiting)),
       ],
     ),
   );

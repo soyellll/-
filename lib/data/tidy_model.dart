@@ -216,6 +216,30 @@ class TidyModel extends ChangeNotifier {
     return true;
   }
 
+  /// 앱을 켠 뒤, 마지막 전체 화면 광고 뒤에 남기거나 지운 사진.
+  final _tidied = <String>{};
+
+  /// 전체 화면 광고를 띄울 차례인지. 띄울 차례면 처음부터 다시 센다.
+  bool takeAdBreak() {
+    if (adFree || _tidied.length < 30) return false;
+    _tidied.clear();
+    return true;
+  }
+
+  static const _adFreeFor = Duration(hours: 24);
+
+  /// 보상형 광고를 봐서 다른 광고를 쉬는 중인지. 휴대폰 시계를 되돌려도 24시간을 넘기지 않는다.
+  bool get adFree => switch (_book.adFreeUntil?.difference(_now())) {
+    final left? => left > Duration.zero && left <= _adFreeFor,
+    null => false,
+  };
+
+  void earnAdFree() {
+    _book.adFreeUntil = _now().add(_adFreeFor);
+    notifyListeners();
+    _saveBook().ignore();
+  }
+
   int get albumSize => _book.albumSize;
   bool canResizeAlbums(int by) =>
       _book.albumSize + by >= 0 && _book.albumSize + by < AlbumBook.albumSizes;
@@ -751,6 +775,7 @@ class TidyModel extends ChangeNotifier {
     // 그냥 넘겼다고 앞서 내린 결정을 지우지는 않는다.
     if (v == Verdict.seen && _verdicts.containsKey(id)) return;
     _verdicts[id] = v;
+    _tidied.add(id);
     notifyListeners();
     await _save(() => store.addVerdicts([id], v));
   }
@@ -814,6 +839,7 @@ class TidyModel extends ChangeNotifier {
     }
     final result = TrashResult(gone, knownBytes(gone));
     if (gone.isNotEmpty) {
+      _tidied.addAll(gone);
       for (final id in gone) {
         if (_analyses[id] case final a?) _trashed[id] = (a, _texts[id]);
       }

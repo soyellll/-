@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/album_book.dart';
 import '../core/lang.dart';
+import 'ads.dart';
 import 'flick.dart';
 import 'review_screen.dart';
 import 'style.dart';
@@ -188,6 +189,16 @@ class _SwipeScreenState extends State<SwipeScreen> with SingleTickerProviderStat
       ],
     ),
   );
+}
+
+/// 한 장씩 정리를 연다. 마치고 나오면 광고가 나올 수 있다.
+Future<void> openSwipe(BuildContext context, {List<String>? ids, String? title}) async {
+  await Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => SwipeScreen(ids: ids, title: title),
+    ),
+  );
+  if (context.mounted) await adAfterTidying(context);
 }
 
 /// 한 장씩 보며 모은 사진을 확인 화면으로 보낸다. 거기서 뺀 사진은 남기기로 바꾼다.

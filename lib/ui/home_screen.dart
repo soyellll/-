@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
             MarkBar(last: selecting, onDone: () => setState(() => _selecting = false)),
             if (!selecting)
               AdShelf(
-                show: _tab == 1 && !m.scanning,
+                show: _tab == 1,
                 child: _Tabs(_tab, m.newItems.isNotEmpty, (i) => setState(() => _tab = i)),
               ),
           ],

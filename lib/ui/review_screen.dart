@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/lang.dart';
 import '../data/tidy_model.dart';
+import 'ads.dart';
 import 'drag_select.dart';
 import 'photo_grid.dart';
 import 'style.dart';
@@ -163,9 +164,12 @@ class _DoneScreenState extends State<DoneScreen> {
                   ),
                 const Spacer(),
                 FilledButton(
-                  onPressed: () => widget.stay
-                      ? Navigator.of(context).pop()
-                      : Navigator.of(context).popUntil((r) => r.isFirst),
+                  onPressed: () {
+                    final nav = Navigator.of(context);
+                    if (widget.stay) return nav.pop();
+                    nav.popUntil((r) => r.isFirst);
+                    adAfterTidying(nav.context);
+                  },
                   child: Text(tr('완료')),
                 ),
                 if (m.gallery.canRestore && _restored == null)

@@ -41,7 +41,7 @@ article[hidden]{display:none}
 <article lang="ko">
 <h1>개인정보 처리방침</h1>
 <p class="date">나의 사진 · 시행일 2027년 1월 1일</p>
-<p class="sum">사진은 휴대폰 안에서만 분석해요. 사진과 찍은 곳, 사진에서 읽은 글자를 개발자나 다른 곳으로 보내지 않아요. 회원 가입, 광고, 추적도 없어요. 다만 앱에 들어 있는 구글의 분석 도구(ML Kit)가 기기 정보와 성능 기록을 구글에 보내요.</p>
+<p class="sum">사진은 휴대폰 안에서만 분석해요. 사진과 찍은 곳, 사진에서 읽은 글자는 개발자에게도, 광고 회사에도 보내지 않아요. 앱에는 구글 광고가 나오고, 구글의 광고 도구(AdMob)와 분석 도구(ML Kit)가 기기 정보와 사용 기록을 구글에 보내요.</p>
 <h2>1. 휴대폰 안에서만 쓰는 정보</h2>
 <p>사진 접근을 허용하면 아래 정보를 휴대폰 안에서 읽어요. 개발자는 이 정보를 받거나 볼 수 없어요.</p>
 <ul>
@@ -52,10 +52,26 @@ article[hidden]{display:none}
 <h2>2. 휴대폰에 저장하는 정보와 기간</h2>
 <ul>
 <li>분석 결과, 찍은 곳, 사진에서 읽은 글자: 다음에 새 사진만 분석하려고 저장해요. 아이클라우드나 구글 클라우드 백업에는 넣지 않아요.</li>
-<li>앨범과 여행 이름, 남기거나 지우기로 고른 내용, 정리 기록, 알림과 크기 설정: 휴대폰 백업을 켜 두었다면 내 애플 또는 구글 계정의 백업에 들어갈 수 있어요.</li>
+<li>앨범과 여행 이름, 남기거나 지우기로 고른 내용, 정리 기록, 알림과 크기 설정, 광고를 쉬는 시간: 휴대폰 백업을 켜 두었다면 내 애플 또는 구글 계정의 백업에 들어갈 수 있어요.</li>
 </ul>
 <p>앱을 지우면 휴대폰에 저장한 정보도 함께 지워져요. 내 계정에 남은 백업은 휴대폰 설정에서 지울 수 있어요.</p>
-<h2>3. 구글 ML Kit이 보내는 정보</h2>
+<h2>3. 광고와 구글 AdMob이 모으는 정보</h2>
+<p>앱에는 구글의 AdMob 광고가 나와요. AdMob은 아래 정보를 기기에서 직접 모아 암호화해서 구글에 보내요. 사진, 사진을 찍은 곳, 사진에서 읽은 글자, 정리 결과는 광고에 쓰지 않아요.</p>
+<ul>
+<li>IP 주소. 지금 있는 지역을 대략 알아내는 데 쓰일 수 있어요.</li>
+<li>광고 식별자(IDFA, 광고 ID)와 앱에서 쓰는 식별자</li>
+<li>앱을 연 기록, 광고를 보거나 누른 기록</li>
+<li>기기 정보, 성능, 오류 기록</li>
+</ul>
+<p>이 정보는 광고를 보여주고, 관심사에 맞추고, 효과를 재고, 가짜 클릭을 막는 데 쓰여요. 광고를 누르면 광고주의 앱이나 웹사이트로 옮겨 가고, 그때부터는 그곳의 방침을 따라요.</p>
+<p>맞춤 광고를 원하지 않으면 아래에서 거절할 수 있어요. 거절해도 모든 기능을 그대로 쓸 수 있지만, 맞춤이 아닌 광고는 나와요.</p>
+<ul>
+<li>아이폰: 추적을 허용할지 묻는 창에서 거절하거나, 설정 > 개인정보 보호 및 보안 > 추적에서 꺼요.</li>
+<li>안드로이드: 휴대폰 설정의 구글 광고 항목에서 광고 ID를 삭제해요.</li>
+<li>유럽 경제 지역, 영국, 스위스: 앱을 처음 열 때 나오는 동의 창에서 고르고, 앱의 설정에서 언제든 바꿀 수 있어요.</li>
+</ul>
+<p>구글이 정보를 쓰는 방법은 <a href="https://policies.google.com/technologies/partner-sites">구글의 안내</a>에 있어요.</p>
+<h2>4. 구글 ML Kit이 보내는 정보</h2>
 <p>사진 분석에는 구글의 ML Kit을 써요. 분석은 휴대폰 안에서 하고, 사진과 분석 결과는 구글로 보내지 않아요. ML Kit은 문제를 찾고 사용 현황을 파악하려고 아래 정보를 암호화해서 구글에 보내요.</p>
 <ul>
 <li>기기 정보: 제조사, 모델, 운영체제 버전 등</li>
@@ -64,26 +80,37 @@ article[hidden]{display:none}
 <li>기능의 처리 시간, 오류 같은 성능과 사용 기록</li>
 </ul>
 <p>개발자는 이 정보를 받지 않아요. 구글이 보관하는 기간과 다루는 방법은 <a href="https://policies.google.com/privacy">구글 개인정보처리방침</a>과 <a href="https://developers.google.com/ml-kit/terms">ML Kit 약관</a>에 있어요. 이 전송만 따로 끄는 기능은 없어요. 원하지 않으면 앱을 지우면 돼요.</p>
-<h2>4. 사진 삭제와 앨범 만들기</h2>
+<h2>5. 정보를 받는 곳과 해외 전송</h2>
+<ul>
+<li>받는 곳: 미국의 Google LLC와 그 계열사. 구글의 서버가 있는 여러 나라에서 처리될 수 있어요.</li>
+<li>보내는 정보와 쓰는 목적: 3번과 4번에 적은 내용</li>
+<li>보내는 때와 방법: 앱을 쓰는 동안 인터넷으로 암호화해서</li>
+<li>보관 기간: <a href="https://policies.google.com/privacy">구글 개인정보처리방침</a>에 따라요.</li>
+<li>거절하는 방법: 맞춤 광고는 3번의 방법으로 끌 수 있어요. 그 밖의 전송까지 원하지 않으면 앱을 지우면 돼요.</li>
+</ul>
+<h2>6. 사진 삭제와 앨범 만들기</h2>
 <p>사진은 직접 고르고 확인했을 때만 지워요. 휴대폰 앨범도 직접 눌렀을 때만 만들어요. 아이클라우드 사진이나 구글 포토를 쓰고 있다면, 바뀐 내용이 그 서비스에도 반영될 수 있어요.</p>
-<h2>5. 권한</h2>
+<h2>7. 권한</h2>
 <ul>
 <li>사진: 정리, 앨범 만들기, 삭제에 필요해요. 일부 사진만 허용해도 그 사진들로 쓸 수 있어요.</li>
 <li>알림: 정리 진행 상황과 새 사진 알림에 써요. 거절해도 정리할 수 있어요. 알림은 서버를 거치지 않고 휴대폰에서 바로 만들어요.</li>
+<li>추적(아이폰): 맞춤 광고에 써요. 거절해도 모든 기능을 쓸 수 있어요.</li>
 </ul>
 <p>권한은 휴대폰 설정에서 언제든 바꿀 수 있어요.</p>
-<h2>6. 제공, 판매, 추적</h2>
-<p>개발자는 개인정보를 모으지 않으므로 팔거나 다른 곳에 넘길 정보도 없어요. 다른 앱이나 웹사이트에서의 활동을 추적하지 않아요.</p>
-<h2>7. 내 권리와 문의</h2>
-<p>개발자가 가진 내 정보가 없어서, 정보는 휴대폰 안에서 직접 보고 고치고 지울 수 있어요. 궁금한 점은 <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>으로 보내 주세요. 문의하실 때 적은 이메일 주소와 내용은 답변에만 쓰고, 처리가 끝나면 지워요.</p>
-<h2>8. 바뀔 때</h2>
+<h2>8. 제공, 판매, 추적</h2>
+<p>개발자는 사용자의 개인정보를 직접 모으거나 돈을 받고 팔지 않아요. 개발자가 보는 것은 광고가 몇 번 나왔고 얼마를 벌었는지처럼 합친 숫자예요. 다만 추적이나 맞춤 광고를 허용하면 구글이 다른 앱과 웹사이트의 활동까지 연결해 광고를 고를 수 있어요. 미국 일부 주의 법은 이것을 개인정보의 판매나 공유로 보기도 해요. 3번의 방법으로 거절할 수 있어요.</p>
+<h2>9. 어린이</h2>
+<p>이 앱은 어린이를 대상으로 만들지 않았어요. 한국은 만 14세, 미국은 만 13세처럼 나라에서 정한 나이보다 어린 사람의 개인정보를 알면서 모으지 않아요.</p>
+<h2>10. 내 권리와 문의</h2>
+<p>개발자가 가진 내 정보가 없어서, 정보는 휴대폰 안에서 직접 보고 고치고 지울 수 있어요. 구글이 모은 정보는 구글 계정이나 구글의 개인정보 창구에서 요청할 수 있어요. 개인정보 보호 담당은 개발자 leyloslog예요. 궁금한 점은 <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>으로 보내 주세요. 문의하실 때 적은 이메일 주소와 내용은 답변에만 쓰고, 처리가 끝나면 지워요.</p>
+<h2>11. 바뀔 때</h2>
 <p>내용이 바뀌면 이 페이지에 새 시행일과 함께 올려요.</p>
 </article>
 
 <article lang="en" hidden>
 <h1>Privacy Policy</h1>
 <p class="date">My Photos · Effective January 1, 2027</p>
-<p class="sum">Your photos are analyzed only on your phone. Photos, their locations, and the text read from them are never sent to the developer or anyone else. There are no accounts, ads, or tracking. However, Google’s analysis tool built into the app (ML Kit) sends device information and performance data to Google.</p>
+<p class="sum">Your photos are analyzed only on your phone. Photos, their locations, and the text read from them are never sent to the developer or to advertisers. The app shows Google ads, and Google’s advertising tool (AdMob) and analysis tool (ML Kit) send device information and usage data to Google.</p>
 <h2>1. Information used only on your phone</h2>
 <p>When you allow photo access, the app reads the following on your phone. The developer cannot receive or see it.</p>
 <ul>
@@ -94,10 +121,26 @@ article[hidden]{display:none}
 <h2>2. Information stored on your phone, and for how long</h2>
 <ul>
 <li>Analysis results, photo locations, and text read from photos: stored so that only new photos need analyzing next time. These are kept out of iCloud and Google cloud backups.</li>
-<li>Album and trip names, your keep and delete choices, tidy history, and reminder and size settings: if phone backup is on, these may be included in the backup in your own Apple or Google account.</li>
+<li>Album and trip names, your keep and delete choices, tidy history, reminder and size settings, and how long ads are paused: if phone backup is on, these may be included in the backup in your own Apple or Google account.</li>
 </ul>
 <p>Deleting the app also deletes the information stored on your phone. You can delete backups in your account from your phone’s settings.</p>
-<h2>3. Information sent by Google ML Kit</h2>
+<h2>3. Ads and information collected by Google AdMob</h2>
+<p>The app shows ads from Google AdMob. AdMob collects the following directly from your device and sends it to Google in encrypted form. Your photos, their locations, the text read from them, and your tidy results are not used for ads.</p>
+<ul>
+<li>IP address, which may be used to estimate your general location</li>
+<li>Advertising identifiers (IDFA, advertising ID) and identifiers used within the app</li>
+<li>When you open the app, and which ads you see or tap</li>
+<li>Device information, performance data, and error logs</li>
+</ul>
+<p>This information is used to show ads, match them to your interests, measure how they perform, and prevent fraudulent clicks. If you tap an ad, you go to the advertiser’s app or website, where its own policy applies.</p>
+<p>If you do not want personalized ads, you can refuse them as described below. Every feature keeps working, but you will still see ads that are not personalized.</p>
+<ul>
+<li>iPhone: decline when asked whether to allow tracking, or turn it off in Settings > Privacy &amp; Security > Tracking.</li>
+<li>Android: delete the advertising ID in the Google ads section of your phone’s settings.</li>
+<li>European Economic Area, UK, and Switzerland: choose in the consent window shown when you first open the app, and change your choice at any time in the app’s settings.</li>
+</ul>
+<p>See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.</p>
+<h2>4. Information sent by Google ML Kit</h2>
 <p>The app uses Google’s ML Kit to analyze photos. Analysis happens on your phone, and neither your photos nor the results are sent to Google. For diagnostics and usage analytics, ML Kit sends the following to Google in encrypted form.</p>
 <ul>
 <li>Device information, such as manufacturer, model, and operating system version</li>
@@ -106,26 +149,37 @@ article[hidden]{display:none}
 <li>Performance and usage data, such as processing time and errors</li>
 </ul>
 <p>The developer does not receive this information. How Google handles it and how long it is kept are described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://developers.google.com/ml-kit/terms">ML Kit terms</a>. There is no separate switch to turn this off. If you do not want it, delete the app.</p>
-<h2>4. Deleting photos and creating albums</h2>
+<h2>5. Who receives the information, and international transfers</h2>
+<ul>
+<li>Recipient: Google LLC in the United States and its affiliates. It may be processed in any country where Google has servers.</li>
+<li>Information and purposes: as described in sections 3 and 4</li>
+<li>When and how: over the internet in encrypted form while you use the app</li>
+<li>Retention: as described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+<li>How to refuse: turn off personalized ads as described in section 3. To stop the remaining transfers as well, delete the app.</li>
+</ul>
+<h2>6. Deleting photos and creating albums</h2>
 <p>Photos are deleted only after you choose and confirm them. Albums are created on your phone only when you ask. If you use iCloud Photos or Google Photos, these changes may also apply there.</p>
-<h2>5. Permissions</h2>
+<h2>7. Permissions</h2>
 <ul>
 <li>Photos: needed to sort, create albums, and delete. You can allow only some photos and use the app with those.</li>
 <li>Notifications: used for tidy progress and new photo reminders. You can decline and still tidy. Notifications are created on your phone, without a server.</li>
+<li>Tracking (iPhone): used for personalized ads. You can decline and still use every feature.</li>
 </ul>
 <p>You can change permissions at any time in your phone’s settings.</p>
-<h2>6. Sharing, selling, and tracking</h2>
-<p>The developer does not collect personal information, so there is nothing to sell or share. The app does not track your activity across other apps or websites.</p>
-<h2>7. Your rights and contact</h2>
-<p>The developer holds no information about you. You can view, change, and delete your information directly on your phone. For questions, write to <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>. Your email address and message are used only to reply, and are deleted once the matter is closed.</p>
-<h2>8. Changes</h2>
+<h2>8. Sharing, selling, and tracking</h2>
+<p>The developer does not directly collect your personal information or sell it for money. The developer sees only combined figures, such as how many times ads were shown and how much they earned. If you allow tracking or personalized ads, Google may link your activity across other apps and websites to choose ads. Some US state laws may treat this as selling or sharing personal information. You can opt out as described in section 3.</p>
+<h2>9. Children</h2>
+<p>This app is not directed to children. Personal information is not knowingly collected from anyone under the age set by local law, such as 13 in the United States or 14 in South Korea.</p>
+<h2>10. Your rights and contact</h2>
+<p>The developer holds no information about you. You can view, change, and delete your information directly on your phone. For information collected by Google, use your Google Account or contact Google. The developer, leyloslog, is responsible for privacy matters. For questions, write to <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>. Your email address and message are used only to reply, and are deleted once the matter is closed.</p>
+<h2>11. Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
 </article>
 
 <article lang="ja" hidden>
 <h1>プライバシーポリシー</h1>
 <p class="date">マイフォト · 施行日 2027年1月1日</p>
-<p class="sum">写真の分析は端末の中だけで行います。写真、撮影場所、写真から読み取った文字を開発者や他の相手に送ることはありません。会員登録、広告、トラッキングもありません。ただし、アプリに含まれるGoogleの分析ツール（ML Kit）が、端末情報と性能の記録をGoogleに送信します。</p>
+<p class="sum">写真の分析は端末の中だけで行います。写真、撮影場所、写真から読み取った文字を、開発者や広告会社に送ることはありません。アプリにはGoogleの広告が表示され、Googleの広告ツール（AdMob）と分析ツール（ML Kit）が、端末情報と利用の記録をGoogleに送信します。</p>
 <h2>1. 端末の中だけで使う情報</h2>
 <p>写真へのアクセスを許可すると、次の情報を端末の中で読み取ります。開発者がこの情報を受け取ったり見たりすることはできません。</p>
 <ul>
@@ -136,10 +190,26 @@ article[hidden]{display:none}
 <h2>2. 端末に保存する情報と期間</h2>
 <ul>
 <li>分析結果、撮影場所、写真から読み取った文字：次回、新しい写真だけを分析するために保存します。iCloudやGoogleのクラウドバックアップには含めません。</li>
-<li>アルバムと旅行の名前、残す・削除の選択、整理の記録、通知とサイズの設定：端末のバックアップをオンにしている場合、ご自身のAppleまたはGoogleアカウントのバックアップに含まれることがあります。</li>
+<li>アルバムと旅行の名前、残す・削除の選択、整理の記録、通知とサイズの設定、広告を休止する時間：端末のバックアップをオンにしている場合、ご自身のAppleまたはGoogleアカウントのバックアップに含まれることがあります。</li>
 </ul>
 <p>アプリを削除すると、端末に保存した情報も削除されます。アカウントに残ったバックアップは、端末の設定から削除できます。</p>
-<h2>3. Google ML Kitが送信する情報</h2>
+<h2>3. 広告とGoogle AdMobが収集する情報</h2>
+<p>アプリにはGoogle AdMobの広告が表示されます。AdMobは次の情報を端末から直接収集し、暗号化してGoogleに送信します。写真、撮影場所、写真から読み取った文字、整理の結果を広告に使うことはありません。</p>
+<ul>
+<li>IPアドレス。おおよその地域の推定に使われることがあります。</li>
+<li>広告識別子（IDFA、広告ID）と、アプリで使う識別子</li>
+<li>アプリを開いた記録、広告を見たりタップしたりした記録</li>
+<li>端末情報、性能、エラーの記録</li>
+</ul>
+<p>この情報は、広告の表示、興味に合わせた広告の選択、効果の測定、不正なクリックの防止に使われます。広告をタップすると広告主のアプリやウェブサイトに移動し、その先では広告主の方針が適用されます。</p>
+<p>パーソナライズ広告を希望しない場合は、次の方法で拒否できます。拒否してもすべての機能を使えますが、パーソナライズされていない広告は表示されます。</p>
+<ul>
+<li>iPhone：トラッキングの許可を求める画面で拒否するか、設定 > プライバシーとセキュリティ > トラッキングでオフにします。</li>
+<li>Android：端末の設定にあるGoogleの広告の項目で、広告IDを削除します。</li>
+<li>欧州経済領域、英国、スイス：アプリを初めて開いたときの同意画面で選び、アプリの設定からいつでも変更できます。</li>
+</ul>
+<p>Googleでの情報の使い方は、<a href="https://policies.google.com/technologies/partner-sites">Googleの案内</a>をご覧ください。</p>
+<h2>4. Google ML Kitが送信する情報</h2>
 <p>写真の分析にはGoogleのML Kitを使っています。分析は端末の中で行い、写真と分析結果がGoogleに送られることはありません。ML Kitは、不具合の診断と利用状況の分析のため、次の情報を暗号化してGoogleに送信します。</p>
 <ul>
 <li>端末情報：メーカー、機種、OSのバージョンなど</li>
@@ -148,26 +218,37 @@ article[hidden]{display:none}
 <li>処理時間やエラーなど、性能と利用の記録</li>
 </ul>
 <p>開発者がこの情報を受け取ることはありません。Googleでの取り扱いと保存期間は、<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>と<a href="https://developers.google.com/ml-kit/terms">ML Kitの規約</a>に記載されています。この送信だけをオフにする機能はありません。希望しない場合は、アプリを削除してください。</p>
-<h2>4. 写真の削除とアルバムの作成</h2>
+<h2>5. 情報の提供先と国外への送信</h2>
+<ul>
+<li>提供先：米国のGoogle LLCとその関連会社。Googleのサーバーがある各国で処理されることがあります。</li>
+<li>送信する情報と目的：3と4に記載した内容</li>
+<li>送信の時期と方法：アプリの利用中に、インターネットで暗号化して送信</li>
+<li>保存期間：<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>に従います。</li>
+<li>拒否する方法：パーソナライズ広告は3の方法でオフにできます。その他の送信も希望しない場合は、アプリを削除してください。</li>
+</ul>
+<h2>6. 写真の削除とアルバムの作成</h2>
 <p>写真は、ご自身で選んで確認したときだけ削除します。端末のアルバムも、操作したときだけ作成します。iCloud写真やGoogleフォトを使っている場合、変更がそのサービスにも反映されることがあります。</p>
-<h2>5. 権限</h2>
+<h2>7. 権限</h2>
 <ul>
 <li>写真：整理、アルバムの作成、削除に必要です。一部の写真だけを許可しても、その写真で使えます。</li>
 <li>通知：整理の進み具合と新しい写真のお知らせに使います。許可しなくても整理できます。通知はサーバーを通さず、端末で作成します。</li>
+<li>トラッキング（iPhone）：パーソナライズ広告に使います。許可しなくても、すべての機能を使えます。</li>
 </ul>
 <p>権限は端末の設定からいつでも変更できます。</p>
-<h2>6. 提供、販売、トラッキング</h2>
-<p>開発者は個人情報を収集しないため、販売したり他者に渡したりする情報はありません。他のアプリやウェブサイトでの行動を追跡しません。</p>
-<h2>7. お客様の権利とお問い合わせ</h2>
-<p>開発者はお客様の情報を持っていません。情報は端末の中で直接確認、変更、削除できます。ご質問は <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a> までお送りください。いただいたメールアドレスと内容は返信にのみ使い、対応が終わり次第削除します。</p>
-<h2>8. 変更</h2>
+<h2>8. 提供、販売、トラッキング</h2>
+<p>開発者がお客様の個人情報を直接収集したり、金銭を受け取って販売したりすることはありません。開発者が見るのは、広告の表示回数や収益などをまとめた数字だけです。ただし、トラッキングやパーソナライズ広告を許可すると、Googleが他のアプリやウェブサイトでの行動と結び付けて広告を選ぶことがあります。米国の一部の州の法律では、これが個人情報の販売や共有とみなされる場合があります。3の方法で拒否できます。</p>
+<h2>9. 子ども</h2>
+<p>このアプリは子どもを対象としていません。韓国では14歳、米国では13歳など、各国の法律で定められた年齢に満たない方の個人情報を、それと知りながら収集することはありません。</p>
+<h2>10. お客様の権利とお問い合わせ</h2>
+<p>開発者はお客様の情報を持っていません。情報は端末の中で直接確認、変更、削除できます。Googleが収集した情報については、GoogleアカウントまたはGoogleの窓口からご請求いただけます。個人情報の担当は開発者のleyloslogです。ご質問は <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a> までお送りください。いただいたメールアドレスと内容は返信にのみ使い、対応が終わり次第削除します。</p>
+<h2>11. 変更</h2>
 <p>内容が変わる場合は、新しい施行日とともにこのページに掲載します。</p>
 </article>
 
 <article lang="zh-Hans" hidden>
 <h1>隐私政策</h1>
 <p class="date">我的照片 · 生效日期 2027年1月1日</p>
-<p class="sum">照片只在手机上分析。照片、拍摄地点以及从照片中读取的文字，都不会发送给开发者或其他任何人。没有账号注册、广告或跟踪。但应用内置的 Google 分析工具（ML Kit）会向 Google 发送设备信息和性能数据。</p>
+<p class="sum">照片只在手机上分析。照片、拍摄地点以及从照片中读取的文字，都不会发送给开发者或广告公司。应用会显示 Google 广告，Google 的广告工具（AdMob）和分析工具（ML Kit）会向 Google 发送设备信息和使用数据。</p>
 <h2>1. 仅在手机上使用的信息</h2>
 <p>允许访问照片后，应用会在手机上读取以下信息。开发者无法接收或查看这些信息。</p>
 <ul>
@@ -178,10 +259,26 @@ article[hidden]{display:none}
 <h2>2. 保存在手机上的信息及期限</h2>
 <ul>
 <li>分析结果、拍摄地点和从照片中读取的文字：保存后，下次只需分析新照片。这些内容不会进入 iCloud 或 Google 云备份。</li>
-<li>相册和旅行名称、保留或删除的选择、整理记录、通知和大小设置：如果已开启手机备份，可能会包含在您自己的 Apple 或 Google 账号备份中。</li>
+<li>相册和旅行名称、保留或删除的选择、整理记录、通知和大小设置、暂停广告的时间：如果已开启手机备份，可能会包含在您自己的 Apple 或 Google 账号备份中。</li>
 </ul>
 <p>删除应用时，保存在手机上的信息也会一并删除。账号中的备份可在手机设置中删除。</p>
-<h2>3. Google ML Kit 发送的信息</h2>
+<h2>3. 广告与 Google AdMob 收集的信息</h2>
+<p>应用会显示 Google AdMob 的广告。AdMob 会直接从设备收集以下信息，加密后发送给 Google。照片、拍摄地点、从照片中读取的文字和整理结果不会用于广告。</p>
+<ul>
+<li>IP 地址，可能用于估算您所在的大致地区</li>
+<li>广告标识符（IDFA、广告 ID）和应用内使用的标识符</li>
+<li>打开应用的记录，以及查看或点按广告的记录</li>
+<li>设备信息、性能数据和错误记录</li>
+</ul>
+<p>这些信息用于显示广告、根据兴趣选择广告、衡量效果以及防止虚假点击。点按广告后会进入广告主的应用或网站，此后适用对方的政策。</p>
+<p>如果不希望看到个性化广告，可以通过以下方式拒绝。拒绝后所有功能仍可使用，但仍会显示非个性化广告。</p>
+<ul>
+<li>iPhone：在询问是否允许跟踪时拒绝，或在“设置 > 隐私与安全性 > 跟踪”中关闭。</li>
+<li>Android：在手机设置的 Google 广告项目中删除广告 ID。</li>
+<li>欧洲经济区、英国和瑞士：首次打开应用时在同意窗口中选择，之后可随时在应用的设置中更改。</li>
+</ul>
+<p>Google 如何使用这些信息，请参阅 <a href="https://policies.google.com/technologies/partner-sites">Google 的说明</a>。</p>
+<h2>4. Google ML Kit 发送的信息</h2>
 <p>应用使用 Google 的 ML Kit 分析照片。分析在手机上完成，照片和分析结果不会发送给 Google。为了诊断问题和分析使用情况，ML Kit 会将以下信息加密后发送给 Google。</p>
 <ul>
 <li>设备信息：制造商、型号、操作系统版本等</li>
@@ -190,26 +287,37 @@ article[hidden]{display:none}
 <li>处理时间、错误等性能和使用数据</li>
 </ul>
 <p>开发者不会收到这些信息。Google 的处理方式和保存期限请参阅 <a href="https://policies.google.com/privacy">Google 隐私权政策</a>和 <a href="https://developers.google.com/ml-kit/terms">ML Kit 条款</a>。应用没有单独关闭此项发送的功能。如不希望发送，请删除应用。</p>
-<h2>4. 删除照片和创建相册</h2>
+<h2>5. 信息接收方与跨境传输</h2>
+<ul>
+<li>接收方：美国的 Google LLC 及其关联公司。信息可能在 Google 设有服务器的各个国家处理。</li>
+<li>发送的信息和目的：见第 3 和第 4 条</li>
+<li>发送时间和方式：使用应用期间，通过互联网加密发送</li>
+<li>保存期限：依照 <a href="https://policies.google.com/privacy">Google 隐私权政策</a></li>
+<li>拒绝方式：可按第 3 条的方法关闭个性化广告。如果也不希望进行其他传输，请删除应用。</li>
+</ul>
+<h2>6. 删除照片和创建相册</h2>
 <p>只有在您选择并确认后，才会删除照片。手机相册也只在您操作时创建。如果您使用 iCloud 照片或 Google 相册，这些更改可能会同步到相应服务。</p>
-<h2>5. 权限</h2>
+<h2>7. 权限</h2>
 <ul>
 <li>照片：整理、创建相册和删除时需要。也可以只允许部分照片，并用这些照片使用应用。</li>
 <li>通知：用于显示整理进度和新照片提醒。拒绝后仍可整理。通知直接在手机上生成，不经过服务器。</li>
+<li>跟踪（iPhone）：用于个性化广告。拒绝后仍可使用所有功能。</li>
 </ul>
 <p>您可以随时在手机设置中更改权限。</p>
-<h2>6. 提供、出售和跟踪</h2>
-<p>开发者不收集个人信息，因此没有可出售或提供给他人的信息。应用不会跟踪您在其他应用或网站上的活动。</p>
-<h2>7. 您的权利和联系方式</h2>
-<p>开发者不持有您的信息。您可以直接在手机上查看、更改和删除信息。如有疑问，请发送邮件至 <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>。您的邮箱地址和邮件内容仅用于回复，处理完毕后即删除。</p>
-<h2>8. 变更</h2>
+<h2>8. 提供、出售和跟踪</h2>
+<p>开发者不会直接收集您的个人信息，也不会收取金钱出售。开发者只能看到广告显示次数和收入等汇总数字。但如果您允许跟踪或个性化广告，Google 可能会结合您在其他应用和网站上的活动来选择广告。美国部分州的法律可能将此视为出售或共享个人信息。您可以按第 3 条的方法拒绝。</p>
+<h2>9. 儿童</h2>
+<p>本应用不面向儿童。对于未达到当地法律规定年龄的人（例如韩国 14 岁、美国 13 岁），不会在知情的情况下收集其个人信息。</p>
+<h2>10. 您的权利和联系方式</h2>
+<p>开发者不持有您的信息。您可以直接在手机上查看、更改和删除信息。对于 Google 收集的信息，您可以通过 Google 账号或 Google 的联系渠道提出请求。个人信息保护由开发者 leyloslog 负责。如有疑问，请发送邮件至 <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>。您的邮箱地址和邮件内容仅用于回复，处理完毕后即删除。</p>
+<h2>11. 变更</h2>
 <p>如内容有变，将在本页面公布新版本及新的生效日期。</p>
 </article>
 
 <article lang="zh-Hant" hidden>
 <h1>隱私權政策</h1>
 <p class="date">我的照片 · 生效日期 2027年1月1日</p>
-<p class="sum">照片只在手機上分析。照片、拍攝地點以及從照片中讀取的文字，都不會傳送給開發者或其他任何人。沒有帳號註冊、廣告或追蹤。但 App 內建的 Google 分析工具（ML Kit）會向 Google 傳送裝置資訊和效能資料。</p>
+<p class="sum">照片只在手機上分析。照片、拍攝地點以及從照片中讀取的文字，都不會傳送給開發者或廣告公司。App 會顯示 Google 廣告，Google 的廣告工具（AdMob）和分析工具（ML Kit）會向 Google 傳送裝置資訊和使用資料。</p>
 <h2>1. 僅在手機上使用的資訊</h2>
 <p>允許取用照片後，App 會在手機上讀取以下資訊。開發者無法接收或查看這些資訊。</p>
 <ul>
@@ -220,10 +328,26 @@ article[hidden]{display:none}
 <h2>2. 儲存在手機上的資訊及期限</h2>
 <ul>
 <li>分析結果、拍攝地點和從照片中讀取的文字：儲存後，下次只需分析新照片。這些內容不會進入 iCloud 或 Google 雲端備份。</li>
-<li>相簿和旅行名稱、保留或刪除的選擇、整理紀錄、通知和大小設定：如果已開啟手機備份，可能會包含在您自己的 Apple 或 Google 帳號備份中。</li>
+<li>相簿和旅行名稱、保留或刪除的選擇、整理紀錄、通知和大小設定、暫停廣告的時間：如果已開啟手機備份，可能會包含在您自己的 Apple 或 Google 帳號備份中。</li>
 </ul>
 <p>刪除 App 時，儲存在手機上的資訊也會一併刪除。帳號中的備份可在手機設定中刪除。</p>
-<h2>3. Google ML Kit 傳送的資訊</h2>
+<h2>3. 廣告與 Google AdMob 蒐集的資訊</h2>
+<p>App 會顯示 Google AdMob 的廣告。AdMob 會直接從裝置蒐集以下資訊，加密後傳送給 Google。照片、拍攝地點、從照片中讀取的文字和整理結果不會用於廣告。</p>
+<ul>
+<li>IP 位址，可能用於估算您所在的大致地區</li>
+<li>廣告識別碼（IDFA、廣告 ID）和 App 內使用的識別碼</li>
+<li>開啟 App 的紀錄，以及觀看或點按廣告的紀錄</li>
+<li>裝置資訊、效能資料和錯誤紀錄</li>
+</ul>
+<p>這些資訊用於顯示廣告、依興趣選擇廣告、衡量成效以及防止虛假點按。點按廣告後會進入廣告主的 App 或網站，此後適用對方的政策。</p>
+<p>如果不希望看到個人化廣告，可以透過以下方式拒絕。拒絕後所有功能仍可使用，但仍會顯示非個人化廣告。</p>
+<ul>
+<li>iPhone：在詢問是否允許追蹤時拒絕，或在「設定 > 隱私權與安全性 > 追蹤」中關閉。</li>
+<li>Android：在手機設定的 Google 廣告項目中刪除廣告 ID。</li>
+<li>歐洲經濟區、英國和瑞士：首次開啟 App 時在同意視窗中選擇，之後可隨時在 App 的設定中變更。</li>
+</ul>
+<p>Google 如何使用這些資訊，請參閱 <a href="https://policies.google.com/technologies/partner-sites">Google 的說明</a>。</p>
+<h2>4. Google ML Kit 傳送的資訊</h2>
 <p>App 使用 Google 的 ML Kit 分析照片。分析在手機上完成，照片和分析結果不會傳送給 Google。為了診斷問題和分析使用情況，ML Kit 會將以下資訊加密後傳送給 Google。</p>
 <ul>
 <li>裝置資訊：製造商、型號、作業系統版本等</li>
@@ -232,19 +356,30 @@ article[hidden]{display:none}
 <li>處理時間、錯誤等效能和使用資料</li>
 </ul>
 <p>開發者不會收到這些資訊。Google 的處理方式和保存期限請參閱 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>和 <a href="https://developers.google.com/ml-kit/terms">ML Kit 條款</a>。App 沒有單獨關閉此項傳送的功能。如不希望傳送，請刪除 App。</p>
-<h2>4. 刪除照片和建立相簿</h2>
+<h2>5. 資訊接收方與跨境傳輸</h2>
+<ul>
+<li>接收方：美國的 Google LLC 及其關係企業。資訊可能在 Google 設有伺服器的各個國家處理。</li>
+<li>傳送的資訊和目的：見第 3 和第 4 條</li>
+<li>傳送時間和方式：使用 App 期間，透過網際網路加密傳送</li>
+<li>保存期限：依照 <a href="https://policies.google.com/privacy">Google 隱私權政策</a></li>
+<li>拒絕方式：可依第 3 條的方法關閉個人化廣告。如果也不希望進行其他傳輸，請刪除 App。</li>
+</ul>
+<h2>6. 刪除照片和建立相簿</h2>
 <p>只有在您選擇並確認後，才會刪除照片。手機相簿也只在您操作時建立。如果您使用 iCloud 照片或 Google 相簿，這些變更可能會同步到相應服務。</p>
-<h2>5. 權限</h2>
+<h2>7. 權限</h2>
 <ul>
 <li>照片：整理、建立相簿和刪除時需要。也可以只允許部分照片，並用這些照片使用 App。</li>
 <li>通知：用於顯示整理進度和新照片提醒。拒絕後仍可整理。通知直接在手機上產生，不經過伺服器。</li>
+<li>追蹤（iPhone）：用於個人化廣告。拒絕後仍可使用所有功能。</li>
 </ul>
 <p>您可以隨時在手機設定中變更權限。</p>
-<h2>6. 提供、出售和追蹤</h2>
-<p>開發者不蒐集個人資訊，因此沒有可出售或提供給他人的資訊。App 不會追蹤您在其他 App 或網站上的活動。</p>
-<h2>7. 您的權利和聯絡方式</h2>
-<p>開發者不持有您的資訊。您可以直接在手機上查看、變更和刪除資訊。如有疑問，請寄信至 <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>。您的電子郵件地址和信件內容僅用於回覆，處理完畢後即刪除。</p>
-<h2>8. 變更</h2>
+<h2>8. 提供、出售和追蹤</h2>
+<p>開發者不會直接蒐集您的個人資訊，也不會收取金錢出售。開發者只能看到廣告顯示次數和收入等彙總數字。但如果您允許追蹤或個人化廣告，Google 可能會結合您在其他 App 和網站上的活動來選擇廣告。美國部分州的法律可能將此視為出售或分享個人資訊。您可以依第 3 條的方法拒絕。</p>
+<h2>9. 兒童</h2>
+<p>本 App 不以兒童為對象。對於未達當地法律規定年齡的人（例如韓國 14 歲、美國 13 歲），不會在知情的情況下蒐集其個人資訊。</p>
+<h2>10. 您的權利和聯絡方式</h2>
+<p>開發者不持有您的資訊。您可以直接在手機上查看、變更和刪除資訊。對於 Google 蒐集的資訊，您可以透過 Google 帳號或 Google 的聯絡管道提出請求。個人資訊保護由開發者 leyloslog 負責。如有疑問，請寄信至 <a href="mailto:leyloslog@gmail.com">leyloslog@gmail.com</a>。您的電子郵件地址和信件內容僅用於回覆，處理完畢後即刪除。</p>
+<h2>11. 變更</h2>
 <p>如內容有變，將在本頁面公布新版本及新的生效日期。</p>
 </article>
 </main>

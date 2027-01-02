@@ -38,11 +38,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
         category: widget.category,
         kind: kind,
         trip: _trip,
-        onSwipe: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => SwipeScreen(ids: ids, title: title),
-          ),
-        ),
+        onSwipe: () => openSwipe(context, ids: ids, title: title),
         // 나누거나 되돌려 이 앨범이 없어졌으면 목록으로 돌아간다.
         onTrip: (name) {
           if (!mounted) return;

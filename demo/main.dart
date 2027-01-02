@@ -51,7 +51,7 @@ Future<void> main() async {
   }).toJS;
   globalContext.callMethod<JSAny?>('demoReady'.toJS);
   // 스토어 화면 사진을 찍을 때는 광고 견본을 뺀다(store/shots.js).
-  if (globalContext['noDemoAds'] == null) adView = (_, spot) => _SampleAd(spot);
+  if (globalContext['noDemoAds'] == null) ads = _SampleAds();
   runApp(
     _Phone(
       child: ValueListenableBuilder(
@@ -148,14 +148,10 @@ class _Phone extends StatelessWidget {
   }
 }
 
-/// 광고가 들어갈 자리와 크기를 보여주는 견본. 진짜 광고는 아니다.
-class _SampleAd extends StatelessWidget {
-  const _SampleAd(this.spot);
-
-  final AdSpot spot;
-
+/// 광고가 들어갈 자리와 순서를 보여주는 견본. 진짜 광고는 아니다.
+class _SampleAds implements Ads {
   @override
-  Widget build(BuildContext context) => DecoratedBox(
+  Widget banner(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: context.card,
       borderRadius: BorderRadius.circular(8),
@@ -163,9 +159,71 @@ class _SampleAd extends StatelessWidget {
     ),
     child: Center(
       child: Text(
-        '${tr('광고 자리')} ${spot.size.width.toInt()} × ${spot.size.height.toInt()}',
+        '${tr('광고 자리')} 320 × 50',
         textScaler: TextScaler.noScaling,
         style: context.note.copyWith(color: context.dim),
+      ),
+    ),
+  );
+
+  @override
+  bool get rewardReady => true;
+
+  @override
+  Future<bool> reward(BuildContext context) => _show(context, tr('보상형 광고 견본'));
+
+  @override
+  Future<void> full(BuildContext context) => _show(context, tr('전체 화면 광고 견본'));
+
+  Future<bool> _show(BuildContext context, String title) async =>
+      await Navigator.of(
+        context,
+        rootNavigator: true,
+      ).push(MaterialPageRoute<bool>(fullscreenDialog: true, builder: (_) => _SampleFull(title))) ??
+      false;
+}
+
+/// 5초 뒤에 닫을 수 있는 전체 화면 견본.
+class _SampleFull extends StatelessWidget {
+  const _SampleFull(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder(
+    tween: Tween(begin: 5.0, end: 0.0),
+    duration: const Duration(seconds: 5),
+    builder: (context, left, _) => PopScope(
+      canPop: left == 0,
+      child: Scaffold(
+        backgroundColor: context.card,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: left == 0
+                      ? SoftButton(
+                          onPressed: () => Navigator.pop(context, true),
+                          child: Text(tr('닫기')),
+                        )
+                      : SizedBox(
+                          height: 44,
+                          child: Center(
+                            widthFactor: 1,
+                            child: Text('${left.ceil()}', style: context.heading),
+                          ),
+                        ),
+                ),
+                Expanded(
+                  child: Center(child: Text(title, style: context.heading)),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     ),
   );
@@ -304,6 +362,8 @@ class _DemoGallery implements Gallery {
 }
 
 const _demoWords = {
+  '보상형 광고 견본': ['Sample rewarded ad', 'リワード広告の見本', '激励广告示例', '獎勵廣告範例'],
+  '전체 화면 광고 견본': ['Sample full-screen ad', '全画面広告の見本', '全屏广告示例', '全螢幕廣告範例'],
   '광고 자리': ['Ad space', '広告スペース', '广告位', '廣告位'],
   '허용': ['Allow', '許可', '允许', '允許'],
   '실제 앱에서는 휴대폰이 띄우는 확인 창이에요.': [
