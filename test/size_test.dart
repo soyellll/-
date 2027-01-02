@@ -6,11 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:photo_tidy/core/album_book.dart';
 import 'package:photo_tidy/data/store.dart';
 import 'package:photo_tidy/data/tidy_model.dart';
+import 'package:photo_tidy/ui/ads.dart';
 import 'package:photo_tidy/ui/album_screen.dart';
 import 'package:photo_tidy/ui/app.dart';
 import 'package:photo_tidy/ui/drag_select.dart';
+import 'package:photo_tidy/ui/home_screen.dart';
 import 'package:photo_tidy/ui/photo_grid.dart';
 import 'package:photo_tidy/ui/photo_screen.dart';
+import 'package:photo_tidy/ui/style.dart';
 import 'package:photo_tidy/ui/thumb.dart';
 
 import 'fakes.dart';
@@ -311,5 +314,38 @@ void main() {
       ..remove('photoColumns')
       ..remove('albumSize');
     expect(AlbumBook.fromJson(old).libraryColumns, 5);
+  });
+
+  testWidgets('광고는 정리 화면 아래에만 있고, 하단 탭과 떨어져 있고, 목록 끝을 가리지 않는다', (t) async {
+    addTearDown(() => adView = null);
+    adView = (_, spot) => ColoredBox(key: ValueKey(spot), color: const Color(0xFF888888));
+    final banner = find.byKey(const ValueKey(AdSpot.banner));
+    await launch(t, scan: true);
+    expect(banner, findsNothing, reason: '보관함');
+    final tab = find.descendant(of: find.byType(HomeScreen), matching: find.text('정리'));
+    await t.tap(tab.last);
+    await settle(t);
+    expect(t.getSize(banner), const Size(320, 50));
+    final bar = find.byWidgetPredicate((w) => w is BarSpot && w.width == tabsWidth);
+    expect(
+      t.getRect(find.descendant(of: bar, matching: find.byType(Glass))).top,
+      t.getRect(banner).bottom + 16,
+    );
+    await t.drag(find.byType(CustomScrollView).last, const Offset(0, -4000));
+    await settle(t);
+    expect(t.getRect(find.byType(PhotoThumb).last).bottom, lessThan(t.getRect(banner).top));
+
+    // 정리하는 동안에는 띠 대신 큰 네모가 나온다.
+    m.scanning = true;
+    m.resizeAlbums(1);
+    await settle(t);
+    await t.drag(find.byType(CustomScrollView).last, const Offset(0, 9000));
+    await settle(t);
+    expect(banner, findsNothing);
+    expect(t.getSize(find.byKey(const ValueKey(AdSpot.waiting))), const Size(300, 250));
+    m.scanning = false;
+    m.resizeAlbums(-1);
+    await settle(t);
+    expect(banner, findsOneWidget);
   });
 }

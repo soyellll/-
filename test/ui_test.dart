@@ -570,7 +570,7 @@ void main() {
       await launch(t, screen: const Size(393 * 2, 852 * 2));
 
       final bar = t.getRect(find.byType(Glass));
-      expect(bar, const Rect.fromLTWH((393 - 340) / 2, 852 - 34 - 16 - 52, 340, 52));
+      expect(bar, const Rect.fromLTWH((393 - 168) / 2, 852 - 34 - 16 - 52, 168, 52));
       final cells = [
         for (final e in ['보관함', '정리'])
           find
@@ -580,7 +580,7 @@ void main() {
               )
               .first,
       ];
-      expect([for (final c in cells) t.getSize(c)], everyElement(const Size(166, 44)));
+      expect([for (final c in cells) t.getSize(c)], everyElement(const Size(80, 44)));
       Color? fill(int i) => (t.widget<DecoratedBox>(cells[i]).decoration as ShapeDecoration).color;
       const grey = (Color(0xFFF2F2F7), Color(0xFF1C1C1E));
       expect((fill(0), fill(1)), (dark ? grey.$2 : grey.$1, null));
@@ -612,11 +612,11 @@ void main() {
     });
   }
 
-  testWidgets('넓은 화면에서는 내용이 960, 하단 바가 340을 넘지 않고 가운데에 있다', (t) async {
+  testWidgets('넓은 화면에서는 내용이 960, 하단 탭은 168로 가운데에 있다', (t) async {
     await launch(t, screen: const Size(1366 * 2, 1024 * 2));
     expect(
       t.getRect(find.byType(Glass)),
-      const Rect.fromLTWH((1366 - 340) / 2, 1024 - 34 - 68, 340, 52),
+      const Rect.fromLTWH((1366 - 168) / 2, 1024 - 34 - 68, 168, 52),
     );
     expect(
       t.getRect(find.byType(PhotoTile).first).top,

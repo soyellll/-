@@ -9,6 +9,7 @@ import '../core/models.dart';
 import '../data/gallery.dart';
 import '../data/reminder.dart';
 import '../data/tidy_model.dart';
+import 'ads.dart';
 import 'album_menu.dart';
 import 'album_screen.dart';
 import 'duplicates_screen.dart';
@@ -261,13 +262,15 @@ class _TidyTabState extends State<TidyTab> {
           children: [
             Expanded(
               child: Text(
-                tr('앱을 나가 있어도 이어서 정리해요. 멈춰도 여기까지는 저장돼요.'),
+                tr('앱을 나가 있어도 이어서 정리해요.\n멈춰도 여기까지는 저장돼요.'),
                 style: context.note.copyWith(color: context.dim),
               ),
             ),
             SoftButton(onPressed: m.stopScan, child: Text(tr('멈추기'))),
           ],
         ),
+        if (adView != null)
+          const Padding(padding: EdgeInsets.only(top: 20), child: AdBox(AdSpot.waiting)),
       ],
     ),
   );

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/lang.dart';
 import '../data/gallery.dart';
+import 'ads.dart';
 import 'library_tab.dart';
 import 'mark_bar.dart';
 import 'style.dart';
@@ -55,7 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             MarkBar(last: selecting, onDone: () => setState(() => _selecting = false)),
-            if (!selecting) _Tabs(_tab, m.newItems.isNotEmpty, (i) => setState(() => _tab = i)),
+            if (!selecting)
+              AdShelf(
+                show: _tab == 1 && !m.scanning,
+                child: _Tabs(_tab, m.newItems.isNotEmpty, (i) => setState(() => _tab = i)),
+              ),
           ],
         ),
       ),
@@ -74,6 +79,8 @@ class _Tabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BarSpot(
+    // 두 칸뿐이라 짧게 모은다.
+    width: tabsWidth,
     child: Glass(
       child: Padding(
         padding: const EdgeInsets.all(4),

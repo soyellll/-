@@ -92,7 +92,7 @@ extension Sizes on BuildContext {
 }
 
 /// 하단 바. 어느 화면에서나 같다.
-const barHeight = 52.0, barWidth = 340.0, _barGap = 16.0;
+const barHeight = 52.0, barWidth = 340.0, tabsWidth = 168.0, _barGap = 16.0;
 
 /// 넓은 화면에서 내용을 가운데 960에 모으려고 양옆에 더 비울 폭.
 double spare(BuildContext context) =>
@@ -307,15 +307,17 @@ class Glass extends StatelessWidget {
   );
 }
 
-/// 하단 바의 자리. 안전 영역에서 16, 화면 양옆에서 24씩 띄우고 340보다 넓어지지 않는다.
+/// 하단 바의 자리. 안전 영역에서 16, 화면 양옆에서 24씩 띄우고 [width]보다 넓어지지 않는다.
 class BarSpot extends StatelessWidget {
-  const BarSpot({super.key, this.child, this.last = true});
+  const BarSpot({super.key, this.child, this.last = true, this.width = barWidth});
 
   /// 없으면 자리만 비워 둔다. 바가 나타나도 목록이 움직이지 않고, 알림도 같은 높이에 뜬다.
   final Widget? child;
 
   /// 화면 맨 아래에 있는지. 아래에 다른 바가 있으면 그 위에 8만 띄운다.
   final bool last;
+
+  final double width;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -328,7 +330,7 @@ class BarSpot extends StatelessWidget {
     child: Align(
       heightFactor: 1,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: barWidth),
+        constraints: BoxConstraints(maxWidth: width),
         child: SizedBox(width: double.infinity, height: barHeight, child: child),
       ),
     ),

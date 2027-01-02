@@ -14,6 +14,7 @@ import 'package:photo_tidy/core/words.dart';
 import 'package:photo_tidy/data/gallery.dart';
 import 'package:photo_tidy/data/store.dart';
 import 'package:photo_tidy/data/tidy_model.dart';
+import 'package:photo_tidy/ui/ads.dart';
 import 'package:photo_tidy/ui/app.dart';
 import 'package:photo_tidy/ui/style.dart';
 
@@ -49,6 +50,8 @@ Future<void> main() async {
     speaks.value = Lang.values.byName(name.toDart);
   }).toJS;
   globalContext.callMethod<JSAny?>('demoReady'.toJS);
+  // 스토어 화면 사진을 찍을 때는 광고 견본을 뺀다(store/shots.js).
+  if (globalContext['noDemoAds'] == null) adView = (_, spot) => _SampleAd(spot);
   runApp(
     _Phone(
       child: ValueListenableBuilder(
@@ -143,6 +146,29 @@ class _Phone extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 광고가 들어갈 자리와 크기를 보여주는 견본. 진짜 광고는 아니다.
+class _SampleAd extends StatelessWidget {
+  const _SampleAd(this.spot);
+
+  final AdSpot spot;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.card,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: context.line),
+    ),
+    child: Center(
+      child: Text(
+        '${tr('광고 자리')} ${spot.size.width.toInt()} × ${spot.size.height.toInt()}',
+        textScaler: TextScaler.noScaling,
+        style: context.note.copyWith(color: context.dim),
+      ),
+    ),
+  );
 }
 
 class _Sample {
@@ -278,6 +304,7 @@ class _DemoGallery implements Gallery {
 }
 
 const _demoWords = {
+  '광고 자리': ['Ad space', '広告スペース', '广告位', '廣告位'],
   '허용': ['Allow', '許可', '允许', '允許'],
   '실제 앱에서는 휴대폰이 띄우는 확인 창이에요.': [
     'In the real app, this is your phone’s own confirmation dialog.',

@@ -234,7 +234,7 @@ final words = <String, List<String>>{
     '无法创建相簿。请确认已允许访问所有照片。',
     '無法建立相簿。請確認已允許取用所有照片。',
   ],
-  '앱을 나가 있어도 이어서 정리해요. 멈춰도 여기까지는 저장돼요.': [
+  '앱을 나가 있어도 이어서 정리해요.\n멈춰도 여기까지는 저장돼요.': [
     'Tidying continues even if you leave the app. If it stops, your progress is saved.',
     'アプリを離れても整理は続きます。止まっても、ここまでの結果は保存されます。',
     '离开 App 也会继续整理。即使中断，已完成的部分也会保存。',

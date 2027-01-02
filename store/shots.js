@@ -17,6 +17,7 @@ async function shoot(browser, lang, name) {
   const d = DEVICE[name], [W, H] = d.app, T = d.inset, shots = {};
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: Math.min(3, d.wide / W * 1.05), locale: LOCALE[lang], colorScheme: 'light'});
   await ctx.addInitScript(v => Object.defineProperty(navigator, 'platform', {get: () => v}), name === 'android' ? 'Linux armv8l' : 'iPhone');
+  await ctx.addInitScript(() => { window.noDemoAds = true; });
   const p = await ctx.newPage();
   p.on('pageerror', e => { throw e; });
   await p.route('**/*', r => {
@@ -31,7 +32,7 @@ async function shoot(browser, lang, name) {
   });
   const wait = t => p.waitForTimeout(t), hit = async (x, y, t = 900) => { await p.mouse.click(x, y); await wait(t); };
   const snap = async k => { await p.mouse.move(W / 2, H - 2); await wait(350); shots[k] = (await p.screenshot()).toString('base64'); };
-  const back = () => hit(26, T + 24), tidy = () => hit(W / 2 + 80, H - T / 2 - 32), library = () => hit(W / 2 - 80, H - T / 2 - 32);
+  const back = () => hit(26, T + 24), tidy = () => hit(W / 2 + 40, H - T / 2 - 32), library = () => hit(W / 2 - 40, H - T / 2 - 32);
   await p.goto('http://demo.local/index.html');
   await p.waitForFunction(() => !document.getElementById('wait') || window.demoLang, null, {timeout: 30000});
   await wait(3500);
