@@ -32,12 +32,18 @@ const Cal = (() => {
       h('div', { class: 'duel' }, !got.length && h('p', { class: 'empty' }, day ? $t('이 날의 기한이 없습니다.') : $t('남은 기한이 없습니다.')), got.map(([name, a]) => h('section', {}, h('h3', {}, name), a.map(line))),
         fin.length > 0 && [h('button', { type: 'button', class: 'cdone', 'aria-expanded': old, onclick: () => { old = !old; draw(); if (old) box.scrollTop += $('.cdone', box).getBoundingClientRect().top - box.getBoundingClientRect().top; } }, $t('끝낸 일'), h('span', {}, fin.length), icon('chev')), old && months.map(k => h('section', {}, h('h3', {}, dayName(new Date(+k.slice(0, 4), k.slice(5) - 1), MONTH)), fin.filter(r => Due.ends(r.b.d)[1].startsWith(k)).map(line)))])); box.scrollTop = top;
     win.title($t('캘린더'), [h('b', {}, l.filter(r => !done(r) && (late(r) || Due.left(r.b.d) >= 0)).length || '0'), h('small', {}, $t('기한'))]);
+    lock();
   }
   const typed = () => Store.live().filter(i => Due.on(i.kind) && i.blanks?.some(b => b.k === 'text'));
   /** 글 쪽 하나하나에 적은 기한 */
   async function sheet(i) {
     const add = []; if (V.it?.id === i.id && V.pages.length) for (const p of V.pages) { const o = p.objs.get('body'); if (o?.v) add.push(...Due.rowsOf(i, '', o.v).map(r => ({ ...r, p: p.key }))); }
     else for (const [k, d] of await Store.readAnn(i.id)) if (k.startsWith('a~') && !isCut(i, k)) for (const o of d.o || []) if (o.t === 'b' && !o.x1 && o.v) add.push(...Due.rowsOf(i, '', o.v).map(r => ({ ...r, p: k.split('~')[1] }))); return add;
+  }
+  /** 무료에서는 흐리게 비치고, 자물쇠를 누르면 평생 이용권 창이 뜬다. 노트에 적은 기한은 그대로 쓸 수 있다 */
+  function lock() {
+    const on = !Pro.ok('cal', 0); box.classList.toggle('lock', on); if (!on) return; box.scrollTop = 0; for (const e of box.children) e.inert = true;
+    box.append(h('button', { type: 'button', class: 'lockb', onclick: () => Pro.open('cal') }, icon('lock'), h('span', {}, $t('평생 이용권으로 열기'))));
   }
   // 글 노트에 적은 기한은 필기와 함께 저장되어 있어, 창을 연 뒤에 읽어 온다
   async function more() {
@@ -52,9 +58,9 @@ const Cal = (() => {
     win = Floats.open({ id: 'calw', key: 'calw', label: $t('캘린더'), wide: true, home: true, min: [264, 260], size: () => Floats.NAR() ? [innerWidth - 24, Math.round(innerHeight * .62)] : [320, Math.min(560, innerHeight - 310)], body: box, onclose: () => { win = null; mark(); } }); draw(); mark(); more();
   }
   const mark = () => { $('#bdue')?.classList.toggle('on', !!win); $$('.hbar [data-cal]').forEach(b => b.setAttribute('aria-pressed', !!win)); };
-  function init() { $('#bdue').onclick = () => open(''); Store.onchange(() => { if (!win) return; clearTimeout(t); t = setTimeout(() => { draw(); if (V.it && V.pages.some(p => p.txt)) more(); }, 250); }); }
+  function init() { $('#bdue').onclick = () => open(''); addEventListener('pro', draw); Store.onchange(() => { if (!win) return; clearTimeout(t); t = setTimeout(() => { draw(); if (V.it && V.pages.some(p => p.txt)) more(); }, 250); }); }
   /** 노트를 열 때: 회의록과 업무일지에만 단추가 있다 */
   const enter = i => { $('#bdue').hidden = !flowOf(i.kind); mark(); };
   const chip = s => { if (!catOf(s)) return null; const n = Due.all(s).length, b = (n > 0 || flowOf(s)) && hchip('cal', $t('캘린더'), n, () => open(s), !!win); if (b) b.dataset.cal = 1; return b; };
-  return { open, at, rows, typed, sheet, close, init, enter, chip, go };
+  return { open, draw, at, rows, typed, sheet, close, init, enter, chip, go };
 })();

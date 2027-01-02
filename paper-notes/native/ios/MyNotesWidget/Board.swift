@@ -12,7 +12,7 @@ struct Board: Codable, Equatable {
     }
     struct Recent: Codable, Equatable { var t: String, w: String, ic: String, pic: String, d: String?, u: String } // d는 마지막으로 연 날
     struct Make: Codable, Equatable { var n: String, ic: String, u: String }
-    var v = 1, lang: String?, due: [Due] = [], recent: [Recent] = [], make: [Make] = []
+    var v = 1, lang: String?, lock: Bool?, due: [Due] = [], recent: [Recent] = [], make: [Make] = []
 
     /// 앞으로의 것을 가까운 순서로 먼저, 자리가 남으면 지난 것을 최근 순서로
     func list(_ today: String, _ n: Int) -> [Due] {
@@ -58,6 +58,7 @@ enum Say {
         "지난 것 {0}": ["Overdue {0}", "期限切れ {0}", "已过期 {0}", "已過期 {0}"], ", 기한 {0}개": [", {0} due", "、期限{0}件", "，{0} 项期限", "，{0} 項期限"],
         "다가오는 기한": ["Coming up", "近づいている期限", "即将到期", "即將到期"], "남은 기한이 없습니다": ["Nothing due", "残っている期限はありません", "没有待办期限", "沒有待辦期限"],
         "앱에서 노트를 열면\n여기에 나타납니다": ["Notes you open in the app\nappear here", "アプリでノートを開くと\nここに表示されます", "在 App 中打开笔记后\n会显示在这里", "在 App 中開啟筆記後\n會顯示在這裡"], "앱을 한 번 열어 주세요": ["Open the app once", "アプリを一度開いてください", "请先打开一次 App", "請先開啟一次 App"],
+        "평생 이용권으로 열기": ["Unlock with Lifetime Access", "買い切り版で使う", "购买终身版解锁", "購買終身版解鎖"],
         "영상 닫기": ["Close video", "動画を閉じる", "关闭视频", "關閉影片"],
         "발표 자료 보내기": ["Send slides", "発表資料を送る", "发送演示文稿", "傳送簡報"], "시료 정리": ["Sort samples", "試料の整理", "整理样品", "整理樣品"], "다음 회의": ["Next meeting", "次の会議", "下次会议", "下次會議"], "주간 회의": ["Weekly meeting", "週次会議", "每周例会", "每週例會"],
         "읽던 논문": ["Paper in progress", "読みかけの論文", "正在读的论文", "正在讀的論文"], "오늘 한 일": ["What I did today", "今日やったこと", "今天做的事", "今天做的事"], "연습할 악보": ["Score to practice", "練習する楽譜", "要练习的乐谱", "要練習的樂譜"],

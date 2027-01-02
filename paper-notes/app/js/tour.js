@@ -75,7 +75,7 @@ const Tour = (() => {
       { k: 'pdftoc', t: $t('PDF에 목차 만들기'), make: () => pdf('book', $t('연습 교재'), Sample.make), steps: [
         use('text'), { t: $t('목차로 만들 제목을 끌어서 고르세요.'), ok: () => !!pop($t('목차')) }, { t: $t('‘목차’를 누르세요.'), at: () => pop($t('목차')), ok: () => Toc.list().length > 0 }, { t: $t('위의 쪽 번호를 누르면 목차가 나옵니다.'), at: '#bpage', ok: () => !!top()?.querySelector('.tr') },
         { t: $t('PDF에 처음부터 들어 있는 목차는 ‘정리’의 ‘목차’에 저절로 나옵니다.') }] },
-      { k: 'tape', t: $t('테이프와 레이어'), text: $t('세포 호흡\n미토콘드리아에서 ATP를 만든다.'), make: () => sheet('note', {}, $t('연습 노트')), steps: [
+      { k: 'tape', t: $t('테이프와 레이어'), pro: 'tape', text: $t('세포 호흡\n미토콘드리아에서 ATP를 만든다.'), make: () => sheet('note', {}, $t('연습 노트')), steps: [
         open('more', $t('테이프'), 'tape', $t('‘도구’에서 ‘테이프’를 고르세요.')), { t: $t('외울 곳 위를 옆으로 그어 가리세요.'), b: () => n('c'), ok: b => n('c') > b }, { t: $t('테이프를 누르면 열립니다. 눌러 보세요.'), at: '.tape', ok: () => V.all('c').some(x => x.o.o) },
         { t: $t('레이어는 테이프 묶음입니다. 과목이나 회차마다 색을 나눠 붙입니다. 레이어 단추를 누르세요.'), at: '#tlb', ok: () => !!$('.tlay') }, { t: $t('‘새 레이어’를 누르세요. 이제 붙이는 테이프는 새 레이어에 들어갑니다.'), at: '.tlnew', b: () => Tape.list().length, ok: b => Tape.list().length > b },
         { t: $t('눈 모양을 누르면 그 레이어만 숨기고, ⋯에서 이름과 색을 바꾸거나 한꺼번에 떼어 냅니다.'), at: '.tlay' }] },
@@ -183,7 +183,7 @@ const Tour = (() => {
   function finish() { const me = now, T = near(1); done(id(me.G, me.T)); if (!T) { me.full = 1; return end($t('완료')); } me.i = me.steps.length; fill(me.card, h('p', {}, h('b', {}, $t('완료'))), h('small', { class: 'tnext' }, $t('다음: {0}', T.t)), h('div', { class: 'link' }, btn($t('그만하기'), quit), btn($t('다음'), () => turn(1), 'primary'))); }
   const quit = () => left(now).length ? end($t('여기까지 할까요?')) : stop();
   function end(t) { const me = now; me.i = me.steps.length; fill(me.card, h('p', {}, h('b', {}, t)), h('div', { class: 'link' }, left(me).length ? [btn($t('연습한 것 지우기'), () => leave(true)), btn($t('남겨 두기'), () => leave(), 'primary')] : btn($t('닫기'), () => leave(true), 'primary'))); }
-  const stop = () => { const me = now; now = null; if (me) { clearInterval(me.t); me.ring?.remove(); me.card?.remove(); } };
+  const stop = () => { const me = now; now = null; if (me) { clearInterval(me.t); me.ring?.remove(); me.card?.remove(); Cal.draw(); } };
   const tidy = async l => { closeMenu(); Floats.closeAll(); $$('dialog').reverse().forEach(d => d.done?.()); if (V.it) { $('#bback').click(); for (let i = 0; V.it && i < 40; i++) await sleep(50); } for (const k of l) await Store.removeItem(k); Lib.render(); };
   /** 앞뒤 수업으로 넘어간다. 앱이 만든 연습 노트는 치우고, 스스로 만든 것은 끝에서 지울지 묻는다 */
   async function turn(d) { const me = now, T = near(d), l = left(me), mine = k => !Store.items.get(k).sample; stop(); const keep = l.filter(mine); await tidy(l.filter(k => !mine(k))); await start(id(me.G, T), keep); }

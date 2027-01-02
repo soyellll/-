@@ -62,10 +62,7 @@ const step = async (t, f) => { try { await f(); n++; console.log('✓ ' + t); } 
     assert.match(await p.textContent('.tgo:has-text("논문")'), /1\/7/); await p.fill('.tours input', '목차'); assert((await p.locator('.tours .orow').count()) >= 3); await p.fill('.tours input', '없는말'); await p.waitForSelector('text=맞는 사용법이 없습니다.'); await p.fill('.tours input', '디데이'); await p.locator('.tours .orow').first().click(); await until(() => Tour.step === 0); assert.equal(await title(), '시험 날짜와 디데이'); await p.click('[aria-label="그만하기"]'); await p.click('.tcard >> text=연습한 것 지우기'); await until(() => !Tour.on && !V.it);
     await p.evaluate(async b => { const k = new Set(b.split(',')); for (const i of [...Store.live(), ...Words.all()]) if (!k.has(i.id)) await Store.removeItem(i.id); }, before);
   });
-  if (!process.env.ONLY && PART !== '1' && PART !== '3') await step('예시 노트: 카테고리마다 하나씩 채워져 열리고, 다시 누르면 있던 것이 열린다', async () => {
-    const before = await ids(), ks = await p.evaluate(() => shown()); assert(ks.length >= 7); for (const k of ks) { await p.evaluate(k => Sample.of(k), k); await until(k => V.it && spaceOf(V.it.kind) === k && (V.pages[0]?.el || Doc.on(V.it)), k); const id = await p.evaluate(() => V.it.id); if (OUT) { await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}tr-sample-${k}.png` }); } await p.evaluate(k => Sample.of(k), k); assert.equal(await p.evaluate(() => V.it.id), id, k); assert(await p.evaluate(k => k === 'paper' || k === 'study' ? V.all('m', 'b').length : k === 'exam' ? V.it.key[5] : k === 'score' ? V.it.songs[0].f.length : Object.values(V.it.f).every(Boolean), k), k + ' 비어 있음'); }
-    await p.click('#bback'); await until(() => !V.it); await p.evaluate(async b => { const k = new Set(b.split(',')); for (const i of Store.live()) if (!k.has(i.id)) await Store.removeItem(i.id); }, before);
-  });
+  await step('예시는 사용법 밖에 나오지 않는다', async () => { await p.evaluate(() => { Tour.stop(); Lib.render(); }); for (const s of await p.evaluate(() => ['all', ...shown()])) { await p.evaluate(s => Lib.select(s), s); await p.click('#badd'); assert.doesNotMatch(await p.textContent('body'), /예시로/, s); await p.click('#badd'); } });
   await step('화면 오류 없음', () => assert.deepEqual(p.errors, []));
   await b.close(); server.close(); console.log(`\n사용법 검사 ${n}개 통과, ${bad}개 실패`); process.exit(bad ? 1 : 0);
 })();

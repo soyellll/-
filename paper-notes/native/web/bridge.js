@@ -20,6 +20,8 @@
     paste: () => ask({ op: 'paste' }),
     // 평생 이용권: 'state' 샀는지, 'price' 값, 'buy' 사기, 'restore' 되살리기
     shop: act => ask({ op: 'shop', act }),
+    // 무료에서 PDF로 내보낼 때의 광고: 'load' 미리 받기, 'show' 보여 주고 닫을 때까지, 'set' 광고 설정
+    ad: act => ask({ op: 'ad', act }),
     // 기기에 들어 있는 번역: 'state' 쓸 수 있는지, 'run' { list, to } 차례대로 옮긴 글
     trans: (act, v) => ask({ op: 'trans', act, ...v }),
     // iCloud 자동 백업: 'state' 지금 모습, 'on' 켜고 끄기, 'save' 지금, 'open'·'file' 되살리기, 'drop' 지우기

@@ -99,29 +99,49 @@ extension View {
 
 struct CalendarWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "calendar", provider: Provider()) { m in Fit { CalendarFace(family: $0, now: m) }.paper() }
+        StaticConfiguration(kind: "calendar", provider: Provider()) { m in Fit { CalendarGate(family: $0, now: m) }.paper() }
             .configurationDisplayName(Say.t("캘린더"))
             .description(Say.t("이번 달과 다가오는 기한을 봅니다."))
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     }
 }
 
+/// 무료에서는 캘린더가 흐리게 비치고 자물쇠가 보인다. 누르면 앱의 캘린더로 가고, 거기서 평생 이용권을 살 수 있다
+struct CalendarGate: View {
+    let family: WidgetFamily
+    let now: Moment
+    private var still: Moment { var b = now.board; b.due = b.due.map { var d = $0; d.u = ""; return d }; return Moment(date: now.date, board: b) } // 잠긴 칸은 눌러도 그 노트로 가지 않는다
+    var body: some View {
+        if now.board.lock == true {
+            ZStack {
+                CalendarFace(family: family, now: still, links: false).blur(radius: 1.6).accessibilityHidden(true)
+                Color(uiColor: .systemBackground).opacity(0.3).padding(-20)
+                Image(systemName: "lock.fill").font(.system(size: family == .accessoryRectangular ? 13 : 17, weight: .semibold)).foregroundStyle(Color(uiColor: .systemBackground))
+                    .frame(width: family == .accessoryRectangular ? 30 : 46, height: family == .accessoryRectangular ? 30 : 46).background(Circle().fill(Color.primary))
+                    .accessibilityLabel(Say.t("평생 이용권으로 열기"))
+            }
+            .widgetURL(URL(string: "mynotes://cal"))
+        } else { CalendarFace(family: family, now: now) }
+    }
+}
+
 struct CalendarFace: View {
     let family: WidgetFamily
     let now: Moment
+    var links = true
     var body: some View {
         switch family {
         case .accessoryRectangular: Next(now: now).widgetURL(URL(string: "mynotes://cal"))
         case .systemSmall: Month(now: now, big: false, links: false).widgetURL(URL(string: "mynotes://cal"))
         case .systemLarge:
             VStack(spacing: 12) {
-                Month(now: now, big: true, links: true)
+                Month(now: now, big: true, links: links)
                 Divider()
                 Upcoming(now: now, rows: Day.month(now.today).count > 35 ? 2 : 3, head: false) // 여섯 줄인 달에는 한 줄 덜 적는다
             }
         default:
             HStack(spacing: 16) {
-                Month(now: now, big: false, links: true).frame(maxWidth: 136)
+                Month(now: now, big: false, links: links).frame(maxWidth: 136)
                 Upcoming(now: now, rows: 3, head: true)
             }
         }

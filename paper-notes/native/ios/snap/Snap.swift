@@ -20,6 +20,8 @@ struct Snap: App {
                 if f == .systemSmall || f == .systemMedium { save(MakeFace(family: f, board: m.board), f, w, h, docs, "\(name)-make-\(Int(w))x\(Int(h))") }
             }
         }
+        var b = Board.sample(day); b.lock = true; let shut = Moment(date: day, board: b) // 무료의 캘린더
+        for (f, w, h) in [(WidgetFamily.systemSmall, 158.0, 158.0), (.systemMedium, 338, 158), (.systemLarge, 338, 354), (.accessoryRectangular, 172, 76)] { save(CalendarGate(family: f, now: shut), f, w, h, docs, "lock-cal-\(Int(w))x\(Int(h))") }
         for (i, l) in Say.codes.enumerated() { // 언어마다 한 장씩. 긴 말이 잘리지 않는지 본다
             Say.lang = i; let m = Moment(date: day, board: .sample(day))
             save(HStack(spacing: 24) { CalendarFace(family: .systemMedium, now: m).frame(width: 306, height: 126); RecentFace(family: .systemMedium, now: m).frame(width: 306, height: 126); MakeFace(family: .systemMedium, board: m.board).frame(width: 306, height: 126) }, .systemMedium, 998, 158, docs, "lang-\(l)")

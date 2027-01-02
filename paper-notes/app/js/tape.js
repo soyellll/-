@@ -39,7 +39,7 @@ const Tape = (() => {
       ibtn(l.off ? $t('{0} 보이기', l.n) : $t('{0} 숨기기', l.n), l.off ? 'eyeoff' : 'eye', () => { l.off = l.off ? 0 : 1; redo(); }, 'tiny'), ibtn($t('{0} 고치기', l.n), 'more', () => { box.open = open ? '' : l.id; draw1(); }, 'tiny')),
       open && h('div', { class: 'tle' }, h('input', { value: l.n, 'aria-label': $t('레이어 이름'), enterKeyHint: 'done', onchange: x => { l.n = x.target.value.trim() || l.n; redo(); } }), h('div', { class: 'sw' }, COLORS.map(([c, n]) => h('button', { type: 'button', 'aria-label': n, 'aria-pressed': l.c === c, style: '--c:' + c, onclick: () => { l.c = c; redo(); } }))),
         h('div', { class: 'acts' }, h('button', { type: 'button', onclick: () => turn(true, l.id) }, $t('모두 열기')), h('button', { type: 'button', onclick: () => turn(false, l.id) }, $t('모두 붙이기')), h('button', { type: 'button', onclick: () => { closeMenu(); drop(l); } }, $t('레이어 지우기'))))]; };
-    const draw1 = () => fill(box, !list().length && h('p', { class: 'dim' }, $t('레이어마다 색이 다르고, 따로 숨기거나 한꺼번에 뗄 수 있습니다.')), list().map(row), h('button', { type: 'button', class: 'tlnew', onclick: () => { fresh(); App.bar(); draw1(); } }, icon('plus'), $t('새 레이어'))); draw1(); popover(e.currentTarget, box);
+    const draw1 = () => fill(box, !list().length && h('p', { class: 'dim' }, $t('레이어마다 색이 다르고, 따로 숨기거나 한꺼번에 뗄 수 있습니다.')), list().map(row), h('button', { type: 'button', class: 'tlnew', onclick: () => { if (!Pro.ok('tape', list().length)) { closeMenu(); return Pro.open('tape', () => { if (V.it) { fresh(); App.bar(); } }); } fresh(); App.bar(); draw1(); } }, icon('plus'), $t('새 레이어'))); draw1(); popover(e.currentTarget, box);
   }
   function opts(seg, ws) {
     const l = now(), open = all().some(m => !m.o.o && !get(m.o.l)?.off);

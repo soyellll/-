@@ -39,7 +39,7 @@
   }
   async function send() {
     clearTimeout(timer); if (busy) { again = true; return; } busy = true;
-    try { const v = JSON.stringify({ v: 1, lang: LOC, due: await dues(), recent: await recent(), make: makes() }); if (v !== last) { await ask({ op: 'widget', value: v }); last = v; } }
+    try { await Pro.ready; const v = JSON.stringify({ v: 1, lang: LOC, lock: !Pro.ok('cal', 0), due: await dues(), recent: await recent(), make: makes() }); if (v !== last) { await ask({ op: 'widget', value: v }); last = v; } }
     catch (e) { console.warn('위젯', e); } finally { busy = false; if (again) { again = false; send(); } }
   }
 
@@ -64,5 +64,5 @@
   };
   const later = () => { clearTimeout(timer); timer = setTimeout(send, 1500); }, leave = window.__leave;
   window.__leave = () => { leave(); send(); };
-  document.addEventListener('DOMContentLoaded', () => App.ready.then(() => { Store.onchange(later); send(); }));
+  document.addEventListener('DOMContentLoaded', () => App.ready.then(() => { Store.onchange(later); addEventListener('pro', later); send(); }));
 })();

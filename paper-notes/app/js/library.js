@@ -32,7 +32,7 @@ const Lib = (() => {
   }
   // '추가'와 '설정'의 목록은 어느 카테고리에서 눌러도 같다. 논문을 꺼 두면 논문 전용 두 줄만 빠진다
   const paper = () => shown().includes('paper');
-  const addMenu = e => menu(e.currentTarget, [{ label: $t('PDF 불러오기'), do: () => pick('application/pdf,.pdf') }, { label: $t('사진 불러오기'), do: () => Media.photos(take) }, { label: $t('빈 노트 만들기'), do: blankDlg }, paper() && '-', paper() && PM.on() && { label: $t('PubMed에서 논문 찾기'), do: () => pubmed() }, paper() && { label: $t('EndNote 파일 불러오기'), do: () => pick() }, '-', { label: $t('예시로 연습하기'), do: () => Sample.choose($('#badd')) }]);
+  const addMenu = e => menu(e.currentTarget, [{ label: $t('PDF 불러오기'), do: () => pick('application/pdf,.pdf') }, { label: $t('사진 불러오기'), do: () => Media.photos(take) }, { label: $t('빈 노트 만들기'), do: blankDlg }, paper() && '-', paper() && PM.on() && { label: $t('PubMed에서 논문 찾기'), do: () => pubmed() }, paper() && { label: $t('EndNote 파일 불러오기'), do: () => pick() }]);
   const setMenu = e => menu(e.currentTarget, [{ label: $t('카테고리 편집'), do: Cats.settings }, { label: $t('모은 단어'), do: Words.open }, '-', { label: $t('백업'), do: () => Exp.backupDlg(pick, paper() && papersOut) }, { label: $t('사용법'), do: App.help }, Pro.sells && { label: $t('평생 이용권'), do: () => Pro.open() }, '-', h('label', { class: 'mrow' }, h('span', {}, $t('언어')), h('select', { id: 'lang', onchange: e => speak(e.target.value) }, [['', $t('시스템 설정 따름')], ...Object.entries(LANGS).map(([k, v]) => [k, v[0]])].map(([k, n]) => h('option', { value: k, selected: k === MYLANG }, n))))]);
   // 문구는 화면을 만들 때 정해지므로, 언어를 바꾸면 저장을 마치고 화면을 다시 연다
   const speak = async k => { if (k === MYLANG) return; pref.set('lang', k); for (let i = 0; i < 50 && Store.state.pending; i++) await sleep(100); location.reload(); };
@@ -91,7 +91,7 @@ const Lib = (() => {
   function welcome() {
     const W = { all: [$t('읽을 자료를 넣어 보세요'), $t('논문은 서지와 참고문헌까지, 전공서적은 목차와 단원 정리, 악보는 메트로놈과 연습 기록이 함께 열립니다.')], paper: [$t('첫 논문을 넣어 보세요'), $t('PDF를 고르면 저자·연도·제목을 PubMed에서 채웁니다. EndNote에서 내보낸 파일도 넣을 수 있습니다.')], study: [$t('공부할 자료를 넣어 보세요'), $t('전공서적과 수업 자료를 넣거나, 빈 노트를 만들어 바로 쓸 수 있습니다.')], exam: [$t('첫 기출문제를 넣어 보세요'), $t('시험일과 제한 시간을 적어 두면 디데이와 남은 시간이 보이고, OMR에 답을 표시한 뒤 채점할 수 있습니다.')], score: [$t('첫 악보를 넣어 보세요'), $t('한 쪽씩 넘기며 보고, 메트로놈과 연습 기록을 함께 씁니다.')] }[S.sp] || (clinOf(S.sp) ? [$t('첫 케이스를 적어 보세요'), $t('준비, 과정, 소견, 배운 점을 적어 둡니다. 수술명이나 진단명이 같은 지난 케이스에서 배운 점도 함께 보입니다.')] : 0) || [$t('첫 {0} 자료를 넣어 보세요', SPACES[S.sp].name), $t('PDF를 넣거나 빈 노트를 만들어 바로 쓸 수 있습니다.')];
     const s = icon(''); s.setAttribute('viewBox', '0 0 190 150'); s.removeAttribute('class'); s.firstChild.setAttribute('d', ART[S.sp] || ART.all);
-    return h('div', { class: 'welcome' }, s, h('h2', {}, W[0]), h('p', {}, W[1]), h('div', { class: 'link' }, clinOf(S.sp) ? btn($t('새 케이스'), blankDlg, 'primary') : null, btn($t('PDF 불러오기'), () => pick('application/pdf,.pdf'), clinOf(S.sp) ? '' : 'primary'), !clinOf(S.sp) && btn($t('빈 노트 만들기'), blankDlg), btn($t('예시로 연습하기'), e => Sample.choose(e.currentTarget))));
+    return h('div', { class: 'welcome' }, s, h('h2', {}, W[0]), h('p', {}, W[1]), h('div', { class: 'link' }, clinOf(S.sp) ? btn($t('새 케이스'), blankDlg, 'primary') : null, btn($t('PDF 불러오기'), () => pick('application/pdf,.pdf'), clinOf(S.sp) ? '' : 'primary'), !clinOf(S.sp) && btn($t('빈 노트 만들기'), blankDlg)));
   }
 
   // ── 불러오기: PDF, EndNote/PubMed 파일, 백업을 내용으로 구분한다
