@@ -1,0 +1,100 @@
+confirm|동|확인하다, 확정하다|Please confirm your reservation by e-mail.|이메일로 예약을 확인해 주세요.|confirm an appointment 약속을 확인하다|예약
+submit|동|제출하다|All reports must be submitted by Friday.|모든 보고서는 금요일까지 제출되어야 합니다.|submit an application 신청서를 제출하다|문서
+attend|동|참석하다|More than 200 people attended the conference.|200명이 넘는 사람이 그 회의에 참석했다.|attend a meeting 회의에 참석하다|회의
+provide|동|제공하다|We provide free delivery to all customers.|저희는 모든 고객께 무료 배송을 제공합니다.|provide A with B A에게 B를 제공하다|서비스
+require|동|요구하다, 필요로 하다|This position requires three years of experience.|이 직책은 3년의 경력을 요구합니다.|be required to do ~해야 하다|채용
+offer|동|제공하다, 제안하다|The hotel offers a discount to groups.|그 호텔은 단체에 할인을 제공한다.|offer a discount 할인을 제공하다|서비스
+review|동|검토하다|The manager reviewed the contract carefully.|관리자는 계약서를 꼼꼼히 검토했다.|review a proposal 제안서를 검토하다|문서
+schedule|동|일정을 잡다|The meeting is scheduled for Monday morning.|회의는 월요일 오전으로 잡혀 있습니다.|be scheduled for ~로 예정되다|회의
+receive|동|받다|You will receive an invoice next week.|다음 주에 청구서를 받으실 겁니다.|receive a refund 환불받다|주문
+apply|동|지원하다, 적용하다|She applied for the sales position.|그녀는 영업직에 지원했다.|apply for ~에 지원하다|채용
+announce|동|발표하다|The company announced a new product yesterday.|그 회사는 어제 신제품을 발표했다.|announce a plan 계획을 발표하다|회의
+increase|동|늘리다, 증가하다|Sales increased by ten percent last year.|작년에 매출이 10퍼센트 증가했다.|increase sales 매출을 늘리다|경영
+reduce|동|줄이다|We need to reduce our travel costs.|우리는 출장 비용을 줄여야 합니다.|reduce costs 비용을 줄이다|경영
+replace|동|교체하다, 대신하다|We will replace the broken printer.|고장 난 프린터를 교체하겠습니다.|replace A with B A를 B로 교체하다|시설
+contact|동|연락하다|Please contact our service center for help.|도움이 필요하시면 서비스 센터로 연락해 주세요.|contact customer service 고객 센터에 연락하다|서비스
+include|동|포함하다|The price includes breakfast and parking.|가격에는 아침 식사와 주차가 포함됩니다.|include tax 세금을 포함하다|주문
+complete|동|완료하다, 작성하다|Please complete the form and return it.|양식을 작성해서 돌려주세요.|complete a form 양식을 작성하다|문서
+hire|동|고용하다|The store hired five new clerks.|그 가게는 새 점원 다섯 명을 고용했다.|hire staff 직원을 고용하다|채용
+purchase|동|구매하다|Tickets can be purchased online.|표는 온라인으로 구매할 수 있습니다.|purchase a ticket 표를 구매하다|주문
+deliver|동|배달하다, (연설을) 하다|Your order will be delivered tomorrow.|주문하신 물건은 내일 배달됩니다.|deliver a speech 연설하다|주문
+postpone|동|미루다, 연기하다|The event was postponed because of rain.|그 행사는 비 때문에 연기되었다.|postpone a meeting 회의를 미루다|회의
+cancel|동|취소하다|I'd like to cancel my subscription.|구독을 취소하고 싶습니다.|cancel an order 주문을 취소하다|예약
+reserve|동|예약하다|I reserved a table for four.|네 명 자리를 예약했습니다.|reserve a room 방을 예약하다|예약
+notify|동|알리다, 통지하다|Please notify us of any changes.|변경 사항이 있으면 저희에게 알려 주세요.|notify A of B A에게 B를 알리다|문서
+inform|동|알리다|We regret to inform you that the item is sold out.|죄송하지만 그 상품은 품절되었음을 알려 드립니다.|inform A of B A에게 B를 알리다|문서
+approve|동|승인하다|The board approved the new budget.|이사회는 새 예산을 승인했다.|approve a request 요청을 승인하다|경영
+sign|동|서명하다|Please sign the contract on the last page.|계약서 마지막 장에 서명해 주세요.|sign a contract 계약서에 서명하다|문서
+renew|동|갱신하다|You can renew your membership online.|회원권은 온라인으로 갱신할 수 있습니다.|renew a contract 계약을 갱신하다|문서
+expire|동|만료되다|My passport expires in June.|제 여권은 6월에 만료됩니다.|expire on ~에 만료되다|문서
+extend|동|연장하다|The store extended its business hours.|그 가게는 영업시간을 연장했다.|extend a deadline 마감일을 연장하다|경영
+enclose|동|동봉하다|I have enclosed a copy of my résumé.|제 이력서 한 부를 동봉했습니다.|enclose a receipt 영수증을 동봉하다|문서
+attach|동|첨부하다, 붙이다|I attached the file to this e-mail.|이 이메일에 파일을 첨부했습니다.|attach A to B A를 B에 첨부하다|문서
+ship|동|발송하다|We will ship your order within two days.|이틀 안에 주문하신 물건을 발송하겠습니다.|ship an order 주문품을 발송하다|주문
+order|동|주문하다|We ordered more paper last week.|우리는 지난주에 종이를 더 주문했다.|order supplies 비품을 주문하다|주문
+refund|동|환불하다|The store refunded the full amount.|그 가게는 전액을 환불해 주었다.|refund the money 돈을 환불하다|주문
+exchange|동|교환하다|I'd like to exchange this shirt for a larger one.|이 셔츠를 더 큰 것으로 교환하고 싶어요.|exchange A for B A를 B로 교환하다|주문
+repair|동|수리하다|The technician repaired the elevator.|기술자가 엘리베이터를 수리했다.|repair equipment 장비를 수리하다|시설
+install|동|설치하다|New software was installed on every computer.|모든 컴퓨터에 새 소프트웨어가 설치되었다.|install a program 프로그램을 설치하다|시설
+inspect|동|점검하다, 검사하다|Workers inspect the machines every month.|작업자들은 매달 기계를 점검한다.|inspect a factory 공장을 점검하다|시설
+renovate|동|(건물을) 보수하다, 새로 꾸미다|The hotel was renovated last spring.|그 호텔은 지난봄에 새로 단장했다.|renovate a building 건물을 보수하다|시설
+relocate|동|이전하다, 옮기다|Our office will relocate to Busan.|우리 사무실은 부산으로 이전할 것이다.|relocate to ~로 이전하다|시설
+expand|동|확장하다|The company plans to expand into Asia.|그 회사는 아시아로 사업을 확장할 계획이다.|expand a business 사업을 확장하다|경영
+upgrade|동|개선하다, 등급을 올리다|We upgraded our computer system.|우리는 컴퓨터 시스템을 개선했다.|upgrade a seat 좌석 등급을 올리다|시설
+improve|동|개선하다, 나아지다|The new system improved our service.|새 시스템은 우리 서비스를 개선했다.|improve quality 품질을 개선하다|경영
+develop|동|개발하다|The team developed a mobile application.|그 팀은 모바일 앱을 개발했다.|develop a product 제품을 개발하다|경영
+launch|동|출시하다, 시작하다|We will launch the product in March.|우리는 3월에 그 제품을 출시할 것이다.|launch a campaign 캠페인을 시작하다|경영
+promote|동|승진시키다, 홍보하다|She was promoted to manager.|그녀는 관리자로 승진했다.|be promoted to ~로 승진하다|채용
+advertise|동|광고하다|They advertised the job online.|그들은 온라인에 구인 광고를 냈다.|advertise a product 제품을 광고하다|경영
+recommend|동|추천하다, 권하다|I recommend making a reservation early.|일찍 예약하시기를 권합니다.|recommend doing ~하기를 권하다|서비스
+suggest|동|제안하다|He suggested changing the schedule.|그는 일정을 바꾸자고 제안했다.|suggest doing ~하자고 제안하다|회의
+consider|동|고려하다|We are considering a new supplier.|우리는 새 공급업체를 고려하고 있다.|consider doing ~하는 것을 고려하다|회의
+discuss|동|논의하다|Let's discuss the budget this afternoon.|오늘 오후에 예산을 논의합시다.|discuss a plan 계획을 논의하다|회의
+participate|동|참가하다|Everyone participated in the training session.|모두가 교육에 참가했다.|participate in ~에 참가하다|회의
+register|동|등록하다|You must register for the workshop by May 1.|5월 1일까지 워크숍에 등록해야 합니다.|register for ~에 등록하다|회의
+enroll|동|등록하다|She enrolled in an evening course.|그녀는 저녁 강좌에 등록했다.|enroll in ~에 등록하다|회의
+arrange|동|준비하다, 정리하다|I will arrange transportation for the guests.|손님들을 위한 교통편을 준비하겠습니다.|arrange a meeting 회의를 준비하다|예약
+organize|동|조직하다, 준비하다|Ms. Kim organized the company picnic.|김 씨가 회사 야유회를 준비했다.|organize an event 행사를 준비하다|회의
+prepare|동|준비하다|He is preparing for a presentation.|그는 발표를 준비하고 있다.|prepare for ~을 준비하다|회의
+conduct|동|실시하다, 수행하다|We conducted a survey of our customers.|우리는 고객 설문 조사를 실시했다.|conduct a survey 설문 조사를 하다|경영
+handle|동|처리하다, 다루다|Our staff will handle your complaint.|저희 직원이 불만 사항을 처리할 것입니다.|handle a complaint 불만을 처리하다|서비스
+resolve|동|해결하다|The problem was resolved quickly.|그 문제는 빠르게 해결되었다.|resolve an issue 문제를 해결하다|서비스
+respond|동|응답하다|Please respond to this message by noon.|정오까지 이 메시지에 답해 주세요.|respond to ~에 응답하다|서비스
+request|동|요청하다|You can request a catalog by phone.|전화로 카탈로그를 요청할 수 있습니다.|request information 정보를 요청하다|서비스
+inquire|동|문의하다|I am writing to inquire about the job.|그 일자리에 대해 문의하려고 씁니다.|inquire about ~에 대해 문의하다|서비스
+assist|동|돕다|How may I assist you today?|오늘 무엇을 도와드릴까요?|assist A with B A가 B 하는 것을 돕다|서비스
+serve|동|근무하다, (음식을) 제공하다|Lunch is served from noon to two.|점심은 정오부터 2시까지 제공됩니다.|serve customers 손님을 응대하다|서비스
+ensure|동|반드시 ~하게 하다, 보장하다|Please ensure that all doors are locked.|모든 문이 잠겼는지 반드시 확인해 주세요.|ensure safety 안전을 보장하다|시설
+guarantee|동|보장하다|We guarantee delivery within 24 hours.|24시간 이내 배송을 보장합니다.|guarantee quality 품질을 보장하다|서비스
+accept|동|받아들이다|The store accepts all major credit cards.|그 가게는 주요 신용 카드를 모두 받습니다.|accept an offer 제안을 받아들이다|주문
+decline|동|거절하다, 감소하다|He politely declined the job offer.|그는 정중하게 일자리 제안을 거절했다.|decline an invitation 초대를 거절하다|채용
+reject|동|거부하다|The committee rejected the proposal.|위원회는 그 제안을 거부했다.|reject an application 신청을 거부하다|회의
+permit|동|허용하다|Smoking is not permitted in this building.|이 건물에서는 흡연이 허용되지 않습니다.|permit A to do A가 ~하도록 허용하다|시설
+prohibit|동|금지하다|Parking is prohibited on this street.|이 거리에서는 주차가 금지되어 있습니다.|be strictly prohibited 엄격히 금지되다|시설
+obtain|동|얻다, 구하다|You must obtain permission first.|먼저 허가를 얻어야 합니다.|obtain approval 승인을 얻다|문서
+acquire|동|인수하다, 습득하다|The bank acquired a smaller company.|그 은행은 더 작은 회사를 인수했다.|acquire a company 회사를 인수하다|경영
+merge|동|합병하다|The two companies will merge next month.|두 회사는 다음 달에 합병할 것이다.|merge with ~와 합병하다|경영
+invest|동|투자하다|They invested in new equipment.|그들은 새 장비에 투자했다.|invest in ~에 투자하다|경영
+estimate|동|견적을 내다, 추산하다|We estimated the cost at $5,000.|우리는 비용을 5천 달러로 추산했다.|estimate the cost 비용을 추산하다|경영
+exceed|동|초과하다, 넘어서다|Sales exceeded our expectations.|매출이 우리의 기대를 넘어섰다.|exceed expectations 기대를 넘어서다|경영
+achieve|동|달성하다|The team achieved its sales goal.|그 팀은 판매 목표를 달성했다.|achieve a goal 목표를 달성하다|경영
+generate|동|만들어 내다, 창출하다|The website generates most of our sales.|그 웹사이트가 우리 매출의 대부분을 만들어 낸다.|generate revenue 수익을 창출하다|경영
+distribute|동|나누어 주다, 유통하다|She distributed the handouts before the meeting.|그녀는 회의 전에 유인물을 나누어 주었다.|distribute a brochure 안내 책자를 나누어 주다|회의
+supply|동|공급하다|The farm supplies vegetables to local restaurants.|그 농장은 지역 식당에 채소를 공급한다.|supply A with B A에게 B를 공급하다|주문
+display|동|진열하다, 전시하다|The shoes are displayed near the entrance.|신발은 입구 근처에 진열되어 있다.|display products 상품을 진열하다|시설
+manage|동|관리하다, 해내다|Mr. Lee manages the marketing team.|이 씨는 마케팅팀을 관리한다.|manage a project 프로젝트를 관리하다|경영
+supervise|동|감독하다|She supervises a staff of twelve.|그녀는 직원 열두 명을 감독한다.|supervise workers 작업자들을 감독하다|경영
+assign|동|배정하다, 맡기다|He was assigned to a new project.|그는 새 프로젝트에 배정되었다.|assign A to B A를 B에 배정하다|채용
+appoint|동|임명하다|The company appointed a new director.|그 회사는 새 이사를 임명했다.|be appointed as ~로 임명되다|채용
+retire|동|은퇴하다|Mr. Park will retire after thirty years of service.|박 씨는 30년 근무 후 은퇴할 것이다.|retire from ~에서 은퇴하다|채용
+resign|동|사임하다|The director resigned last month.|그 이사는 지난달에 사임했다.|resign from ~에서 사임하다|채용
+transfer|동|옮기다, 전근 가다|She transferred to the Tokyo office.|그녀는 도쿄 사무소로 전근 갔다.|transfer money 송금하다|채용
+commute|동|통근하다|Many employees commute by train.|많은 직원이 기차로 통근한다.|commute to work 직장에 통근하다|채용
+depart|동|출발하다|The train departs from platform 3.|기차는 3번 승강장에서 출발합니다.|depart from ~에서 출발하다|예약
+board|동|탑승하다|Passengers may now board the plane.|승객 여러분은 이제 비행기에 탑승하실 수 있습니다.|board a flight 비행기에 탑승하다|예약
+delay|동|지연시키다|The flight was delayed for two hours.|비행기가 두 시간 지연되었다.|be delayed due to ~ 때문에 지연되다|예약
+accommodate|동|수용하다|The hall can accommodate 500 people.|그 홀은 500명을 수용할 수 있다.|accommodate guests 손님을 수용하다|예약
+reimburse|동|(쓴 돈을) 돌려주다, 환급하다|The company will reimburse your travel expenses.|회사가 출장비를 환급해 줄 것입니다.|reimburse A for B A에게 B를 환급하다|경영
+anticipate|동|예상하다|We anticipate a large crowd.|우리는 많은 사람이 올 것으로 예상한다.|anticipate a problem 문제를 예상하다|경영
+implement|동|시행하다|The new policy was implemented in January.|새 정책은 1월에 시행되었다.|implement a plan 계획을 시행하다|경영
+publish|동|출판하다, 게재하다|The magazine is published every month.|그 잡지는 매달 출판된다.|publish an article 기사를 싣다|문서

@@ -1,0 +1,100 @@
+bonjour|봉주르|bɔ̃ʒuʁ|표현|안녕하세요 (낮 인사)|인사|👋|Bonjour, madame.|봉주르, 마담.|안녕하세요, 부인.|Bonjour, une table pour deux.|봉주르, 윈 따블르 뿌르 되.|안녕하세요, 두 명 자리요.|가게에 들어가면 먼저 이 인사를 하는 것이 예의입니다.
+bonsoir|봉수아르|bɔ̃swaʁ|표현|안녕하세요 (저녁 인사)|인사|🌆|Bonsoir, monsieur.|봉수아르, 므시외.|안녕하세요, 선생님.|Bonsoir, j'ai une réservation.|봉수아르, 제 윈 레제르바시옹.|안녕하세요, 예약했어요.|해가 질 무렵부터 씁니다.
+au revoir|오 르부아르|o ʁəvwaʁ|표현|안녕히 계세요|인사|🙋|Merci, au revoir !|메르시, 오 르부아르!|고맙습니다, 안녕히 계세요!|Au revoir et bonne journée.|오 르부아르 에 본 주르네.|안녕히 계세요, 좋은 하루 보내세요.|가게를 나올 때도 씁니다.
+merci|메르시|mɛʁsi|표현|고맙습니다|인사|🙏|Merci beaucoup.|메르시 보꾸.|정말 고맙습니다.|Non merci.|농 메르시.|아니요, 괜찮아요.|beaucoup을 붙이면 ‘정말’이 더해집니다.
+de rien|드 리앵|də ʁjɛ̃|표현|천만에요|인사|😊|De rien, madame.|드 리앵, 마담.|천만에요, 부인.|De rien, bonne journée !|드 리앵, 본 주르네!|천만에요, 좋은 하루 보내세요!|
+s'il vous plaît|실 부 쁠레|sil vu plɛ|표현|부탁합니다|인사|🤲|Un café, s'il vous plaît.|앵 까페, 실 부 쁠레.|커피 한 잔 주세요.|L'addition, s'il vous plaît.|라디시옹, 실 부 쁠레.|계산서 부탁합니다.|주문이나 부탁 끝에 붙입니다.
+excusez-moi|엑스뀌제 무아|ɛkskyze mwa|표현|실례합니다|인사|🙇|Excusez-moi, où est le métro ?|엑스뀌제 무아, 우 에 르 메트로?|실례합니다, 지하철이 어디예요?|Excusez-moi, madame.|엑스뀌제 무아, 마담.|실례합니다, 부인.|모르는 사람에게 말을 걸 때 씁니다.
+pardon|빠르동|paʁdɔ̃|표현|죄송합니다, 실례해요|인사|🙏|Pardon, je descends ici.|빠르동, 주 데상 이씨.|실례해요, 여기서 내려요.|Pardon ?|빠르동?|네? 뭐라고요?|부딪혔을 때, 비켜 달라고 할 때, 되물을 때 모두 씁니다.
+oui|위|wi|표현|네|인사|✅|Oui, bien sûr.|위, 비앵 쉬르.|네, 물론이죠.|Oui, c'est ça.|위, 쎄 싸.|네, 맞아요.|
+non|농|nɔ̃|표현|아니요|인사|❌|Non, merci.|농, 메르시.|아니요, 괜찮아요.|Non, pas encore.|농, 빠 장꼬르.|아니요, 아직이요.|
+parler|빠를레|paʁle|동|말하다|인사|🗣️|Vous parlez anglais ?|부 빠를레 앙글레?|영어 하세요?|Je ne parle pas français.|주 느 빠를르 빠 프랑쎄.|저는 프랑스어를 못해요.|나는 parle, 당신은 parlez로 바뀝니다.
+comprendre|꽁프랑드르|kɔ̃pʁɑ̃dʁ|동|이해하다|인사|💡|Je ne comprends pas.|주 느 꽁프랑 빠.|이해하지 못했어요.|Vous comprenez ?|부 꽁프르네?|이해하셨어요?|나는 comprends, 당신은 comprenez입니다.
+aéroport|아에로뽀르|aeʁɔpɔʁ|남|공항|교통|✈️|Où est l'aéroport ?|우 에 라에로뽀르?|공항이 어디예요?|Je vais à l'aéroport.|주 베 자 라에로뽀르.|공항에 가요.|모음 앞에서는 le가 l’로 줄어듭니다.
+avion|아비옹|avjɔ̃|남|비행기|교통|🛫|L'avion est en retard.|라비옹 에 땅 르따르.|비행기가 늦어요.|Mon avion part à midi.|몽 나비옹 빠르 아 미디.|제 비행기는 정오에 떠나요.|
+passeport|빠스뽀르|paspɔʁ|남|여권|교통|🛂|Voici mon passeport.|부아시 몽 빠스뽀르.|여기 제 여권이요.|J'ai perdu mon passeport.|제 뻬르뒤 몽 빠스뽀르.|여권을 잃어버렸어요.|
+valise|발리즈|valiz|여|여행 가방|교통|🧳|Ma valise est lourde.|마 발리즈 에 루르드.|제 가방은 무거워요.|Où sont les valises ?|우 쏭 레 발리즈?|가방들은 어디에 있어요?|
+douane|두안|dwan|여|세관|교통|🛃|La douane est là-bas.|라 두안 에 라바.|세관은 저쪽이에요.|Je passe la douane.|주 빠쓰 라 두안.|세관을 지나가요.|
+gare|가르|ɡaʁ|여|기차역|교통|🚉|La gare est loin ?|라 가르 에 루앵?|기차역이 멀어요?|Je cherche la gare.|주 셰르슈 라 가르.|기차역을 찾고 있어요.|지하철역은 station이라고 합니다.
+train|트랭|tʁɛ̃|남|기차|교통|🚆|Le train part à neuf heures.|르 트랭 빠르 아 뇌뵈르.|기차는 아홉 시에 떠나요.|C'est le train pour Lyon ?|쎄 르 트랭 뿌르 리옹?|이거 리옹 가는 기차예요?|
+métro|메트로|metʁo|남|지하철|교통|🚇|Je prends le métro.|주 프랑 르 메트로.|지하철을 타요.|Où est le métro ?|우 에 르 메트로?|지하철이 어디예요?|
+bus|뷔스|bys|남|버스|교통|🚌|Le bus arrive.|르 뷔스 아리브.|버스가 와요.|Quel bus va au musée ?|껠 뷔스 바 오 뮈제?|어느 버스가 박물관에 가요?|
+taxi|딱시|taksi|남|택시|교통|🚕|Un taxi, s'il vous plaît.|앵 딱시, 실 부 쁠레.|택시 한 대 불러 주세요.|Le taxi est cher.|르 딱시 에 셰르.|택시는 비싸요.|
+billet|비예|bijɛ|남|표|교통|🎫|Un billet pour Paris, s'il vous plaît.|앵 비예 뿌르 빠리, 실 부 쁠레.|파리행 표 한 장 주세요.|J'ai deux billets.|제 되 비예.|표가 두 장 있어요.|지하철의 작은 표는 ticket이라고도 합니다.
+quai|께|kɛ|남|승강장|교통|🚉|Le train est au quai numéro trois.|르 트랭 에 또 께 뉘메로 트루아.|기차는 3번 승강장에 있어요.|C'est quel quai ?|쎄 껠 께?|몇 번 승강장이에요?|강가의 둑길도 quai입니다.
+arrêt|아레|aʁɛ|남|정류장|교통|🚏|Où est l'arrêt de bus ?|우 에 라레 드 뷔스?|버스 정류장이 어디예요?|C'est le prochain arrêt.|쎄 르 프로셰 나레.|다음 정류장이에요.|
+départ|데빠르|depaʁ|남|출발|교통|🛫|Le départ est à dix heures.|르 데빠르 에 따 디죄르.|출발은 열 시예요.|À quelle heure est le départ ?|아 껠뢰르 에 르 데빠르?|출발이 몇 시예요?|
+arrivée|아리베|aʁive|여|도착|교통|🛬|L'arrivée est à midi.|라리베 에 따 미디.|도착은 정오예요.|Voici le hall des arrivées.|부아시 르 올 데 자리베.|여기가 도착 층이에요.|
+retard|르따르|ʁətaʁ|남|늦음, 지연|교통|⏰|Le train a du retard.|르 트랭 아 뒤 르따르.|기차가 늦어져요.|Je suis en retard.|주 쉬 장 르따르.|저 늦었어요.|
+aller|알레|ale|동|가다|길 찾기|🚶|Je veux aller au Louvre.|주 뵈 알레 오 루브르.|루브르에 가고 싶어요.|On va où ?|옹 바 우?|우리 어디 가요?|나는 vais, 당신은 allez로 크게 바뀝니다.
+où|우|u|부|어디|길 찾기|❓|Où sont les toilettes ?|우 쏭 레 뚜알레뜨?|화장실이 어디예요?|Vous allez où ?|부 잘레 우?|어디 가세요?|부호가 없는 ou는 ‘또는’이라는 뜻입니다.
+ici|이씨|isi|부|여기|길 찾기|📍|Arrêtez-vous ici.|아레떼 부 이씨.|여기서 세워 주세요.|Je suis ici.|주 쉬 이씨.|저 여기 있어요.|
+là-bas|라바|labɑ|부|저기|길 찾기|👉|C'est là-bas.|쎄 라바.|저기예요.|L'entrée est là-bas.|랑트레 에 라바.|입구는 저쪽이에요.|
+à droite|아 드루아뜨|a dʁwat|표현|오른쪽으로|길 찾기|➡️|Tournez à droite.|뚜르네 아 드루아뜨.|오른쪽으로 도세요.|C'est à droite de la banque.|쎄 따 드루아뜨 들 라 방끄.|은행 오른쪽이에요.|tout droit(똑바로)와 헷갈리기 쉽습니다.
+à gauche|아 고슈|a ɡoʃ|표현|왼쪽으로|길 찾기|⬅️|Prenez la rue à gauche.|프르네 라 뤼 아 고슈.|왼쪽 길로 가세요.|C'est à gauche.|쎄 따 고슈.|왼쪽이에요.|
+tout droit|뚜 드루아|tu dʁwa|표현|똑바로|길 찾기|⬆️|Allez tout droit.|알레 뚜 드루아.|똑바로 가세요.|Continuez tout droit.|꽁띠뉘에 뚜 드루아.|계속 똑바로 가세요.|à droite는 ‘오른쪽으로’입니다.
+près|프레|pʁɛ|부|가까이|길 찾기|📌|C'est tout près.|쎄 뚜 프레.|아주 가까워요.|L'hôtel est près de la gare.|로뗄 에 프레 들 라 가르.|호텔은 기차역 가까이에 있어요.|
+loin|루앵|lwɛ̃|부|멀리|길 찾기|🔭|C'est loin d'ici ?|쎄 루앵 디씨?|여기서 멀어요?|Non, ce n'est pas loin.|농, 스 네 빠 루앵.|아니요, 멀지 않아요.|
+rue|뤼|ʁy|여|길, 거리|길 찾기|🛣️|C'est quelle rue ?|쎄 껠 뤼?|무슨 거리예요?|Traversez la rue.|트라베르세 라 뤼.|길을 건너세요.|주소에 자주 나옵니다.
+plan|쁠랑|plɑ̃|남|지도 (시내)|길 찾기|🗺️|Vous avez un plan de la ville ?|부 자베 앵 쁠랑 들 라 빌?|시내 지도 있어요?|Je regarde le plan du métro.|주 르가르드 르 쁠랑 뒤 메트로.|지하철 노선도를 보고 있어요.|나라처럼 넓은 곳의 지도는 carte입니다.
+hôtel|오뗄|otɛl|남|호텔|숙소|🏨|Je cherche un hôtel.|주 셰르슈 앵 노뗄.|호텔을 찾고 있어요.|L'hôtel est complet.|로뗄 에 꽁쁠레.|호텔이 꽉 찼어요.|h는 읽지 않습니다.
+réservation|레제르바시옹|ʁezɛʁvasjɔ̃|여|예약|숙소|📝|J'ai une réservation.|제 윈 레제르바시옹.|예약했어요.|La réservation est au nom de Kim.|라 레제르바시옹 에 또 농 드 킴.|김이라는 이름으로 예약했어요.|
+réserver|레제르베|ʁezɛʁve|동|예약하다|숙소|📞|Je voudrais réserver une table.|주 부드레 레제르베 윈 따블르.|자리를 예약하고 싶어요.|Il faut réserver ?|일 포 레제르베?|예약해야 하나요?|
+chambre|샹브르|ʃɑ̃bʁ|여|방 (침실)|숙소|🛏️|Une chambre pour deux nuits.|윈 샹브르 뿌르 되 뉘이.|이틀 묵을 방이요.|La chambre est propre.|라 샹브르 에 프로프르.|방이 깨끗해요.|
+clé|끌레|kle|여|열쇠|숙소|🔑|Voici votre clé.|부아시 보트르 끌레.|여기 열쇠 있습니다.|J'ai perdu la clé.|제 뻬르뒤 라 끌레.|열쇠를 잃어버렸어요.|clef라고도 씁니다.
+nuit|뉘이|nɥi|여|밤, 1박|숙소|🌙|C'est combien la nuit ?|쎄 꽁비앵 라 뉘이?|하룻밤에 얼마예요?|Bonne nuit !|본 뉘이!|잘 자요!|
+douche|두슈|duʃ|여|샤워|숙소|🚿|La douche ne marche pas.|라 두슈 느 마르슈 빠.|샤워기가 고장 났어요.|Je prends une douche.|주 프랑 윈 두슈.|샤워를 해요.|
+toilettes|뚜알레뜨|twalɛt|여|화장실|숙소|🚻|Où sont les toilettes ?|우 쏭 레 뚜알레뜨?|화장실이 어디예요?|Les toilettes sont au fond.|레 뚜알레뜨 쏭 또 퐁.|화장실은 안쪽에 있어요.|늘 복수로 씁니다.
+serviette|세르비에뜨|sɛʁvjɛt|여|수건, 냅킨|숙소|🧺|Une serviette, s'il vous plaît.|윈 세르비에뜨, 실 부 쁠레.|수건 하나 주세요.|Il n'y a pas de serviettes.|일 니 아 빠 드 세르비에뜨.|수건이 없어요.|
+ascenseur|아상쇠르|asɑ̃sœʁ|남|승강기|숙소|🛗|Il y a un ascenseur ?|일 리 아 앵 나상쇠르?|승강기 있어요?|L'ascenseur est en panne.|라상쇠르 에 땅 빤.|승강기가 고장 났어요.|
+étage|에따주|etaʒ|남|층|숙소|🏢|C'est à quel étage ?|쎄 따 껠 에따주?|몇 층이에요?|La chambre est au premier étage.|라 샹브르 에 또 프르미에 레따주.|방은 2층이에요.|premier étage는 한국의 2층입니다. 1층은 rez-de-chaussée.
+bagages|바가주|baɡaʒ|남|짐|숙소|🧳|Je peux laisser mes bagages ?|주 쀠 레쎄 메 바가주?|짐을 맡겨도 될까요?|Mes bagages sont ici.|메 바가주 쏭 띠씨.|제 짐은 여기 있어요.|짐 전체를 말할 때는 복수로 씁니다.
+petit-déjeuner|쁘띠 데죄네|pəti deʒœne|남|아침 식사|식당|🥐|Le petit-déjeuner est compris ?|르 쁘띠 데죄네 에 꽁프리?|아침 식사가 포함인가요?|Je prends le petit-déjeuner à huit heures.|주 프랑 르 쁘띠 데죄네 아 위뙤르.|여덟 시에 아침을 먹어요.|
+restaurant|레스또랑|ʁɛstɔʁɑ̃|남|식당|식당|🍽️|Je cherche un bon restaurant.|주 셰르슈 앵 봉 레스또랑.|좋은 식당을 찾고 있어요.|Le restaurant est fermé.|르 레스또랑 에 페르메.|식당이 닫았어요.|
+table|따블르|tabl|여|자리, 탁자|식당|🪑|Une table pour deux, s'il vous plaît.|윈 따블르 뿌르 되, 실 부 쁠레.|두 명 자리 부탁해요.|Cette table est libre ?|쎄뜨 따블르 에 리브르?|이 자리 비었어요?|
+carte|까르뜨|kaʁt|여|메뉴판, 카드|식당|📋|La carte, s'il vous plaît.|라 까르뜨, 실 부 쁠레.|메뉴판 주세요.|Vous prenez la carte ?|부 프르네 라 까르뜨?|카드 되나요?|menu는 메뉴판이 아니라 정해진 코스를 말합니다.
+menu|므뉘|məny|남|정식, 코스|식당|🍴|Je prends le menu à vingt euros.|주 프랑 르 므뉘 아 뱅 뙤로.|20유로짜리 정식으로 할게요.|Le menu du jour, c'est quoi ?|르 므뉘 뒤 주르, 쎄 꾸아?|오늘의 정식은 뭐예요?|메뉴판은 carte입니다.
+eau|오|o|여|물|식당|💧|Une carafe d'eau, s'il vous plaît.|윈 까라프 도, 실 부 쁠레.|물 한 병 주세요.|Je voudrais de l'eau.|주 부드레 들로.|물 좀 주세요.|carafe d’eau는 무료로 주는 수돗물입니다.
+café|까페|kafe|남|커피, 카페|식당|☕|Un café, s'il vous plaît.|앵 까페, 실 부 쁠레.|커피 한 잔 주세요.|On va au café ?|옹 바 오 까페?|카페 갈까요?|그냥 café라고 하면 에스프레소가 나옵니다.
+pain|빵|pɛ̃|남|빵|식당|🥖|Encore du pain, s'il vous plaît.|앙꼬르 뒤 빵, 실 부 쁠레.|빵 좀 더 주세요.|Le pain est bon.|르 빵 에 봉.|빵이 맛있어요.|실제 소리는 ‘뺑’에 가깝습니다.
+vin|뱅|vɛ̃|남|와인|식당|🍷|Un verre de vin rouge.|앵 베르 드 뱅 루주.|레드 와인 한 잔이요.|Quel vin conseillez-vous ?|껠 뱅 꽁쎄이예 부?|어떤 와인을 추천하세요?|
+viande|비앙드|vjɑ̃d|여|고기|식당|🥩|Je ne mange pas de viande.|주 느 망주 빠 드 비앙드.|저는 고기를 안 먹어요.|C'est quelle viande ?|쎄 껠 비앙드?|무슨 고기예요?|
+poisson|뿌아쏭|pwasɔ̃|남|생선|식당|🐟|Le poisson est frais.|르 뿌아쏭 에 프레.|생선이 싱싱해요.|Je prends le poisson.|주 프랑 르 뿌아쏭.|생선으로 할게요.|s가 하나인 poison은 ‘독’입니다.
+fromage|프로마주|fʁɔmaʒ|남|치즈|식당|🧀|J'aime le fromage.|젬 르 프로마주.|저는 치즈를 좋아해요.|Un sandwich au fromage.|앵 상드위치 오 프로마주.|치즈 샌드위치 하나요.|
+dessert|데세르|desɛʁ|남|디저트|식당|🍰|Vous prenez un dessert ?|부 프르네 앵 데세르?|디저트 드시겠어요?|Pas de dessert, merci.|빠 드 데세르, 메르시.|디저트는 괜찮아요.|
+manger|망제|mɑ̃ʒe|동|먹다|식당|🍽️|Je voudrais manger ici.|주 부드레 망제 이씨.|여기서 먹고 싶어요.|On mange où ?|옹 망주 우?|어디서 먹어요?|
+boire|부아르|bwaʁ|동|마시다|식당|🥤|Et pour boire ?|에 뿌르 부아르?|마실 것은요?|Je veux boire de l'eau.|주 뵈 부아르 들로.|물을 마시고 싶어요.|종업원이 자주 묻는 말입니다.
+commander|꼬망데|kɔmɑ̃de|동|주문하다|식당|🛎️|Je voudrais commander.|주 부드레 꼬망데.|주문할게요.|Vous pouvez commander ici.|부 뿌베 꼬망데 이씨.|여기서 주문하시면 돼요.|
+addition|아디시옹|adisjɔ̃|여|계산서|식당|🧾|L'addition, s'il vous plaît.|라디시옹, 실 부 쁠레.|계산서 부탁해요.|Il y a une erreur dans l'addition.|일 리 아 윈 에뢰르 당 라디시옹.|계산서에 틀린 데가 있어요.|자리에 앉아서 부탁합니다.
+délicieux|델리시외|delisjø|형|맛있는|식당|😋|C'est délicieux !|쎄 델리시외!|맛있어요!|Le gâteau est délicieux.|르 가또 에 델리시외.|케이크가 맛있어요.|여성형은 délicieuse입니다.
+allergique|알레르지끄|alɛʁʒik|형|알레르기가 있는|식당|🥜|Je suis allergique aux noix.|주 쉬 잘레르지끄 오 누아.|저는 견과류 알레르기가 있어요.|Il est allergique au lait.|일 레 딸레르지끄 올 레.|그는 우유 알레르기가 있어요.|
+je voudrais|주 부드레|ʒə vudʁɛ|표현|~하고 싶어요, ~ 주세요|쇼핑|🙋|Je voudrais ce pull.|주 부드레 스 쀨.|이 스웨터 주세요.|Je voudrais payer.|주 부드레 뻬이예.|계산하고 싶어요.|je veux보다 공손합니다.
+combien|꽁비앵|kɔ̃bjɛ̃|부|얼마|쇼핑|💶|C'est combien ?|쎄 꽁비앵?|얼마예요?|Vous êtes combien ?|부 제뜨 꽁비앵?|몇 분이세요?|
+acheter|아슈떼|aʃte|동|사다|쇼핑|🛍️|Où acheter des billets ?|우 아슈떼 데 비예?|표는 어디서 사요?|Je veux acheter un souvenir.|주 뵈 아슈떼 앵 수브니르.|기념품을 사고 싶어요.|
+payer|뻬이예|peje|동|내다, 계산하다|쇼핑|💳|Je peux payer par carte ?|주 쀠 뻬이예 빠르 까르뜨?|카드로 계산해도 돼요?|Où est-ce qu'on paye ?|우 에스 꽁 뻬이?|어디서 계산해요?|
+magasin|마가쟁|maɡazɛ̃|남|가게|쇼핑|🏬|Le magasin est ouvert ?|르 마가쟁 에 뚜베르?|가게가 열었어요?|Ce magasin ferme à sept heures.|스 마가쟁 페르므 아 쎄뙤르.|이 가게는 일곱 시에 닫아요.|
+marché|마르셰|maʁʃe|남|시장|쇼핑|🧺|Le marché est le dimanche.|르 마르셰 에 르 디망슈.|시장은 일요일에 열려요.|J'aime les marchés.|젬 레 마르셰.|저는 시장을 좋아해요.|
+prix|프리|pʁi|남|값|쇼핑|🏷️|Quel est le prix ?|껠 레 르 프리?|값이 얼마예요?|Les prix sont élevés.|레 프리 쏭 뗄르베.|값이 비싸요.|x는 읽지 않습니다.
+cher|셰르|ʃɛʁ|형|비싼|쇼핑|💸|C'est trop cher.|쎄 트로 셰르.|너무 비싸요.|C'est moins cher ici.|쎄 무앵 셰르 이씨.|여기가 더 싸요.|여성형은 chère, 소리는 같습니다.
+taille|따이으|taj|여|크기, 치수|쇼핑|📏|Vous avez ma taille ?|부 자베 마 따이으?|제 치수 있어요?|C'est quelle taille ?|쎄 껠 따이으?|무슨 치수예요?|신발 치수는 pointure입니다.
+petit|쁘띠|pəti|형|작은|쇼핑|🐭|C'est trop petit.|쎄 트로 쁘띠.|너무 작아요.|Un petit café.|앵 쁘띠 까페.|작은 커피 한 잔이요.|여성형은 petite(쁘띠뜨)입니다.
+grand|그랑|ɡʁɑ̃|형|큰|쇼핑|🐘|C'est trop grand.|쎄 트로 그랑.|너무 커요.|Un grand sac.|앵 그랑 삭.|큰 가방이요.|여성형은 grande(그랑드)입니다.
+essayer|에쎄이예|eseje|동|입어 보다, 해 보다|쇼핑|👕|Je peux essayer ?|주 쀠 에쎄이예?|입어 봐도 돼요?|Je voudrais essayer cette robe.|주 부드레 에쎄이예 쎄뜨 로브.|이 원피스를 입어 보고 싶어요.|
+argent|아르장|aʁʒɑ̃|남|돈|쇼핑|💰|Je n'ai pas d'argent.|주 네 빠 다르장.|돈이 없어요.|Où retirer de l'argent ?|우 르띠레 들라르장?|돈은 어디서 찾아요?|‘은(銀)’이라는 뜻도 있습니다.
+espèces|에스뻬스|ɛspɛs|여|현금|쇼핑|💵|Je paie en espèces.|주 뻬 앙 네스뻬스.|현금으로 낼게요.|Espèces ou carte ?|에스뻬스 우 까르뜨?|현금이요, 카드요?|늘 복수로 씁니다.
+cadeau|까도|kado|남|선물|쇼핑|🎁|C'est pour un cadeau.|쎄 뿌르 앵 까도.|선물할 거예요.|Un paquet cadeau, s'il vous plaît.|앵 빠께 까도, 실 부 쁠레.|선물 포장해 주세요.|
+musée|뮈제|myze|남|박물관, 미술관|관광|🏛️|Le musée est fermé le mardi.|르 뮈제 에 페르메 르 마르디.|박물관은 화요일에 닫아요.|J'aime ce musée.|젬 스 뮈제.|저는 이 박물관이 좋아요.|-ée로 끝나지만 남성입니다.
+église|에글리즈|eɡliz|여|성당, 교회|관광|⛪|Cette église est très vieille.|쎄뜨 에글리즈 에 트레 비에이으.|이 성당은 아주 오래됐어요.|L'église est ouverte.|레글리즈 에 뚜베르뜨.|성당이 열려 있어요.|
+entrée|앙트레|ɑ̃tʁe|여|입구, 입장|관광|🚪|L'entrée est gratuite.|랑트레 에 그라뛰뜨.|입장은 무료예요.|Où est l'entrée ?|우 에 랑트레?|입구가 어디예요?|식당에서는 ‘전채 요리’입니다.
+sortie|쏘르띠|sɔʁti|여|출구|관광|🚪|Où est la sortie ?|우 에 라 쏘르띠?|출구가 어디예요?|La sortie est à gauche.|라 쏘르띠 에 따 고슈.|출구는 왼쪽이에요.|
+ouvert|우베르|uvɛʁ|형|열린|관광|🟢|C'est ouvert le dimanche ?|쎄 뚜베르 르 디망슈?|일요일에 여나요?|Le café est ouvert.|르 까페 에 뚜베르.|카페가 열려 있어요.|
+fermé|페르메|fɛʁme|형|닫힌|관광|🔴|C'est fermé aujourd'hui.|쎄 페르메 오주르뒤.|오늘은 닫았어요.|Le musée est fermé.|르 뮈제 에 페르메.|박물관이 닫혀 있어요.|
+photo|포또|fɔto|여|사진|관광|📷|Je peux prendre une photo ?|주 쀠 프랑드르 윈 포또?|사진 찍어도 돼요?|La photo est belle.|라 포또 에 벨.|사진이 예뻐요.|
+plage|쁠라주|plaʒ|여|바닷가|관광|🏖️|On va à la plage.|옹 바 아 라 쁠라주.|바닷가에 가요.|La plage est belle.|라 쁠라주 에 벨.|바닷가가 아름다워요.|
+aide|에드|ɛd|여|도움|긴급|🆘|J'ai besoin d'aide.|제 브주앵 데드.|도움이 필요해요.|Merci pour votre aide.|메르시 뿌르 보트르 에드.|도와주셔서 고맙습니다.|급할 때 외치는 ‘살려 주세요!’는 Au secours !(오 스꾸르)입니다.
+police|뽈리스|pɔlis|여|경찰|긴급|👮|Appelez la police !|아쁠레 라 뽈리스!|경찰을 불러 주세요!|Où est la police ?|우 에 라 뽈리스?|경찰서가 어디예요?|긴급 전화는 17, 유럽 공통은 112입니다.
+médecin|메드쌩|mɛdsɛ̃|남|의사|긴급|👨‍⚕️|Je voudrais voir un médecin.|주 부드레 부아르 앵 메드쌩.|의사를 만나고 싶어요.|Il faut un médecin.|일 포 앵 메드쌩.|의사가 필요해요.|médicament은 ‘약’입니다.
+pharmacie|파르마씨|faʁmasi|여|약국|긴급|💊|Où est la pharmacie ?|우 에 라 파르마씨?|약국이 어디예요?|La pharmacie est ouverte.|라 파르마씨 에 뚜베르뜨.|약국이 열려 있어요.|초록색 십자가 간판이 있습니다.
+hôpital|오삐딸|opital|남|병원|긴급|🏥|Allez à l'hôpital.|알레 자 로삐딸.|병원에 가세요.|L'hôpital est près d'ici ?|로삐딸 에 프레 디씨?|병원이 근처에 있어요?|
+malade|말라드|malad|형|아픈|긴급|🤒|Je suis malade.|주 쉬 말라드.|저 아파요.|Mon ami est malade.|몽 나미 에 말라드.|제 친구가 아파요.|
+perdu|뻬르뒤|pɛʁdy|형|길을 잃은, 잃어버린|긴급|😵|Je suis perdu.|주 쉬 뻬르뒤.|길을 잃었어요.|J'ai perdu mon téléphone.|제 뻬르뒤 몽 뗄레폰.|휴대폰을 잃어버렸어요.|여자가 말하면 perdue로 쓰고 소리는 같습니다.

@@ -1,0 +1,44 @@
+A|ah|a|friend|朋友|ア|友達
+B|beh|be|hello|你好|ベ（b）|こんにちは
+C|seh|se|coffee, café|咖啡，咖啡馆|セ|コーヒー、カフェ
+D|deh|de|two|二|デ|2
+E|uh|ə|small|小的|ウ（弱く）|小さい
+F|eff|ɛf|woman|女人|エフ|女性
+G|zheh|ʒe|train station|火车站|ジェ|駅
+H|ash|aʃ|hotel|酒店|アッシュ|ホテル
+I|ee|i|idea|想法|イ|考え
+J|zhee|ʒi|day|日子，天|ジ|日
+K|kah|ka|kilogram|公斤|カ|キログラム
+L|ell|ɛl|bed|床|エル|ベッド
+M|em|ɛm|sea|大海|エム|海
+N|en|ɛn|night|夜晚|エヌ|夜
+O|oh|o|orange|橙子|オ|オレンジ
+P|peh|pe|bread|面包|ペ|パン
+Q|kü|ky|four|四|キュ|4
+R|air (from the throat)|ɛʁ|street|街|エール（のどの奥で）|通り
+S|ess|ɛs|sun|太阳|エス|太陽
+T|teh|te|table|桌子|テ|テーブル
+U|ü|y|you|你|ユ（口を丸めて）|君
+V|veh|ve|city|城市|ヴェ（v）|街
+W|doo-bluh-veh|dubləve|train car|车厢|ドゥブルヴェ|客車
+X|eeks|iks|taxi|出租车|イクス|タクシー
+Y|ee-grek|iɡʁɛk|pen|圆珠笔|イグレック|ペン
+Z|zed|zɛd|zero|零|ゼッド|ゼロ
+é|ay (mouth narrow)|e|summer|夏天|エ（口を狭く）|夏
+è|eh (mouth open)|ɛ|mother|母亲|エ（口を広く）|母
+ê|eh (same as è)|ɛ|festival, party|节日，派对|エ（è と同じ）|祭り、パーティー
+ç|s|s|French (language)|法语|ス（s）|フランス語
+ou|oo|u|red|红色的|ウ|赤い
+oi|wah|wa|three|三|ワ|3
+ai|eh (a+i)|ɛ|milk|牛奶|エ（a+i）|牛乳
+au|oh (a+u)|o|restaurant|餐厅|オ（a+u）|レストラン
+eau|oh (e+a+u)|o|water|水|オ（e+a+u）|水
+eu|uh (lips round)|ø|blue|蓝色的|ウ（口を丸めて）|青い
+an|ahn (nasal)|ɑ̃|France|法国|アン（鼻に抜く）|フランス
+in|an (nasal)|ɛ̃|wine|葡萄酒|アン（in・鼻に抜く）|ワイン
+on|ohn (nasal)|ɔ̃|no|不|オン（鼻に抜く）|いいえ
+ch|sh|ʃ|cat|猫|シュ（sh）|猫
+gn|ny|ɲ|mountain|山|ニュ（ny）|山
+qu|k|k|who|谁|ク（k）|誰
+ph|f|f|photo|照片|フ（f）|写真
+ill|y|j|girl, daughter|女孩，女儿|イユ（y）|女の子、娘

@@ -1,0 +1,100 @@
+actually|부|사실은, 실제로|Actually, I've never been there.|사실 거기 가 본 적이 없어.|not actually 실제로는 아닌|자주 쓰는 말
+probably|부|아마|I'll probably stay home tonight.|나는 아마 오늘 밤 집에 있을 거야.|will probably 아마 ~할 것이다|자주 쓰는 말
+maybe|부|어쩌면, 아마|Maybe we should leave now.|어쩌면 지금 나가는 게 좋겠어.|maybe later 나중에 봐서|자주 쓰는 말
+anyway|부|어쨌든, 아무튼|Anyway, let's talk about it tomorrow.|아무튼 그건 내일 얘기하자.|thanks anyway 그래도 고마워|자주 쓰는 말
+though|부|그렇지만 (문장 끝에서)|It was expensive. It was good, though.|비쌌어. 그래도 좋았어.|even though 비록 ~이지만|자주 쓰는 말
+especially|부|특히|I love fruit, especially peaches.|나는 과일을 아주 좋아하는데, 특히 복숭아가 좋아.|especially when 특히 ~할 때|자주 쓰는 말
+exactly|부|정확히, 바로 그거야|That's exactly what I wanted.|그게 바로 내가 원하던 거야.|exactly the same 완전히 똑같은|자주 쓰는 말
+almost|부|거의|I almost missed the bus.|버스를 거의 놓칠 뻔했어.|almost done 거의 다 된|자주 쓰는 말
+already|부|벌써, 이미|I've already had lunch.|나는 이미 점심을 먹었어.|already know 이미 알다|자주 쓰는 말
+yet|부|아직, 벌써|Have you finished yet?|벌써 다 했어?|not yet 아직 아니다|자주 쓰는 말
+instead|부|대신에|Let's walk instead.|대신 걸어가자.|instead of ~ 대신에|자주 쓰는 말
+recently|부|최근에|I recently started running.|나는 최근에 달리기를 시작했어.|until recently 최근까지|자주 쓰는 말
+eventually|부|결국, 마침내|He eventually found his keys.|그는 결국 열쇠를 찾았다.|eventually realize 결국 깨닫다|자주 쓰는 말
+definitely|부|확실히, 꼭|You should definitely try this cake.|이 케이크는 꼭 먹어 봐.|definitely not 절대 아니다|자주 쓰는 말
+mean|동|의미하다, ~라는 뜻으로 말하다|What do you mean?|무슨 뜻이야?|I mean 그러니까 내 말은|생각
+guess|동|추측하다, ~인 것 같다|I guess you're right.|네 말이 맞는 것 같아.|guess what 있잖아, 맞혀 봐|생각
+wonder|동|궁금해하다|I wonder where she went.|그녀가 어디 갔는지 궁금해.|I wonder if ~인지 궁금하다|생각
+suppose|동|~라고 생각하다|I suppose we can wait.|우리가 기다려도 될 것 같아.|be supposed to ~하기로 되어 있다|생각
+realize|동|깨닫다|I didn't realize it was so late.|이렇게 늦은 줄 몰랐어.|realize that ~을 깨닫다|생각
+remember|동|기억하다|Remember to lock the door.|문 잠그는 거 잊지 마.|remember to do ~할 것을 기억하다|생각
+forget|동|잊다|Don't forget your umbrella.|우산 잊지 마.|forget to do ~할 것을 잊다|생각
+decide|동|결정하다|I can't decide what to wear.|뭘 입을지 못 정하겠어.|decide to do ~하기로 하다|생각
+agree|동|동의하다|I totally agree with you.|네 말에 완전히 동의해.|agree with ~에 동의하다|생각
+prefer|동|더 좋아하다|I prefer tea to coffee.|나는 커피보다 차를 더 좋아해.|prefer A to B B보다 A를 좋아하다|생각
+hope|동|바라다|I hope you feel better soon.|빨리 낫기를 바라.|I hope so 그러길 바라|생각
+expect|동|예상하다, 기대하다|I didn't expect to see you here.|여기서 너를 볼 줄 몰랐어.|expect to do ~할 것으로 예상하다|생각
+worry|동|걱정하다|Don't worry about it.|그건 걱정하지 마.|worry about ~을 걱정하다|기분
+excited|형|신난, 들뜬|I'm so excited about the trip.|여행 때문에 정말 신나.|excited about ~에 들뜬|기분
+tired|형|피곤한|I'm too tired to cook.|너무 피곤해서 요리를 못 하겠어.|tired of ~에 질린|기분
+upset|형|속상한|She was upset about the news.|그녀는 그 소식에 속상해했다.|get upset 속상해하다|기분
+nervous|형|긴장한|I get nervous before exams.|나는 시험 전에 긴장해.|nervous about ~ 때문에 긴장한|기분
+bored|형|지루해하는|The kids were bored at home.|아이들은 집에서 지루해했다.|get bored 지루해지다|기분
+surprised|형|놀란|I was surprised by the price.|나는 가격에 놀랐어.|surprised at ~에 놀란|기분
+disappointed|형|실망한|He was disappointed with the food.|그는 음식에 실망했다.|disappointed with ~에 실망한|기분
+proud|형|자랑스러운|I'm really proud of you.|네가 정말 자랑스러워.|proud of ~이 자랑스러운|기분
+jealous|형|부러워하는, 질투하는|I'm so jealous of your vacation.|네 휴가가 정말 부러워.|jealous of ~을 부러워하는|기분
+annoying|형|짜증 나게 하는|That noise is really annoying.|저 소리 정말 짜증 나.|an annoying habit 짜증 나는 버릇|기분
+embarrassed|형|창피한, 당황한|I felt embarrassed when I fell.|넘어졌을 때 창피했어.|feel embarrassed 창피하다|기분
+comfortable|형|편안한|This chair is very comfortable.|이 의자는 아주 편해.|feel comfortable 편하게 느끼다|기분
+wake up|동|(잠에서) 깨다|I woke up at six this morning.|오늘 아침 6시에 깼어.|wake up early 일찍 깨다|하루
+get up|동|일어나다|What time do you usually get up?|보통 몇 시에 일어나?|get up late 늦게 일어나다|하루
+get dressed|동|옷을 입다|Hurry up and get dressed.|서둘러서 옷 입어.|get dressed quickly 빨리 옷을 입다|하루
+take a shower|동|샤워하다|I take a shower before bed.|나는 자기 전에 샤워해.|take a quick shower 빨리 샤워하다|하루
+brush|동|(이를) 닦다, (머리를) 빗다|Brush your teeth before you sleep.|자기 전에 이 닦아.|brush one's teeth 이를 닦다|하루
+commute|명|통근|My commute takes an hour.|내 통근은 한 시간 걸려.|a long commute 긴 통근|하루
+nap|명|낮잠|I took a short nap after lunch.|점심 먹고 짧게 낮잠을 잤어.|take a nap 낮잠을 자다|하루
+stay up|동|(늦게까지) 안 자다|We stayed up late talking.|우리는 얘기하느라 늦게까지 안 잤어.|stay up late 늦게까지 안 자다|하루
+fall asleep|동|잠들다|He fell asleep on the sofa.|그는 소파에서 잠들었다.|fall asleep quickly 금방 잠들다|하루
+weekend|명|주말|Do you have any plans for the weekend?|주말에 계획 있어?|on the weekend 주말에|하루
+errand|명|볼일, 심부름|I have to run some errands.|볼일을 좀 봐야 해.|run errands 볼일을 보다|하루
+chore|명|집안일|We share the chores at home.|우리는 집에서 집안일을 나눠 해.|do the chores 집안일을 하다|집
+dishes|명|설거지할 그릇|I'll do the dishes tonight.|오늘 밤은 내가 설거지할게.|do the dishes 설거지하다|집
+laundry|명|빨래|I need to do the laundry.|빨래해야 해.|fold the laundry 빨래를 개다|집
+vacuum|동|청소기를 돌리다|I vacuum the floor every Saturday.|나는 토요일마다 바닥에 청소기를 돌려.|vacuum the carpet 카펫에 청소기를 돌리다|집
+trash|명|쓰레기|Can you take out the trash?|쓰레기 좀 내다 버려 줄래?|take out the trash 쓰레기를 내다 버리다|집
+groceries|명|장 본 것, 식료품|I bought some groceries on my way home.|집에 오는 길에 장을 좀 봤어.|buy groceries 장을 보다|집
+fridge|명|냉장고|There's some milk in the fridge.|냉장고에 우유가 좀 있어.|in the fridge 냉장고에|집
+leftovers|명|남은 음식|We had leftovers for dinner.|우리는 저녁으로 남은 음식을 먹었어.|heat up leftovers 남은 음식을 데우다|집
+neighbor|명|이웃|My neighbor has two dogs.|내 이웃은 개가 두 마리 있어.|next-door neighbor 옆집 이웃|집
+rent|명|집세|The rent goes up every year.|집세가 매년 오른다.|pay the rent 집세를 내다|집
+turn on|동|켜다|Can you turn on the light?|불 좀 켜 줄래?|turn on the TV TV를 켜다|집
+turn off|동|끄다|Please turn off your phone.|전화기를 꺼 주세요.|turn off the light 불을 끄다|집
+pick up|동|줍다, 데리러 가다|I'll pick you up at seven.|7시에 데리러 갈게.|pick up the phone 전화를 받다|행동
+drop off|동|내려 주다, 맡기다|Could you drop me off at the station?|역에 내려 줄 수 있어?|drop off a package 소포를 맡기다|행동
+hang out|동|어울려 놀다|I like to hang out with my friends.|나는 친구들과 어울려 노는 걸 좋아해.|hang out with ~와 어울려 놀다|행동
+look for|동|찾다|I'm looking for my glasses.|나는 안경을 찾고 있어.|look for a job 일자리를 찾다|행동
+find out|동|알아내다|Let's find out what happened.|무슨 일이 있었는지 알아보자.|find out about ~에 대해 알아내다|행동
+give up|동|포기하다|Don't give up so easily.|그렇게 쉽게 포기하지 마.|give up smoking 담배를 끊다|행동
+figure out|동|이해하다, 알아내다|I can't figure out this app.|이 앱은 어떻게 쓰는지 모르겠어.|figure out how to ~하는 법을 알아내다|행동
+run out of|동|다 써 버리다|We ran out of milk.|우유가 다 떨어졌어.|run out of time 시간이 다 되다|행동
+put off|동|미루다|Stop putting off your homework.|숙제 좀 그만 미뤄.|put off doing ~하는 것을 미루다|행동
+show up|동|나타나다|He didn't show up at the party.|그는 파티에 나타나지 않았다.|show up late 늦게 나타나다|행동
+get along|동|잘 지내다|I get along well with my coworkers.|나는 동료들과 잘 지내.|get along with ~와 잘 지내다|행동
+bring|동|가져오다, 데려오다|Bring your friend with you.|친구도 데려와.|bring A with you A를 가져오다|행동
+borrow|동|빌리다|Can I borrow your pen?|펜 좀 빌려도 돼?|borrow A from B B에게서 A를 빌리다|행동
+lend|동|빌려주다|She lent me her umbrella.|그녀는 나에게 우산을 빌려주었다.|lend me money 나에게 돈을 빌려주다|행동
+share|동|나누다, 함께 쓰다|Do you want to share a pizza?|피자 나눠 먹을래?|share a room 방을 함께 쓰다|행동
+fix|동|고치다|My dad fixed the chair.|아빠가 의자를 고쳤어.|fix a problem 문제를 해결하다|행동
+spend|동|(돈·시간을) 쓰다|I spend too much money on clothes.|나는 옷에 돈을 너무 많이 써.|spend time 시간을 보내다|행동
+save|동|모으다, 아끼다|I'm saving money for a trip.|나는 여행 가려고 돈을 모으고 있어.|save money 돈을 모으다|행동
+appointment|명|(병원 등의) 예약, 약속|I have a doctor's appointment at three.|3시에 병원 예약이 있어.|make an appointment 예약하다|약속
+plan|명|계획, 약속|I already have plans tonight.|오늘 밤엔 이미 약속이 있어.|make plans 약속을 잡다|약속
+invite|동|초대하다|She invited me to her wedding.|그녀는 나를 결혼식에 초대했다.|invite A to B A를 B에 초대하다|약속
+cancel|동|취소하다|I had to cancel our dinner.|저녁 약속을 취소해야 했어.|cancel plans 약속을 취소하다|약속
+available|형|시간이 되는|Are you available on Friday?|금요일에 시간 돼?|be available for ~할 시간이 되다|약속
+busy|형|바쁜|I've been busy with work.|일 때문에 바빴어.|busy with ~로 바쁜|약속
+late|형|늦은|Sorry I'm late.|늦어서 미안해.|be late for ~에 늦다|약속
+free|형|한가한, 무료의|Are you free this afternoon?|오늘 오후에 한가해?|free time 여가 시간|약속
+weather|명|날씨|The weather is perfect today.|오늘 날씨가 정말 좋다.|nice weather 좋은 날씨|날씨·몸
+humid|형|습한|It's hot and humid in summer.|여름에는 덥고 습해.|hot and humid 덥고 습한|날씨·몸
+chilly|형|쌀쌀한|It's a bit chilly outside.|밖이 좀 쌀쌀해.|a chilly morning 쌀쌀한 아침|날씨·몸
+cold|명|감기|I think I'm getting a cold.|감기에 걸리려는 것 같아.|catch a cold 감기에 걸리다|날씨·몸
+sore|형|(근육·목이) 아픈|I have a sore throat.|목이 아파.|sore muscles 뭉친 근육|날씨·몸
+hurt|동|아프다, 다치게 하다|My back hurts.|허리가 아파.|get hurt 다치다|날씨·몸
+hungry|형|배고픈|I'm hungry. Let's eat something.|배고파. 뭐 좀 먹자.|get hungry 배고파지다|날씨·몸
+full|형|배부른, 가득 찬|No, thanks. I'm full.|괜찮아. 배불러.|full of ~로 가득 찬|날씨·몸
+What's up?|표현|무슨 일이야? 잘 지내?|Hey, what's up?|야, 잘 지내?||바로 쓰는 말
+It depends.|표현|상황에 따라 달라.|It depends on the weather.|날씨에 따라 달라.|depend on ~에 달려 있다|바로 쓰는 말
+That makes sense.|표현|말이 되네, 이해돼.|Oh, that makes sense now.|아, 이제 이해돼.|make sense 말이 되다|바로 쓰는 말
+Never mind.|표현|신경 쓰지 마, 됐어.|Never mind. I found it.|됐어. 찾았어.||바로 쓰는 말

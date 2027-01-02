@@ -1,0 +1,19 @@
+{
+ "ko": {"packs": ["en-travel", "kana-hira", "ja-travel", "history", "fr-abc", "toeic"], "chart": "kana-hira", "card": "toeic", "word": "attend", "choice": "ja-travel", "pick": "駅", "topic": "회의에서 자주 쓰는 영어 표현", "want": "의견을 말하거나 되물을 때 쓰는 말 위주로", "decks": []},
+ "en": {"packs": ["ko-travel", "hangul"], "chart": "hangul", "sample": "Travel Spanish", "card": "Travel Spanish", "word": "la cuenta", "choice": "ko-travel", "pick": "커피", "topic": "Ordering food in Italian", "want": "Short phrases I can say to a waiter", "decks": [
+  ["Japanese Verbs", "ja-JP", [["食べる", "to eat", "たべる", "🍽️"], ["飲む", "to drink", "のむ", "🥤"], ["行く", "to go", "いく", "🚶"], ["見る", "to see", "みる", "👀"], ["読む", "to read", "よむ", "📖"], ["書く", "to write", "かく", "✍️"], ["聞く", "to listen", "きく", "👂"], ["話す", "to speak", "はなす", "💬"]]],
+  ["Biology Terms", "en-US", [["mitosis", "Cell division that makes two identical cells", "", "🧫"], ["osmosis", "Movement of water across a membrane", "", "💧"], ["photosynthesis", "How plants turn light into energy", "", "🌿"], ["chromosome", "A thread of DNA in the nucleus", "", "🧬"], ["enzyme", "A protein that speeds up a reaction", "", "⚗️"], ["neuron", "A cell that carries signals", "", "🧠"]]],
+  ["French Café", "fr-FR", [["le café", "coffee", "", "☕"], ["l’addition", "the check", "", "🧾"], ["le pain", "bread", "", "🥖"], ["l’eau", "water", "", "💧"], ["le lait", "milk", "", "🥛"], ["le sucre", "sugar", "", "🍬"]]]]},
+ "ja": {"packs": ["ko-travel", "hangul"], "chart": "hangul", "sample": "旅行の英語", "card": "旅行の英語", "word": "itinerary", "choice": "ko-travel", "pick": "커피", "topic": "会議でよく使う英語表現", "want": "意見を言うときや聞き返すときの表現を中心に", "decks": [
+  ["英語の基本動詞", "en-US", [["borrow", "借りる", "/ˈbɑːroʊ/", "🤲"], ["choose", "選ぶ", "/tʃuːz/", "👉"], ["build", "建てる", "/bɪld/", "🏗️"], ["carry", "運ぶ", "/ˈkæri/", "📦"], ["forget", "忘れる", "/fərˈɡet/", "💭"], ["promise", "約束する", "/ˈprɑːmɪs/", "🤝"]]],
+  ["中国語のあいさつ", "zh-CN", [["你好", "こんにちは", "nǐ hǎo", "👋"], ["谢谢", "ありがとう", "xièxie", "🙏"], ["对不起", "ごめんなさい", "duìbuqǐ", "🙇"], ["再见", "さようなら", "zàijiàn", "🙋"], ["请问", "お尋ねします", "qǐngwèn", "❓"], ["没关系", "大丈夫です", "méi guānxi", "👌"]]],
+  ["生物の用語", "ja-JP", [["光合成", "光を使って養分を作るはたらき", "", "🌿"], ["染色体", "遺伝情報を持つひも状のもの", "", "🧬"], ["酵素", "反応を速めるたんぱく質", "", "⚗️"], ["浸透", "水が膜を通って移動すること", "", "💧"], ["神経細胞", "信号を伝える細胞", "", "🧠"]]]]},
+ "hans": {"packs": ["ko-travel", "hangul"], "chart": "hangul", "sample": "旅行英语", "card": "旅行英语", "word": "itinerary", "choice": "ko-travel", "pick": "커피", "topic": "会议中常用的英语表达", "want": "以表达意见和请对方重复的说法为主", "decks": [
+  ["日语基础动词", "ja-JP", [["食べる", "吃", "たべる", "🍽️"], ["飲む", "喝", "のむ", "🥤"], ["行く", "去", "いく", "🚶"], ["見る", "看", "みる", "👀"], ["読む", "读", "よむ", "📖"], ["書く", "写", "かく", "✍️"]]],
+  ["英语基础动词", "en-US", [["borrow", "借入", "/ˈbɑːroʊ/", "🤲"], ["choose", "选择", "/tʃuːz/", "👉"], ["build", "建造", "/bɪld/", "🏗️"], ["carry", "搬运", "/ˈkæri/", "📦"], ["forget", "忘记", "/fərˈɡet/", "💭"], ["promise", "承诺", "/ˈprɑːmɪs/", "🤝"]]],
+  ["生物术语", "zh-CN", [["光合作用", "植物利用光能制造养分", "", "🌿"], ["染色体", "携带遗传信息的结构", "", "🧬"], ["酶", "加快反应的蛋白质", "", "⚗️"], ["渗透", "水分子穿过膜的移动", "", "💧"], ["神经元", "传递信号的细胞", "", "🧠"]]]]},
+ "hant": {"packs": ["ko-travel", "hangul"], "chart": "hangul", "sample": "旅行英語", "card": "旅行英語", "word": "itinerary", "choice": "ko-travel", "pick": "커피", "topic": "會議中常用的英語表達", "want": "以表達意見和請對方重複的說法為主", "decks": [
+  ["日語基礎動詞", "ja-JP", [["食べる", "吃", "たべる", "🍽️"], ["飲む", "喝", "のむ", "🥤"], ["行く", "去", "いく", "🚶"], ["見る", "看", "みる", "👀"], ["読む", "讀", "よむ", "📖"], ["書く", "寫", "かく", "✍️"]]],
+  ["英語基礎動詞", "en-US", [["borrow", "借入", "/ˈbɑːroʊ/", "🤲"], ["choose", "選擇", "/tʃuːz/", "👉"], ["build", "建造", "/bɪld/", "🏗️"], ["carry", "搬運", "/ˈkæri/", "📦"], ["forget", "忘記", "/fərˈɡet/", "💭"], ["promise", "承諾", "/ˈprɑːmɪs/", "🤝"]]],
+  ["生物術語", "zh-TW", [["光合作用", "植物利用光能製造養分", "", "🌿"], ["染色體", "攜帶遺傳資訊的結構", "", "🧬"], ["酵素", "加快反應的蛋白質", "", "⚗️"], ["滲透", "水分子穿過膜的移動", "", "💧"], ["神經元", "傳遞訊號的細胞", "", "🧠"]]]]}
+}

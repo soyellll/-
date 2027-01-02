@@ -1,0 +1,416 @@
+空 빌 공|sky, empty
+港 항구 항|harbor
+飛 날 비|fly
+行 다닐 행|go
+機 틀 기|machine
+搭 탈 탑|board
+乗 탈 승|ride
+口 입 구|mouth, opening
+旅 나그네 려|travel
+券 문서 권|ticket
+荷 멜 하|load
+物 물건 물|thing
+手 손 수|hand
+税 세금 세|tax
+関 관계할 관|gate, relate
+両 두 량|both
+替 바꿀 체|replace
+出 날 출|go out
+発 필 발|depart, emit
+到 이를 도|arrive
+着 붙을 착|arrive, wear
+遅 늦을 지|late
+駅 역 역|station
+電 번개 전|electricity
+車 수레 차|car
+地 땅 지|ground
+下 아래 하|down
+鉄 쇠 철|iron
+新 새 신|new
+幹 줄기 간|trunk
+線 줄 선|line
+切 끊을 절|cut
+符 부호 부|token
+改 고칠 개|reform
+札 편지 찰|tag, bill
+場 마당 장|place
+換 바꿀 환|exchange
+片 조각 편|one side
+道 길 도|road
+往 갈 왕|go
+復 돌아올 복|return
+終 마칠 종|end
+降 내릴 강|descend
+運 옮길 운|carry
+賃 품삯 임|fare
+指 가리킬 지|finger, point
+定 정할 정|fix
+席 자리 석|seat
+自 스스로 자|self
+由 말미암을 유|reason
+右 오른쪽 우|right
+左 왼쪽 좌|left
+信 믿을 신|trust
+号 부르짖을 호|number, sign
+交 사귈 교|cross, mix
+差 다를 차|difference
+点 점 점|point
+入 들 입|enter
+図 그림 도|drawing
+近 가까울 근|near
+歩 걸음 보|walk
+番 차례 번|turn, number
+予 미리 예|in advance
+約 맺을 약|promise
+部 떼 부|section
+屋 집 옥|shop, house
+一 한 일|one
+泊 머무를 박|stay overnight
+館 집 관|building
+温 따뜻할 온|warm
+泉 샘 천|spring
+鍵 열쇠 건|key
+朝 아침 조|morning
+食 먹을 식|eat
+布 베 포|cloth
+団 둥글 단|group
+預 맡길 예|entrust
+受 받을 수|receive
+付 줄 부|attach
+堂 집 당|hall
+注 부을 주|pour
+文 글월 문|writing
+勧 권할 권|recommend
+水 물 수|water
+箸 젓가락 저|chopsticks
+辛 매울 신|spicy
+甘 달 감|sweet
+美 아름다울 미|beautiful
+味 맛 미|taste
+酒 술 주|alcohol
+満 찰 만|full
+持 가질 지|hold
+帰 돌아갈 귀|return home
+会 모일 회|meet
+計 셀 계|measure
+別 나눌 별|separate
+割 벨 할|divide
+値 값 치|value
+段 층계 단|step
+高 높을 고|high
+安 편안 안|cheap, peaceful
+引 끌 인|pull
+免 면할 면|exempt
+現 나타날 현|present
+金 쇠 금|gold, money
+釣 낚시 조|fishing
+領 거느릴 령|govern
+収 거둘 수|collect
+書 글 서|write
+試 시험 시|try
+土 흙 토|soil
+産 낳을 산|produce
+袋 자루 대|bag
+売 팔 매|sell
+営 경영할 영|manage
+業 업 업|business
+中 가운데 중|middle
+休 쉴 휴|rest
+日 날 일|day, sun
+観 볼 관|view
+光 빛 광|light
+案 책상 안|plan
+内 안 내|inside
+所 바 소|place
+神 귀신 신|god
+社 모일 사|company, shrine
+寺 절 사|temple
+写 베낄 사|copy
+真 참 진|true
+撮 사진 찍을 촬|take a photo
+影 그림자 영|shadow
+禁 금할 금|prohibit
+止 그칠 지|stop
+料 헤아릴 료|fee, material
+祭 제사 제|festival
+洗 씻을 세|wash
+薬 약 약|medicine
+局 판 국|bureau
+病 병 병|illness
+院 집 원|institution
+痛 아플 통|pain
+忘 잊을 망|forget
+財 재물 재|wealth
+警 깨우칠 경|warn
+察 살필 찰|inspect
+助 도울 조|help
+願 원할 원|wish
+大 큰 대|big
+丈 어른 장|sturdy, length
+夫 지아비 부|husband
+分 나눌 분|divide, understand
+今 이제 금|now
+明 밝을 명|bright
+昨 어제 작|yesterday
+毎 매양 매|every
+後 뒤 후|after
+週 돌 주|week
+末 끝 말|end
+時 때 시|time
+最 가장 최|most
+友 벗 우|friend
+達 통달할 달|reach
+家 집 가|home
+族 겨레 족|clan
+子 아들 자|child
+供 이바지할 공|offer
+彼 저 피|he
+氏 성씨 씨|family name
+女 여자 녀|woman
+先 먼저 선|before
+輩 무리 배|fellow
+同 한가지 동|same
+僚 동료 료|colleague
+起 일어날 기|rise
+寝 잘 침|sleep
+飲 마실 음|drink
+来 올 래|come
+働 일할 동|work
+話 말씀 화|talk
+聞 들을 문|hear
+見 볼 견|see
+読 읽을 독|read
+買 살 매|buy
+作 지을 작|make
+使 부릴 사|use
+待 기다릴 대|wait
+伝 전할 전|convey
+貸 빌릴 대|lend
+借 빌릴 차|borrow
+覚 깨달을 각|memorize
+始 비로소 시|begin
+思 생각 사|think
+知 알 지|know
+開 열 개|open
+閉 닫을 폐|close
+掃 쓸 소|sweep
+除 덜 제|remove
+濯 씻을 탁|rinse
+理 다스릴 리|reason
+冷 찰 랭|cold
+蔵 감출 장|storage
+庫 곳집 고|storehouse
+気 기운 기|spirit, air
+携 이끌 휴|carry
+帯 띠 대|belt
+飯 밥 반|meal, rice
+仕 섬길 사|serve
+事 일 사|matter
+議 의논할 의|discuss
+学 배울 학|study
+校 학교 교|school
+宿 잘 숙|lodge
+題 제목 제|topic
+束 묶을 속|bundle
+都 도읍 도|capital
+合 합할 합|fit, join
+忙 바쁠 망|busy
+暇 틈 가|free time
+楽 즐거울 락|fun, comfort
+嬉 아름다울 희|glad
+悲 슬플 비|sad
+寂 고요할 적|lonely
+疲 피곤할 피|tired
+心 마음 심|heart
+配 나눌 배|distribute
+好 좋을 호|like
+嫌 싫어할 혐|dislike
+欲 하고자 할 욕|want
+面 낯 면|face
+白 흰 백|white
+変 변할 변|change
+眠 잘 면|sleep
+腹 배 복|belly
+喉 목구멍 후|throat
+渇 목마를 갈|thirsty
+風 바람 풍|wind
+邪 간사할 사|wicked
+熱 더울 열|heat
+天 하늘 천|heaven
+雨 비 우|rain
+暑 더울 서|hot weather
+寒 찰 한|cold weather
+本 근본 본|origin, book
+当 마땅 당|hit, proper
+全 온전할 전|whole
+然 그럴 연|so
+緒 실마리 서|thread, beginning
+頑 완고할 완|stubborn
+張 베풀 장|stretch
+様 모양 양|manner, Mr./Ms.
+久 오랠 구|long time
+三 석 삼|three
+阪 언덕 판|slope
+五 다섯 오|five
+届 이를 계|deliver
+検 검사할 검|examine
+査 조사할 사|investigate
+取 가질 취|take
+調 고를 조|check, tune
+紙 종이 지|paper
+万 일만 만|ten thousand
+円 둥글 원|yen, circle
+何 어찌 하|what
+間 사이 간|interval
+十 열 십|ten
+少 적을 소|few
+雪 눈 설|snow
+次 버금 차|next
+渋 떫을 삽|astringent
+谷 골 곡|valley
+早 이를 조|early
+京 서울 경|capital
+二 두 이|two
+枚 낱 매|flat things (counter)
+前 앞 전|before, front
+南 남녘 남|south
+階 섬돌 계|floor
+並 나란히 병|line up
+回 돌아올 회|turn, times
+必 반드시 필|surely
+要 중요할 요|need
+逃 도망할 도|escape
+違 어긋날 위|differ
+払 떨칠 불|pay
+上 위 상|up
+角 뿔 각|corner, horn
+曲 굽을 곡|bend
+側 곁 측|side
+立 설 립|stand
+銀 은 은|silver
+渡 건널 도|cross
+赤 붉을 적|red
+店 가게 점|shop
+反 돌이킬 반|opposite
+対 대할 대|against, pair
+韓 한국 한|Korea
+国 나라 국|country
+語 말씀 어|language
+更 고칠 경|renew
+夕 저녁 석|evening
+返 돌이킬 반|return
+敷 펼 부|spread
+暖 따뜻할 난|warm
+方 모 방|direction, way
+九 아홉 구|nine
+名 이름 명|name
+言 말씀 언|say
+魚 물고기 어|fish
+教 가르칠 교|teach
+焼 불사를 소|grill, burn
+噌 시끄러울 쟁|(in miso)
+汁 즙 즙|soup, juice
+杯 잔 배|cup
+無 없을 무|nothing
+落 떨어질 락|fall
+苦 쓸 고|bitter, hard
+菓 과자 과|sweets
+歳 해 세|years old
+窓 창 창|window
+座 자리 좌|sit
+便 편할 편|convenience
+千 일천 천|thousand
+包 쌀 포|wrap
+建 세울 건|build
+探 찾을 탐|search
+生 날 생|life, raw
+足 발 족|foot, enough
+百 일백 백|hundred
+室 집 실|room
+有 있을 유|have, exist
+曜 빛날 요|day of the week
+古 예 고|old
+守 지킬 수|protect
+夏 여름 하|summer
+花 꽃 화|flower
+火 불 화|fire
+頭 머리 두|head
+連 이을 련|connect
+呼 부를 호|call
+誰 누구 수|who
+人 사람 인|person
+夜 밤 야|night
+勉 힘쓸 면|effort
+強 강할 강|strong
+祖 할아비 조|ancestor
+母 어미 모|mother
+七 일곱 칠|seven
+晩 늦을 만|evening
+趣 뜻 취|interest
+映 비칠 영|reflect
+画 그림 화|picture
+四 넉 사|four
+住 살 주|live
+公 공평할 공|public
+園 동산 원|garden
+遊 놀 유|play
+頃 잠깐 경|around a time
+昼 낮 주|daytime
+相 서로 상|mutual
+談 말씀 담|talk
+六 여섯 륙|six
+寿 목숨 수|long life
+司 맡을 사|administer
+牛 소 우|cow
+乳 젖 유|milk
+父 아비 부|father
+工 장인 공|craft
+音 소리 음|sound
+桜 앵두 앵|cherry blossom
+漢 한나라 한|China
+字 글자 자|character
+記 기록할 기|record
+靴 신 화|shoes
+野 들 야|field
+菜 나물 채|vegetable
+越 넘을 월|go beyond
+傘 우산 산|umbrella
+兄 형 형|older brother
+単 홑 단|single
+個 낱 개|item (counter)
+私 사사 사|I, private
+月 달 월|moon, month
+動 움직일 동|move
+授 줄 수|teach, grant
+晴 갤 청|clear weather
+意 뜻 의|meaning
+英 꽃부리 영|English
+箱 상자 상|box
+干 방패 간|dry
+習 익힐 습|learn
+消 사라질 소|turn off
+代 대신할 대|replace, era
+鳴 울 명|ring, cry
+多 많을 다|many
+絡 이을 락|connect
+小 작을 소|small
+長 길 장|long
+妹 누이 매|younger sister
+悪 악할 악|bad
+死 죽을 사|die
+虫 벌레 충|insect
+冬 겨울 동|winter
+転 구를 전|roll
+漫 흩어질 만|comic, idle
+走 달릴 주|run
+測 헤아릴 측|measure
+午 낮 오|noon
+年 해 년|year
+外 바깥 외|outside
+鍋 노구솥 과|pot
+弟 아우 제|younger brother
+験 시험 험|test
+皆 다 개|everyone
+元 으뜸 원|origin
+海 바다 해|sea
+々 앞 글자 되풀이|same as before

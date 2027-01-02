@@ -1,0 +1,260 @@
+{
+ "en-travel": {
+  "museum": {
+   "x": "박물관은 6시에 닫습니다.\n박물관은 월요일에 여나요?\n우리는 아침을 박물관에서 보냈다.",
+   "h": "가운데 ze를 세게 읽는다."
+  }
+ },
+ "en-daily": {
+  "definitely": {
+   "y": "비슷 for sure / 반대 definitely not"
+  },
+  "remember": {
+   "x": "문 잠그는 거 기억해.\n그를 한 번 만난 기억이 나.\n그녀 이름 기억나?"
+  }
+ },
+ "ja-travel": {
+  "入口": {
+   "r": "いりぐちは はんたい がわです。\nいりぐちで まっています。\nいりぐちは ここですか。"
+  },
+  "箸": {
+   "h": "橋(다리)와 글자로는 소리가 같고 높낮이가 다르다."
+  },
+  "美味しい": {
+   "x": "정말 맛있었습니다.\n이 가게 라면은 맛있어요.\n맛있어 보이네요."
+  },
+  "案内所": {
+   "r": "かんこう あんないしょは どこですか。\nあんないしょで ちずを もらいました。\nえきの なかに あんないしょが あります。"
+  }
+ },
+ "ja-daily": {
+  "天気": {
+   "h": "날씨에 신경 쓸 때는 天気がいい로 쓴다."
+  },
+  "なるほど": {
+   "r": "なるほど、 そう いう ことなんですね。\nなるほど、 よく わかりました。\nなるほど、だから ひとが おおいんですね。"
+  }
+ },
+ "zh-travel": {
+  "机场": {
+   "r": "Qù jīchǎng yào duōcháng shíjiān?\nWǒmen zài jīchǎng jiàn ba.\nJīchǎng lí shìqū hěn yuǎn."
+  },
+  "飞机": {
+   "r": "Fēijī jǐdiǎn qǐfēi?\nWǒ zuò fēijī qù Běijīng.\nFēijī yǐjīng dào le."
+  },
+  "航班": {
+   "r": "Wǒ de hángbān qǔxiāo le.\nHángbān wǎndiǎn le ma?\nNín de hángbānhào shì duōshǎo?"
+  },
+  "行李": {
+   "r": "Wǒ de xíngli bújiàn le.\nWǒ yǒu liǎngjiàn xíngli.\nKěyǐ jìcún xíngli ma?"
+  },
+  "起飞": {
+   "r": "Fēijī mǎshàng jiùyào qǐfēi le.\nFēijī bādiǎn qǐfēi.\nYīnwèi xiàyǔ, fēijī hái méi qǐfēi."
+  },
+  "晚点": {
+   "r": "Huǒchē wǎndiǎn le bàn ge xiǎoshí.\nFēijī yòu wǎndiǎn le.\nHuǒchē búhuì wǎndiǎn ba?"
+  },
+  "人民币": {
+   "r": "Wǒ xiǎng huàn yīxiē rénmínbì.\nYígòng sānbǎikuài rénmínbì.\nZhèlǐ zhǐshōu rénmínbì."
+  },
+  "信用卡": {
+   "r": "Zhèlǐ néng shuā xìnyòngkǎ ma?\nDuìbuqǐ, wǒmen bù shōu xìnyòngkǎ.\nWǒ de xìnyòngkǎ bùnéng yòng."
+  },
+  "酒店": {
+   "r": "Wǒmen de jiǔdiàn lí dìtiězhàn hěn jìn.\nJiǔdiàn yǒu yóuyǒngchí ma?\nWǒ zhù zài zhèjiā jiǔdiàn."
+  },
+  "单人间": {
+   "r": "Dānrénjiān yī wǎn duōshǎo qián?\nDānrénjiān yǐjīng méiyǒu le.\nWǒ yào yí ge dānrénjiān."
+  },
+  "入住": {
+   "r": "Jǐdiǎn kěyǐ rùzhù?\nWǒ jīntiān rùzhù.\nRùzhù de shíhou yào kàn hùzhào."
+  },
+  "退房": {
+   "r": "Míngtiān shí'èrdiǎn yǐqián yào tuìfáng.\nWǒ yào tuìfáng.\nTuìfáng yǐhòu kěyǐ jìcún xíngli ma?"
+  },
+  "前台": {
+   "r": "Qǐng gěi qiántái dǎdiànhuà.\nQiántái yǒurén shuō Yīngyǔ ma?\nNǐ qù qiántái wèn yíxià ba."
+  },
+  "房卡": {
+   "r": "Wǒ bǎ fángkǎ wàng zài fángjiān lǐ le.\nFángkǎ bùnéng yòng le.\nQǐng gěi wǒ liǎng zhāng fángkǎ."
+  },
+  "押金": {
+   "r": "Yājīn shì liǎngbǎikuài.\nYào fù yājīn ma?\nTuìfáng de shíhou tuì yājīn."
+  },
+  "毛巾": {
+   "r": "Qǐng zài gěi wǒ yītiáo máojīn.\nMáojīn zài nǎr?\nZhè tiáo máojīn shì shī de."
+  },
+  "无线网": {
+   "r": "Wúxiànwǎng de mìmǎ shì duōshǎo?\nZhèlǐ yǒu wúxiànwǎng ma?\nWúxiànwǎng tài màn le."
+  },
+  "早餐": {
+   "r": "Fángfèi bāokuò zǎocān ma?\nZǎocān jǐdiǎn kāishǐ?\nWǒ zài jiǔdiàn chī zǎocān."
+  },
+  "地铁": {
+   "r": "Zuò dìtiě bǐjiào kuài.\nDìtiě jǐdiǎn tíng?\nWǒ měitiān zuò dìtiě."
+  },
+  "公交车": {
+   "r": "Zhèlù gōngjiāochē qù Gùgōng ma?\nGōngjiāochē lái le.\nZuò gōngjiāochē zhǐyào liǎng kuài qián."
+  },
+  "出租车": {
+   "r": "Wǒmen zuò chūzūchē qù ba.\nQǐng bāng wǒ jiào yīliàng chūzūchē.\nZhèr hěn nán dǎdào chūzūchē."
+  },
+  "高铁": {
+   "r": "Zuò gāotiě zhǐyào liǎng ge xiǎoshí.\nGāotiě piào mài wán le.\nWǒ dìyīcì zuò gāotiě."
+  },
+  "单程票": {
+   "r": "Wǒ mǎi dānchéngpiào jiùxíng.\nDānchéngpiào duōshǎo qián?\nMéiyǒu dānchéngpiào le."
+  },
+  "换乘": {
+   "r": "Zài nǎ yí zhàn huànchéng?\nYào huànchéng liǎngcì.\nQǐng zài xià yí zhàn huànchéng èrhàoxiàn."
+  },
+  "末班车": {
+   "r": "Mòbānchē shì jǐdiǎn?\nWǒmen gǎnshàng le mòbānchē.\nMòbānchē yǐjīng zǒu le."
+  },
+  "右边": {
+   "r": "Yínháng zài chāoshì de yòubian.\nTā zuòzài wǒ yòubian.\nYòubian de nà jiā diàn hěn piányi."
+  },
+  "拐": {
+   "r": "Dào lùkǒu wǎng yòu guǎi.\nQiánmiàn zuǒguǎi jiùshì.\nZài nǎr guǎi?"
+  },
+  "远": {
+   "r": "Lí zhèr yuǎn ma?\nBú tài yuǎn, zǒulù wǔfēnzhōng.\nTài yuǎn le, zuòchē ba."
+  },
+  "入口": {
+   "r": "Gōngyuán de rùkǒu zài nánbiān.\nRùkǒu zài nǎr?\nWǒmen zài rùkǒu jiàn."
+  },
+  "地图": {
+   "r": "Yǒu méiyǒu Hányǔ dìtú?\nDìtú shàng méiyǒu zhètiáo lù.\nWǒ kěyǐ ná yì zhāng dìtú ma?"
+  },
+  "餐厅": {
+   "r": "Zhèjiā cāntīng hěn yǒumíng.\nJiǔdiàn lǐ yǒu cāntīng ma?\nZhèjiā cāntīng yào yùdìng."
+  },
+  "推荐": {
+   "e": "您推荐什么菜？\n朋友推荐了这家店。\n请推荐一个好喝的茶。",
+   "r": "Nín tuījiàn shénme cài?\nPéngyou tuījiàn le zhè jiā diàn.\nQǐng tuījiàn yí ge hǎohē de chá."
+  },
+  "辣": {
+   "r": "Zhège cài là bu là?\nWǒ bùnéng chī là.\nQǐng zuò de bú yào tài là."
+  },
+  "米饭": {
+   "r": "Zài lái yīwǎn mǐfàn.\nMǐfàn yào qián ma?\nWǒ yào yīwǎn mǐfàn."
+  },
+  "饺子": {
+   "r": "Wǒmen diǎn le yīpán jiǎozi.\nZhège jiǎozi shì shénme xiànr de?\nWǒ huì bāo jiǎozi."
+  },
+  "啤酒": {
+   "r": "Lái liǎngpíng bīng píjiǔ.\nWǒ bù hē píjiǔ.\nPíjiǔ yào bīng de ma?"
+  },
+  "热水": {
+   "r": "Kěyǐ gěi wǒ yībēi rèshuǐ ma?\nMéiyǒu rèshuǐ le.\nDuō hē rèshuǐ."
+  },
+  "商店": {
+   "r": "Shāngdiàn jǐdiǎn guānmén?\nZhèjiā shāngdiàn hěn xiǎo.\nFùjìn yǒu méiyǒu shāngdiàn?"
+  },
+  "贵": {
+   "r": "Tài guì le!\nYǒudiǎnr guì.\nZhèjiā jiǔdiàn bù guì."
+  },
+  "打折": {
+   "r": "Zhèjiàn yīfu dǎzhé ma?\nJīntiān quánbù dǎzhé.\nXiànzài dǎ bāzhé."
+  },
+  "试穿": {
+   "r": "Wǒ kěyǐ shìchuān yíxià ma?\nShìchuān yíxià ba.\nZhèjiàn bùnéng shìchuān."
+  },
+  "大小": {
+   "e": "大小正合适。\n大小不合适。\n大小都有吗？",
+   "x": "크기가 딱 맞아요.\n크기가 안 맞아요.\n크기별로 다 있나요?",
+   "r": "Dàxiǎo zhènghéshì.\nDàxiǎo bù héshì.\nDàxiǎo dōu yǒu ma?"
+  },
+  "纪念品": {
+   "r": "Wǒ xiǎng mǎi yīxiē jìniànpǐn.\nZhèshì Běijīng de jìniànpǐn.\nJìniànpǐn shāngdiàn zài chūkǒu pángbiān."
+  },
+  "袋子": {
+   "r": "Qǐng gěi wǒ yí ge dàizi.\nBú yào dàizi.\nDàizi duōshǎo qián?"
+  },
+  "门票": {
+   "r": "Ménpiào duōshǎo qián yì zhāng?\nMénpiào yào tíqián mǎi.\nXuésheng ménpiào bànjià."
+  },
+  "博物馆": {
+   "r": "Bówùguǎn xīngqīyī bù kāimén.\nBówùguǎn jǐdiǎn kāimén?\nWǒ xiǎng qù bówùguǎn kànkan."
+  },
+  "排队": {
+   "r": "Qǐng zài zhèlǐ páiduì.\nPáiduì de rén zhēn duō.\nYào páiduì duōcháng shíjiān?"
+  },
+  "药店": {
+   "r": "Fùjìn yǒu yàodiàn ma?\nYàodiàn jǐdiǎn guānmén?\nWǒ qù yàodiàn mǎi yào."
+  },
+  "丢": {
+   "e": "我的钱包丢了。\n我把手机丢了。\n别丢了房卡。",
+   "r": "Wǒ de qiánbāo diū le.\nWǒ bǎ shǒujī diū le.\nBié diū le fángkǎ."
+  },
+  "大使馆": {
+   "r": "Wǒ yào liánxì Hánguó dàshǐguǎn.\nDàshǐguǎn de diànhuà shì duōshǎo?\nDàshǐguǎn xīngqīliù bù shàngbān."
+  },
+  "多少钱": {
+   "r": "Zhège duōshǎo qián?\nYígòng duōshǎo qián?\nYījīn duōshǎo qián?"
+  }
+ },
+ "fr-abc": {
+  "C": {
+   "r": "카페"
+  },
+  "K": {
+   "b": "카"
+  }
+ },
+ "fr-travel": {
+  "petit-déjeuner": {
+   "v": "복수형: petit-déjeuners"
+  },
+  "argent": {
+   "v": "복수형: argents"
+  }
+ },
+ "ko-travel": {
+  "갈아타다": {
+   "e": "어디서 갈아타요?\n이 호선으로 갈아타세요.",
+   "r": "eodiseo garatayo?\ni hoseoneuro garataseyo."
+  },
+  "내리다": {
+   "L": {
+    "zh": {
+     "x": "我在这里下车。\n请下一站下车。"
+    }
+   }
+  },
+  "커피": {
+   "e": "커피 한 잔 주세요.\n아이스 커피로 주세요.",
+   "r": "keopi han jan juseyo.\naiseu keopiro juseyo."
+  },
+  "맛": {
+   "e": "어떤 맛이에요?\n단 맛을 좋아해요.",
+   "r": "eotteon masieyo?\ndan maseul joahaeyo.",
+   "L": {
+    "en": {
+     "x": "What does it taste like?\nI like sweet flavors."
+    },
+    "zh": {
+     "x": "是什么味道？\n我喜欢甜味。"
+    },
+    "ja": {
+     "x": "どんな味ですか。\n甘い味が好きです。"
+    }
+   }
+  },
+  "포장": {
+   "e": "포장해 주세요.\n포장 되나요?",
+   "r": "pojanghae juseyo.\npojang doenayo?"
+  },
+  "작다": {
+   "e": "조금 작아요.\n작은 거로 주세요.",
+   "r": "jogeum jagayo.\njageun georo juseyo."
+  },
+  "선물": {
+   "L": {
+    "zh": {
+     "x": "我要送人的。\n我想给朋友买礼物。"
+    }
+   }
+  }
+ }
+}

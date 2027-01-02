@@ -1,0 +1,95 @@
+confirm confirmation 확인
+submit submission 제출
+attend attendance 참석
+provide provider 제공 업체
+require requirement 요건
+offer offer 제안
+review review 검토
+schedule schedule 일정
+receive receipt 영수증
+apply application 지원, 신청
+announce announcement 발표
+increase increase 증가
+reduce reduction 감소
+replace replacement 교체, 후임
+contact contact 연락처
+include inclusion 포함
+complete completion 완료
+purchase purchase 구매
+deliver delivery 배달
+postpone postponement 연기
+cancel cancellation 취소
+reserve reservation 예약
+notify notification 통지
+inform information 정보
+approve approval 승인
+sign signature 서명
+renew renewal 갱신
+expire expiration 만료
+extend extension 연장
+enclose enclosure 동봉물
+attach attachment 첨부 파일
+ship shipment 발송품
+order order 주문
+refund refund 환불
+exchange exchange 교환
+repair repair 수리
+install installation 설치
+inspect inspection 점검
+renovate renovation 보수
+relocate relocation 이전
+expand expansion 확장
+upgrade upgrade 개선
+improve improvement 개선
+develop development 개발
+launch launch 출시
+promote promotion 승진, 홍보
+advertise advertisement 광고
+recommend recommendation 추천
+suggest suggestion 제안
+consider consideration 고려
+discuss discussion 논의
+participate participation 참가
+register registration 등록
+enroll enrollment 등록
+arrange arrangement 준비
+organize organization 조직
+prepare preparation 준비
+conduct conductor 안내원, 지휘자
+resolve resolution 해결
+respond response 응답
+request request 요청
+inquire inquiry 문의
+assist assistance 도움
+serve service 서비스
+guarantee guarantee 보장
+accept acceptance 수락
+decline decline 감소
+reject rejection 거절
+permit permission 허가
+prohibit prohibition 금지
+acquire acquisition 인수
+merge merger 합병
+invest investment 투자
+estimate estimate 견적
+exceed excess 초과
+achieve achievement 달성
+generate generation 창출, 세대
+distribute distribution 유통, 배포
+supply supply 공급
+display display 진열
+manage management 관리
+supervise supervision 감독
+assign assignment 과제, 배정
+appoint appointment 임명, 예약
+retire retirement 은퇴
+resign resignation 사임
+transfer transfer 이동, 전근
+commute commuter 통근자
+depart departure 출발
+delay delay 지연
+accommodate accommodation 숙박 시설
+reimburse reimbursement 환급
+anticipate anticipation 예상
+implement implementation 시행
+publish publication 출판물

@@ -1,0 +1,47 @@
+{
+ "ko": {
+  "home": ["나만의 단어장,\n잊을 때쯤 다시", "외운 정도에 맞춰 복습할 날을 정해요"],
+  "card": ["뜻, 예문, 쓰는 상황까지\n카드 한 장에", "발음은 휴대폰 목소리로 들어요"],
+  "choice": ["고르고, 쓰고,\n듣고, 읽고", "원하는 방법으로 외워요"],
+  "chart": ["처음 배우는 글자도\n표로 한눈에", "누르면 소리가 나고, 외운 글자는 굵어져요"],
+  "ai": ["주제만 적으면\nAI에게 줄 요청문 완성", "쓰던 AI에 붙여넣고 답을 카드로 만들어요"],
+  "stats": ["얼마나 외웠는지\n날마다 보여요", "이어서 외운 날과 기억률을 한눈에"],
+  "story": ["오늘 외운 만큼\n이미지로 남겨요", "하루, 한 달, 1년 기록을 사진으로 저장"]
+ },
+ "en": {
+  "home": ["Your flashcards,\nright on time", "Review days that follow your memory"],
+  "card": ["Meaning, examples,\nand usage on one card", "Hear it in your device’s own voice"],
+  "choice": ["Choose, type,\nlisten, read", "Study the way that suits you"],
+  "chart": ["New alphabets\non one chart", "Tap to hear. Letters you know turn bold"],
+  "ai": ["Name a topic,\nget an AI prompt", "Paste it into your AI, then turn the reply into cards"],
+  "stats": ["See your progress\nday by day", "Streaks and recall at a glance"],
+  "story": ["Save today’s study\nas an image", "Your day, month, or year in one picture"]
+ },
+ "ja": {
+  "home": ["自分だけの単語帳、\n忘れる頃にもう一度", "覚えた度合いに合わせて復習日を決めます"],
+  "card": ["意味も例文も使う場面も\n1枚のカードに", "発音は端末の音声で聞けます"],
+  "choice": ["選ぶ、書く、\n聞く、読む", "好きな方法で覚えられます"],
+  "chart": ["はじめての文字も\n表でひと目で", "タップで音が鳴り、覚えた文字は太くなります"],
+  "ai": ["テーマを書くだけで\nAIへの依頼文が完成", "いつものAIに貼り付けて、答えをカードに"],
+  "stats": ["どれだけ覚えたか\n毎日わかる", "連続日数と記憶率をひと目で"],
+  "story": ["今日の学習を\n画像で残す", "1日、1か月、1年の記録を写真に保存"]
+ },
+ "hans": {
+  "home": ["自己的单词本，\n快忘时再出现", "按记忆程度安排复习日期"],
+  "card": ["释义、例句、使用场景\n都在一张卡片上", "用设备自带的语音听发音"],
+  "choice": ["选一选，写一写，\n听一听，读一读", "用喜欢的方式背单词"],
+  "chart": ["初学的字母\n一张表看全", "点一下就能听，学会的字母会变粗"],
+  "ai": ["写下主题，\n生成给 AI 的提示词", "粘贴到常用的 AI，再把回答做成卡片"],
+  "stats": ["背了多少，\n每天都看得见", "连续天数和记忆率一目了然"],
+  "story": ["今天的学习\n存成一张图片", "把一天、一个月、一年的记录存到照片"]
+ },
+ "hant": {
+  "home": ["自己的單字本，\n快忘時再出現", "依記憶程度安排複習日期"],
+  "card": ["釋義、例句、使用場景\n都在一張卡片上", "用裝置內建的語音聽發音"],
+  "choice": ["選一選，寫一寫，\n聽一聽，讀一讀", "用喜歡的方式背單字"],
+  "chart": ["初學的字母\n一張表看全", "點一下就能聽，學會的字母會變粗"],
+  "ai": ["寫下主題，\n產生給 AI 的提示詞", "貼到常用的 AI，再把回答做成卡片"],
+  "stats": ["背了多少，\n每天都看得見", "連續天數和記憶率一目了然"],
+  "story": ["今天的學習\n存成一張圖片", "把一天、一個月、一年的記錄存到照片"]
+ }
+}

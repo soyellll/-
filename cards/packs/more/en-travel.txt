@@ -1,0 +1,100 @@
+passport|I left my passport at the hotel.|여권을 호텔에 두고 왔어요.|Your passport must be valid for six months.|여권은 유효 기간이 6개월 남아 있어야 합니다.|공항, 호텔, 면세점에서 신분을 확인할 때.||pass(지나가다)와 port(항구)가 합쳐진 말이다.|🛂
+boarding pass|I can't find my boarding pass.|탑승권을 못 찾겠어요.|You can get your boarding pass on your phone.|탑승권은 전화기로 받을 수 있어요.|체크인한 뒤 보안 검색과 탑승구에서 보여 준다.||ticket은 산 표, boarding pass는 탈 때 보여 주는 표.|🎫
+gate|Please go to gate 12.|12번 탑승구로 가세요.|The gate closes ten minutes before departure.|탑승구는 출발 10분 전에 닫힙니다.|공항에서 비행기를 타는 문을 말할 때.|||🚪
+departure|Be at the airport two hours before departure.|출발 두 시간 전에 공항에 오세요.|The departures board is over there.|출발 안내판은 저쪽에 있습니다.|공항과 역의 안내판에서 자주 본다.|반대 arrival|동사는 depart, 일상에서는 leave를 쓴다.|🛫
+arrival|What is your arrival time?|도착 시간이 언제인가요?|Fill out this arrival card, please.|이 입국 신고서를 작성해 주세요.|공항 안내판, 입국 서류에서.|반대 departure|동사는 arrive이다. arrive at the airport|🛬
+luggage|I have two pieces of luggage.|짐이 두 개 있어요.|Can you help me with my luggage?|짐 좀 도와주시겠어요?|공항, 호텔에서 여행 짐 전체를 말할 때.|비슷 baggage|셀 수 없는 말이라 luggages라고 하지 않는다.|🧳
+suitcase|This suitcase is too heavy.|이 여행 가방은 너무 무거워요.|She packed two suitcases.|그녀는 여행 가방 두 개를 쌌다.|바퀴 달린 네모난 여행 가방을 말할 때.||luggage와 달리 셀 수 있다.|🧳
+carry-on|My carry-on is under the seat.|기내용 짐은 좌석 아래에 있어요.|Only one carry-on is allowed.|기내용 짐은 하나만 됩니다.|비행기 안으로 직접 들고 타는 짐을 말할 때.|반대 checked baggage||🎒
+customs|It took an hour to get through customs.|세관을 통과하는 데 한 시간 걸렸다.|Please show this form at customs.|세관에서 이 서류를 보여 주세요.|입국할 때 물건을 검사하는 곳.||s가 없는 custom은 '관습'이라는 다른 말이다.|🛃
+declare|Do you have anything to declare?|신고할 물건이 있습니까?|He declared the gifts at customs.|그는 세관에서 선물을 신고했다.|세관 직원이 거의 항상 묻는 말.||없으면 Nothing to declare라고 답한다.|📝
+immigration|We waited at immigration for an hour.|우리는 출입국 심사대에서 한 시간을 기다렸다.|Immigration is on the second floor.|출입국 심사대는 2층에 있습니다.|입국할 때 여권을 검사하는 곳.||세관(customs)은 짐을, immigration은 사람을 본다.|👮
+transfer|You need to transfer at Central Station.|중앙역에서 갈아타셔야 해요.|We transferred to a smaller plane.|우리는 더 작은 비행기로 갈아탔다.|지하철, 비행기를 갈아탈 때.|비슷 change|갈아타는 대상은 to, 장소는 at으로 쓴다.|🔁
+layover|We spent our layover shopping.|우리는 경유 시간에 쇼핑을 했다.|Is there a layover on this flight?|이 비행기는 경유하나요?|비행기를 갈아타느라 기다리는 시간을 말할 때.|비슷 stopover||⏳
+delay|The train was delayed by an hour.|기차가 한 시간 지연되었다.|Why is the flight delayed?|비행기가 왜 지연되나요?|교통편이 늦어질 때.||얼마나 늦는지는 by로 쓴다.|⏰
+aisle seat|I always choose an aisle seat.|저는 언제나 통로 쪽 자리를 골라요.|Are there any aisle seats left?|통로 쪽 자리가 남아 있나요?|체크인하면서 자리를 고를 때.|반대 window seat|aisle의 s는 소리 내지 않는다.|💺
+window seat|I'd prefer a window seat.|창가 자리가 더 좋아요.|She fell asleep in the window seat.|그녀는 창가 자리에서 잠들었다.|비행기, 기차, 식당에서 자리를 고를 때.|반대 aisle seat||🪟
+currency|The local currency is the euro.|현지 화폐는 유로입니다.|You can change currency at the bank.|은행에서 환전할 수 있어요.|환전소와 은행에서 나라별 돈을 말할 때.||money는 돈 전체, currency는 나라의 화폐.|💱
+exchange|Where can I exchange money?|어디에서 환전할 수 있나요?|She exchanged the shirt for a bigger one.|그녀는 셔츠를 더 큰 것으로 교환했다.|환전소에서, 산 물건을 바꿀 때.|비슷 change|exchange rate는 환율이다.|💱
+cash|I don't have any cash.|현금이 하나도 없어요.|This shop only takes cash.|이 가게는 현금만 받아요.|카드가 안 되는 가게나 시장에서.|반대 credit card|ATM은 cash machine이라고도 한다.|💵
+credit card|My credit card was declined.|신용 카드 결제가 거절됐어요.|I lost my credit card.|신용 카드를 잃어버렸어요.|계산할 때, 호텔 보증을 할 때.||바로 빠져나가는 체크 카드는 debit card.|💳
+change|Here is your change.|거스름돈 여기 있습니다.|Do you have change for a ten?|10달러를 잔돈으로 바꿔 주실 수 있나요?|돈을 내고 돌려받을 때.||이 뜻일 때는 셀 수 없다. a change라고 하지 않는다.|🪙
+receipt|Would you like a receipt?|영수증 드릴까요?|Keep the receipt for a refund.|환불하려면 영수증을 보관하세요.|가게와 식당에서 계산할 때.||p는 소리 내지 않는다.|🧾
+tip|We left a five-dollar tip.|우리는 팁으로 5달러를 두고 나왔다.|How much should I tip?|팁은 얼마나 줘야 하나요?|미국 식당, 택시, 호텔에서.||미국 식당에서는 보통 15~20%를 준다.|💵
+reservation|I'd like to change my reservation.|예약을 바꾸고 싶어요.|Do we need a reservation?|예약해야 하나요?|호텔, 식당, 항공사에서.|비슷 booking|병원 예약은 appointment라고 한다.|📖
+check in|We checked in at three.|우리는 3시에 체크인했다.|I'd like to check in, please.|체크인하고 싶습니다.|호텔에 도착해서, 공항에서 탑승 수속을 할 때.|반대 check out|명사로 쓸 때는 check-in으로 붙인다.|🛎️
+check out|I'm checking out this morning.|오늘 아침에 체크아웃해요.|Can we check out late?|늦게 체크아웃할 수 있나요?|호텔에서 나갈 때.|반대 check in|도서관에서는 책을 빌리다라는 뜻이다.|🧳
+front desk|The front desk is open all night.|안내 데스크는 밤새 열려 있어요.|Ask the front desk for a map.|안내 데스크에 지도를 달라고 하세요.|호텔에서 부탁이나 문의를 할 때.|비슷 reception||🛎️
+lobby|The lobby has free Wi-Fi.|로비에는 무료 와이파이가 있어요.|She is waiting in the lobby.|그녀는 로비에서 기다리고 있다.|호텔이나 건물의 1층 넓은 공간.|||🏨
+available|This room isn't available today.|이 방은 오늘 쓸 수 없습니다.|Is this seat available?|이 자리 비어 있나요?|방, 자리, 표가 남아 있는지 물을 때.|비슷 free|사람에게 쓰면 '시간이 되는'이라는 뜻이다.|🟢
+twin room|I asked for a twin room, not a double.|더블이 아니라 트윈룸을 부탁했는데요.|Is the twin room bigger?|트윈룸이 더 큰가요?|친구와 침대를 따로 쓰고 싶을 때.||double room은 큰 침대가 하나인 방이다.|🛏️
+towel|There are no towels in the bathroom.|욕실에 수건이 없어요.|These towels are wet.|이 수건들은 젖어 있어요.|호텔에 더 달라고 할 때.|||🧖
+blanket|The blanket is too thin.|담요가 너무 얇아요.|She asked for a blanket on the plane.|그녀는 비행기에서 담요를 부탁했다.|호텔이나 비행기에서 추울 때.|||🛌
+air conditioner|Can you turn off the air conditioner?|에어컨을 꺼 주시겠어요?|How do I use the air conditioner?|에어컨은 어떻게 쓰나요?|방이 덥거나 추울 때.||에어컨은 한국식 말이라 통하지 않을 수 있다.|❄️
+elevator|Is there an elevator?|엘리베이터가 있나요?|The elevator is out of order.|엘리베이터가 고장 났습니다.|건물에서 층을 옮길 때.|비슷 lift(영국)||🛗
+laundry|I need to do some laundry.|빨래를 좀 해야 해요.|My laundry isn't dry yet.|빨래가 아직 안 말랐어요.|호텔 세탁 서비스나 빨래방에서.||셀 수 없는 말이다. 빨래방은 laundromat.|🧺
+luggage storage|Luggage storage is free for guests.|투숙객은 짐 보관이 무료입니다.|Does the station have luggage storage?|역에 짐 보관소가 있나요?|체크아웃한 뒤 짐을 맡기고 다닐 때.||Can you keep my bags?라고 물어도 된다.|🧳
+deposit|Do I need to pay a deposit?|보증금을 내야 하나요?|The deposit is one hundred dollars.|보증금은 100달러입니다.|호텔 체크인, 차나 자전거를 빌릴 때.||은행에서는 '예금'이라는 뜻이다.|💰
+menu|Do you have a lunch menu?|점심 메뉴 있나요?|The menu is on the wall.|메뉴는 벽에 있어요.|식당에서 음식을 고르기 전에.||한국어의 '메뉴 하나'는 a dish라고 한다.|📋
+appetizer|Which appetizer is popular?|어떤 전채 요리가 인기 있나요?|The appetizers came first.|전채 요리가 먼저 나왔다.|주요리 전에 가볍게 먹는 음식을 시킬 때.|비슷 starter(영국)||🥗
+main course|The main course comes with rice.|주요리에는 밥이 함께 나옵니다.|We were full after the main course.|우리는 주요리를 먹고 배가 불렀다.|순서대로 나오는 식사에서 중심 요리.|비슷 entrée(미국)||🍝
+dessert|We ordered ice cream for dessert.|우리는 후식으로 아이스크림을 시켰다.|I'm too full for dessert.|배불러서 후식은 못 먹겠어요.|식사를 마칠 때.||s가 하나인 desert는 사막이다.|🍰
+beverage|What beverages do you have?|어떤 음료가 있나요?|No beverages are allowed inside.|안에는 음료를 들고 들어갈 수 없습니다.|메뉴판과 안내문에 쓰는 격식 있는 말. 말할 때는 drink.|비슷 drink||🥤
+bill|The bill was over a hundred dollars.|계산서는 100달러가 넘었다.|Could we split the bill?|따로 나눠 낼 수 있을까요?|식당에서 다 먹고 계산할 때.|비슷 check(미국)|미국 식당에서는 check을 더 많이 쓴다.|🧾
+order|I'd like to order the steak.|스테이크를 주문할게요.|We ordered too much food.|우리는 음식을 너무 많이 시켰다.|식당과 카페에서.||This isn't what I ordered. 제가 시킨 게 아니에요.|🍽️
+recommend|She recommended the soup.|그녀는 수프를 추천했다.|Can you recommend a good restaurant?|좋은 식당을 추천해 주시겠어요?|직원이나 현지 사람에게 물어볼 때.|비슷 suggest||👍
+allergic|Are you allergic to any food?|알레르기 있는 음식이 있나요?|He is allergic to shellfish.|그는 조개류와 갑각류 알레르기가 있다.|식당에서 주문하기 전에 꼭 말해야 할 때.||뒤에 to를 쓴다. 명사는 allergy.|🥜
+spicy|I can't eat spicy food.|저는 매운 음식을 못 먹어요.|Can you make it less spicy?|덜 맵게 해 주실 수 있나요?|음식의 맵기를 말할 때.|비슷 hot / 반대 mild|hot은 '뜨거운'과 헷갈리니 spicy가 확실하다.|🌶️
+vegetarian|My friend is a vegetarian.|제 친구는 채식주의자예요.|Is this soup vegetarian?|이 수프는 채식인가요?|고기를 안 먹는 사람이 주문할 때.||달걀과 우유도 안 먹는 사람은 vegan.|🥦
+takeout|Do you do takeout?|포장되나요?|Let's get takeout tonight.|오늘 밤은 포장해서 먹자.|음식을 사서 밖에서 먹을 때.|비슷 takeaway(영국)|동사로는 take out으로 띄어 쓴다.|🥡
+reserve|I reserved a room online.|온라인으로 방을 예약했어요.|All the seats are reserved.|모든 좌석이 예약되어 있습니다.|식당, 호텔, 표를 미리 잡을 때.|비슷 book||📞
+subway|The subway is faster than the bus.|지하철이 버스보다 빨라요.|Which subway line goes to the park?|공원에 가는 지하철은 몇 호선인가요?|미국에서 지하철을 말할 때.|비슷 the Tube(런던)|영국에서 subway는 지하도를 뜻한다.|🚇
+platform|Which platform is it?|몇 번 승강장인가요?|Please stand back from the platform edge.|승강장 끝에서 물러서 주세요.|기차역과 지하철역에서.||기차가 들어오는 선로는 track이다.|🚉
+ticket|Where can I buy a ticket?|표는 어디에서 사나요?|The tickets are sold out.|표가 매진되었습니다.|교통편, 공연, 입장할 때.||교통 위반 딱지도 ticket이라고 한다.|🎟️
+round-trip|I bought a round-trip ticket online.|온라인으로 왕복표를 샀어요.|A round-trip fare is cheaper.|왕복 요금이 더 쌉니다.|표를 살 때.|비슷 return(영국) / 반대 one-way||🔄
+one-way|A one-way ticket is twenty dollars.|편도표는 20달러입니다.|Is this one-way or round-trip?|편도인가요, 왕복인가요?|표를 살 때. 도로 표지판에도 나온다.|비슷 single(영국) / 반대 round-trip|one-way street은 일방통행 길이다.|➡️
+fare|Taxi fares go up at night.|택시 요금은 밤에 올라요.|Children pay half fare.|어린이는 요금을 절반만 냅니다.|버스, 택시, 비행기 요금을 말할 때.||fee는 입장이나 서비스에 내는 돈이다.|🚕
+schedule|The schedule is different on weekends.|주말에는 시간표가 달라요.|Our schedule is very tight.|우리 일정은 아주 빡빡해요.|교통 시간표나 여행 일정을 말할 때.|비슷 timetable(영국)||🗓️
+bus stop|Which bus stop is this?|여기가 어느 정류장인가요?|Meet me at the bus stop.|버스 정류장에서 만나요.|길에서 버스를 탈 때.||큰 버스 터미널은 bus station이다.|🚏
+get off|I'm getting off at the next stop.|저는 다음 정류장에서 내려요.|We got off at the wrong station.|우리는 다른 역에서 잘못 내렸다.|버스, 기차, 비행기에서 내릴 때.|반대 get on|택시나 차에서 내릴 때는 get out of.|🚶
+rent|How much is it to rent a bike?|자전거 빌리는 데 얼마예요?|We rented a small car.|우리는 작은 차를 빌렸다.|돈을 내고 차, 자전거, 집을 빌릴 때.||공짜로 빌리는 것은 borrow이다.|🚗
+traffic|We're stuck in traffic.|우리는 길이 막혀 꼼짝 못 하고 있어요.|There isn't much traffic at night.|밤에는 차가 많지 않아요.|길에 차가 얼마나 많은지 말할 때.||셀 수 없는 말이다. 정체는 traffic jam.|🚦
+crosswalk|Wait at the crosswalk.|횡단보도에서 기다리세요.|There is no crosswalk here.|여기에는 횡단보도가 없어요.|길을 건널 곳을 말할 때.|||🚸
+corner|Turn right at the next corner.|다음 모퉁이에서 오른쪽으로 도세요.|There's a café around the corner.|모퉁이를 돌면 바로 카페가 있어요.|길을 묻거나 알려 줄 때.|||📐
+straight|Keep going straight.|계속 곧장 가세요.|Go straight and turn left at the light.|곧장 가다가 신호등에서 왼쪽으로 도세요.|길을 알려 줄 때.||gh는 소리 내지 않는다.|⬆️
+block|The hotel is two blocks away.|호텔은 두 블록 떨어져 있어요.|Walk one more block.|한 블록 더 걸어가세요.|도시에서 거리를 말할 때.|||🏙️
+nearby|We ate at a nearby restaurant.|우리는 근처 식당에서 먹었다.|Are there any ATMs nearby?|근처에 현금 인출기가 있나요?|가까이에 무엇이 있는지 물을 때.|비슷 close by / 반대 far away||📍
+entrance|I'll meet you at the entrance.|입구에서 만나요.|Is there another entrance?|다른 입구가 있나요?|건물, 공원, 역에 들어가는 곳.|반대 exit||🚪
+exit|Take exit 4.|4번 출구로 나가세요.|The exit is on the right.|출구는 오른쪽에 있습니다.|지하철역과 건물에서 나갈 때.|비슷 way out(영국) / 반대 entrance||🚪
+map|Do you have a free map?|무료 지도 있나요?|We looked at the map together.|우리는 함께 지도를 보았다.|안내소에서 지도를 받을 때.|||🗺️
+lost|We got lost on the way to the hotel.|우리는 호텔 가는 길에 길을 잃었다.|I'm looking for my lost bag.|잃어버린 가방을 찾고 있어요.|길을 모르거나 물건이 없어졌을 때.||분실물 보관소는 Lost and Found이다.|🧭
+landmark|The bridge is the city's landmark.|그 다리는 그 도시의 명소이다.|Are there any landmarks near here?|이 근처에 눈에 띄는 건물이 있나요?|유명한 건물이나 길 찾기 표지를 말할 때.|||🗼
+sightseeing|Let's go sightseeing tomorrow.|내일 관광하러 가자.|I'm here for sightseeing.|관광하러 왔습니다.|입국 심사에서 온 목적을 답할 때도 쓴다.||go sightseeing으로 쓰고 to를 넣지 않는다.|📸
+admission|How much is admission?|입장료가 얼마예요?|Admission ends at five.|입장은 5시에 끝납니다.|박물관, 공원 매표소에서.|비슷 entrance fee||🎟️
+museum|Is the museum open on Mondays?|박물관은 월요일에 여나요?|We spent the morning at the museum.|우리는 오전을 박물관에서 보냈다.|관광할 때. 미술관도 art museum이라고 한다.||가운데 se를 세게 읽는다. s는 z 소리이다.|🏛️
+souvenir|This is a souvenir from Paris.|이건 파리에서 산 기념품이야.|Where can I buy souvenirs?|기념품은 어디에서 살 수 있나요?|여행을 기억하려고 사는 물건.||남에게 주는 선물은 gift라고 해도 된다.|🎁
+guided tour|The guided tour takes two hours.|안내 관광은 두 시간 걸립니다.|Is there a guided tour in Korean?|한국어 안내 관광이 있나요?|박물관, 성에서 설명을 들으며 볼 때.|||🧑‍🏫
+brochure|Take a free brochure.|무료 안내 책자를 가져가세요.|The brochure has a map in it.|안내 책자 안에 지도가 있어요.|관광 안내소와 호텔 로비에서.|비슷 pamphlet||📖
+line|The line is too long.|줄이 너무 길어요.|Where does the line start?|줄은 어디에서 시작하나요?|가게, 관광지에서 줄을 설 때.|비슷 queue(영국)|새치기하다는 cut in line이다.|🧍
+fitting room|The fitting room is over there.|탈의실은 저쪽입니다.|Only three items in the fitting room, please.|탈의실에는 세 벌만 가져가 주세요.|옷 가게에서 입어 볼 때.|비슷 changing room(영국)||👗
+try on|She tried on five dresses.|그녀는 원피스 다섯 벌을 입어 보았다.|Would you like to try on these shoes?|이 신발 신어 보시겠어요?|옷, 신발, 안경을 사기 전에.||it을 쓰면 가운데에 넣는다. try it on|👟
+size|What size are you?|치수가 어떻게 되세요?|This size doesn't fit me.|이 치수는 저에게 맞지 않아요.|옷과 신발을 고를 때.|||📏
+discount|I got a ten percent discount.|10퍼센트 할인을 받았어요.|Can you give me a discount?|할인해 주실 수 있나요?|가게나 매표소에서 값을 깎을 때.|||🏷️
+tax refund|The tax refund counter is on the first floor.|세금 환급 창구는 1층에 있습니다.|Can I get a tax refund here?|여기서 세금 환급을 받을 수 있나요?|외국인이 산 물건의 세금을 돌려받을 때.||여권과 영수증이 필요하다.|💶
+refund|I got a full refund.|전액 환불을 받았어요.|We don't give refunds on sale items.|할인 상품은 환불해 드리지 않습니다.|산 물건을 돌려주고 돈을 받을 때.||다른 것으로 바꾸는 것은 exchange이다.|💸
+pharmacy|Is there a 24-hour pharmacy?|24시간 여는 약국이 있나요?|I bought it at the pharmacy.|약국에서 샀어요.|약을 사야 할 때.|비슷 drugstore(미국), chemist(영국)|ph는 f 소리이다.|💊
+medicine|Take this medicine after meals.|이 약은 식사 후에 드세요.|I need some medicine for my stomach.|배 아픈 데 먹을 약이 필요해요.|약국이나 병원에서.||약을 먹다는 eat이 아니라 take를 쓴다.|💊
+headache|This pill is good for headaches.|이 약은 두통에 잘 들어요.|I've had a headache all day.|하루 종일 머리가 아파요.|약국에서 증상을 말할 때.||head(머리)와 ache(아픔). 배 아픔은 stomachache.|🤕
+emergency|This is an emergency!|응급 상황이에요!|Use the stairs in an emergency.|비상시에는 계단을 이용하세요.|사고, 화재, 갑자기 아플 때.||미국의 응급 전화는 911이다.|🚨
+police station|Where is the nearest police station?|가장 가까운 경찰서가 어디인가요?|She went to the police station to report it.|그녀는 신고하러 경찰서에 갔다.|물건을 도둑맞거나 도움이 필요할 때.||보험을 청구하려면 police report(신고서)가 필요하다.|🚓
+embassy|The embassy is closed today.|대사관은 오늘 문을 닫았습니다.|Go to the embassy if you lose your passport.|여권을 잃어버리면 대사관에 가세요.|여권을 잃어버렸거나 큰일이 생겼을 때.|||🏢
+steal|My bag was stolen on the train.|기차에서 가방을 도둑맞았어요.|Don't let anyone steal your phone.|전화기를 도둑맞지 않게 하세요.|도둑맞은 일을 신고할 때.||훔친 물건은 steal, 당한 사람은 rob을 쓴다.|🥷
+insurance|My insurance covers this.|제 보험으로 처리됩니다.|Did you buy insurance for the car?|자동차 보험을 드셨나요?|차를 빌리거나 병원에 갈 때.|||📄
+How much is it?|How much is it for two people?|두 사람이면 얼마예요?|Excuse me, how much is it?|저기요, 이거 얼마예요?|가게, 매표소에서 값을 물을 때.||여러 개면 How much are they?라고 한다.|💲
+Could you help me?|Excuse me, could you help me?|실례합니다, 도와주시겠어요?|Could you help me find this address?|이 주소 찾는 것을 도와주시겠어요?|모르는 사람에게 정중하게 부탁할 때.||can보다 could가 더 정중하다.|🙏
+I'd like ...|I'd like a room with a view.|전망 좋은 방으로 주세요.|I'd like to pay by card.|카드로 계산하고 싶어요.|주문하거나 부탁할 때. I want보다 정중하다.||I would like를 줄인 말이다.|🙋
+Could you say that again?|Could you say that again more slowly?|더 천천히 다시 말씀해 주시겠어요?|I'm sorry, could you say that again?|죄송하지만 다시 말씀해 주시겠어요?|못 알아들었을 때.|비슷 Pardon?||👂
+How do I get to ...?|How do I get to the nearest station?|가장 가까운 역에 어떻게 가나요?|How do I get to this hotel?|이 호텔에 어떻게 가나요?|길을 물을 때.||지도를 보여 주며 말하면 더 쉽다.|🗺️
+Where is the restroom?|Where is the restroom on this floor?|이 층 화장실은 어디예요?|Sorry, where is the restroom?|죄송하지만 화장실이 어디예요?|건물이나 식당에서.|비슷 toilet(영국), bathroom||🚻
+For here or to go?|Hello! For here or to go?|안녕하세요! 드시고 가세요, 가져가세요?|Would you like that for here or to go?|드시고 가시겠어요, 가져가시겠어요?|카페와 패스트푸드점 직원이 묻는 말.||For here, please. 또는 To go, please.로 답한다.|🥡
+I'm just looking.|Thanks, but I'm just looking.|고맙지만 그냥 구경하는 중이에요.|I'm just looking for now.|지금은 그냥 구경하는 중이에요.|가게 직원이 도와줄지 물을 때 답하는 말.|||👀

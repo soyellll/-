@@ -1,0 +1,100 @@
+护照|passport|Please show your passport.|I lost my passport.|Don't forget to bring your passport.
+机场|airport|How long does it take to get to the airport?|Let's meet at the airport.|The airport is far from downtown.
+飞机|airplane|What time does the plane take off?|I'm flying to Beijing.|The plane has already arrived.
+航班|flight|My flight was canceled.|Is the flight delayed?|What is your flight number?
+登机牌|boarding pass|This is my boarding pass.|Please keep your boarding pass with you.|The seat number is on the boarding pass.
+登机口|boarding gate|Where is the boarding gate?|The gate has changed.|Please go to gate five.
+行李|luggage|My luggage is missing.|I have two pieces of luggage.|Can I leave my luggage here?
+行李箱|suitcase|This suitcase is mine.|My suitcase is broken.|The suitcase is too heavy.
+海关|customs|There were a lot of people at customs.|Customs is on the first floor.|Customs checked my luggage.
+签证|visa|Do I need a visa for China?|My visa is about to expire.|My visa is ready.
+起飞|to take off|The plane is about to take off.|The plane takes off at eight.|The plane hasn't taken off yet because of the rain.
+晚点|to be delayed (transport)|The train was half an hour late.|The plane is delayed again.|The train won't be late, will it?
+换钱|to change money|Where can I change money?|I'd like to change some money.|You can also change money at the airport.
+人民币|renminbi (Chinese currency)|I'd like to change some money into renminbi.|It's three hundred yuan in total.|We only take renminbi here.
+现金|cash|Can I pay in cash?|I don't have any cash with me.|Is there a discount for cash?
+信用卡|credit card|Do you take credit cards here?|Sorry, we don't take credit cards.|My credit card doesn't work.
+扫码|to scan a QR code|You can scan the code to pay.|Please scan the code to order.|What do I do after I scan the code?
+付款|to pay|Where do I pay?|I pay with my phone.|I've already paid.
+发票|official receipt (for tax)|Please give me an official receipt.|The company name must be on the receipt.|Do you need an official receipt?
+酒店|hotel|Our hotel is close to the subway station.|Does the hotel have a swimming pool?|I'm staying at this hotel.
+预订|to reserve|I booked a room.|I'd like to book a table for tomorrow night.|Do you have a reservation?
+房间|room|Do you have any rooms left?|The room is on the eighth floor.|I'd like to change rooms.
+单人间|single room|How much is a single room per night?|There are no single rooms left.|I'd like a single room.
+双人间|double room, room for two|I'd like a room for two.|The room for two has two beds.|Rooms for two cost more.
+入住|to check in|What time can I check in?|I'm checking in today.|You need to show your passport at check-in.
+退房|to check out|You need to check out by twelve tomorrow.|I'd like to check out.|Can I leave my luggage after I check out?
+前台|front desk|Please call the front desk.|Does anyone at the front desk speak English?|Go and ask at the front desk.
+房卡|key card|I left my key card in the room.|My key card doesn't work anymore.|Please give me two key cards.
+押金|deposit|The deposit is two hundred yuan.|Do I need to pay a deposit?|You get the deposit back at checkout.
+空调|air conditioner|The air conditioner in the room is broken.|Please turn on the air conditioner.|The air conditioning is too cold.
+毛巾|towel|Please give me another towel.|Where are the towels?|This towel is wet.
+无线网|Wi-Fi|What's the Wi-Fi password?|Is there Wi-Fi here?|The Wi-Fi is too slow.
+电梯|elevator|The elevator is on the right.|The elevator is broken.|Let's take the elevator up.
+早餐|breakfast|Is breakfast included in the room rate?|What time does breakfast start?|I have breakfast at the hotel.
+地铁|subway|The subway is faster.|What time does the subway stop running?|I take the subway every day.
+地铁站|subway station|Where is the nearest subway station?|The subway station is just ahead.|I'll wait for you at the subway station.
+公交车|bus|Does this bus go to the Forbidden City?|The bus is here.|The bus costs only two yuan.
+出租车|taxi|Let's take a taxi.|Please call me a taxi.|It's hard to get a taxi here.
+司机|driver|Driver, please stop here.|The driver is waiting for us outside.|The driver knows the address.
+火车站|train station|Please take me to the train station.|The train station is crowded.|The train station isn't far from here.
+高铁|high-speed train|It takes only two hours by high-speed train.|The high-speed train tickets are sold out.|It's my first time on a high-speed train.
+票|ticket|I'd like two tickets to Shanghai.|Where can I buy tickets?|The tickets are sold out.
+单程票|one-way ticket|A one-way ticket is fine.|How much is a one-way ticket?|There are no one-way tickets left.
+往返票|round-trip ticket|A round-trip ticket is a little cheaper.|I'd like a round-trip ticket.|I've already bought a round-trip ticket.
+换乘|to transfer|At which station do I transfer?|You need to transfer twice.|Please change to line 2 at the next station.
+下车|to get off|I'm getting off at the next stop.|I need to get off!|After you get off, go left.
+堵车|to be stuck in traffic|There's often a traffic jam at this time.|There's a traffic jam on the road.|I was late because of the traffic.
+末班车|last bus or train|What time is the last bus?|We made it to the last bus.|The last bus has already left.
+左边|left side|The restroom is on the left.|The one on the left is mine.|Go to the left.
+右边|right side|The bank is to the right of the supermarket.|He's sitting on my right.|The shop on the right is cheap.
+一直|straight; continuously|Go straight ahead and you'll be there.|Go straight and don't turn.|It keeps raining.
+拐|to turn|Turn right at the intersection.|Turn left ahead and it's right there.|Where do I turn?
+路口|intersection|Please stop at the intersection ahead.|It's just past the intersection.|Turn left at the second intersection.
+附近|nearby|Is there a convenience store nearby?|It's quiet around the hotel.|Is there a bank around here?
+远|far|Is it far from here?|Not too far, five minutes on foot.|It's too far. Let's go by car.
+入口|entrance|The park entrance is on the south side.|Where is the entrance?|Let's meet at the entrance.
+出口|exit|I'll wait for you at exit three.|The exit is over there.|Go out of exit two.
+地图|map|Do you have a map in Korean?|This road isn't on the map.|Can I take a map?
+迷路|to get lost|Excuse me, I'm lost.|I think we're lost.|It's easy to get lost here.
+餐厅|restaurant|This restaurant is famous.|Is there a restaurant in the hotel?|You need a reservation for this restaurant.
+菜单|menu|Please show me the menu.|Do you have an English menu?|There are pictures on the menu.
+点菜|to order food|Excuse me, we'd like to order.|You order for us.|We haven't ordered yet.
+推荐|to recommend|What dish do you recommend?|A friend recommended this place.|Please recommend a good tea.
+辣|spicy|Is this dish spicy?|I can't eat spicy food.|Please don't make it too spicy.
+香菜|cilantro|No cilantro, please.|I don't like cilantro.|Extra cilantro, please.
+米饭|(cooked) rice|Another bowl of rice, please.|Do you charge for rice?|I'd like a bowl of rice.
+饺子|dumplings|We ordered a plate of dumplings.|What's inside these dumplings?|I know how to make dumplings.
+啤酒|beer|Two bottles of cold beer, please.|I don't drink beer.|Do you want your beer cold?
+热水|hot water|Can I have a glass of hot water?|There's no hot water left.|Drink plenty of hot water.
+好吃|delicious|The food here is really good.|Which one tastes best?|That looks delicious.
+打包|to pack up (leftovers), to go|Please pack this up for me.|I'd like this to go.|For here or to go?
+买单|to pay the bill|Excuse me, the bill, please!|It's on me.|Can we get the bill now?
+过敏|to be allergic|I'm allergic to peanuts.|I'm allergic to seafood.|Are you allergic to anything?
+商店|store|What time does the store close?|This store is small.|Are there any stores nearby?
+超市|supermarket|I'm going to the supermarket for some water.|The supermarket is on the second floor.|The supermarket has everything.
+便宜|cheap|Could you make it a little cheaper?|This one is cheaper than that one.|Do you have a cheaper one?
+贵|expensive|That's too expensive!|It's a little expensive.|This hotel isn't expensive.
+打折|to give a discount|Is this piece of clothing on sale?|Everything is on sale today.|It's twenty percent off now.
+试穿|to try on|May I try it on?|Go ahead and try it on.|You can't try this one on.
+大小|size|The size is just right.|The size isn't right.|Do you have one in my size?
+颜色|color|Do you have other colors?|I like this color.|This color suits you.
+纪念品|souvenir|I'd like to buy some souvenirs.|This is a souvenir from Beijing.|The souvenir shop is next to the exit.
+袋子|bag|Please give me a bag.|I don't need a bag.|How much is a bag?
+景点|tourist attraction|What are the famous sights here?|This place is too crowded.|We're going to three sights today.
+门票|admission ticket|How much is a ticket?|You need to buy tickets in advance.|Student tickets are half price.
+博物馆|museum|The museum is closed on Mondays.|What time does the museum open?|I'd like to visit the museum.
+导游|tour guide|Our guide speaks Korean.|Do we need a guide?|The guide's stories are interesting.
+照相|to take a photo|Can I take photos here?|Could you take a photo of us?|I don't like having my photo taken.
+排队|to line up|Please line up here.|There are so many people in line.|How long is the wait?
+洗手间|restroom|Excuse me, where is the restroom?|The restroom is on the second floor.|I'm going to the restroom.
+药店|pharmacy|Is there a pharmacy nearby?|What time does the pharmacy close?|I'm going to the pharmacy to buy medicine.
+医院|hospital|Please take me to the hospital.|Where is the nearest hospital?|He's in the hospital.
+不舒服|unwell, uncomfortable|I'm not feeling very well.|Where does it hurt?|My stomach is upset.
+丢|to lose|I lost my wallet.|I lost my phone.|Don't lose your key card.
+警察|police|Call the police, quick!|I need the police.|The police are here.
+大使馆|embassy|I need to contact the Korean embassy.|What is the embassy's phone number?|The embassy is closed on Saturdays.
+多少钱|How much is it?|How much is this?|How much is it in total?|How much is it per jin (500 g)?
+怎么走|How do I get there?|How do I get to Tiananmen?|Excuse me, how do I get to the subway station?|Do you know how to get there?
+听不懂|can't understand (by listening)|Sorry, I don't understand.|I don't understand Chinese.|It's OK if you don't understand.
+不要|don't want, no|No, thank you.|I don't want this one.|No sugar, please.

@@ -1,0 +1,100 @@
+今日|today|What are you doing today?|It's hot today, isn't it?|Did you see today's news?
+明日|tomorrow|I'm off tomorrow.|I'll come again tomorrow.|I have an early start tomorrow.
+昨日|yesterday|I went to bed early yesterday.|It was cold last night.|This is bread I bought yesterday.
+毎日|every day|I study Japanese every day.|I'm busy every day.|I walk for an hour every day.
+今|now|What time is it now?|I'm at the station now.|I'm coming now.
+後で|later|I'll call you later.|I'll eat later.|See you later.
+週末|weekend|What did you do on the weekend?|I rest at home on weekends.|Are you free this weekend?
+時々|sometimes|I sometimes cook.|I sometimes call my grandmother.|It rains sometimes.
+いつも|always|I always get up at seven.|Thank you as always.|He is always late.
+もう|already|I've already eaten.|Are you leaving already?|I'm all right now.
+まだ|still, not yet|It isn't finished yet.|There's still time.|Is dinner not ready yet?
+最近|recently, these days|I've been very busy lately.|I haven't been sleeping well lately.|It's a hobby I started recently.
+友達|friend|I saw a movie with a friend.|I have three friends.|I made a Japanese friend.
+家族|family|There are four people in my family.|I live with my family.|I want to see my family.
+子供|child|Children are playing in the park.|I lived here when I was a child.|I have two children.
+彼氏|boyfriend|I'm going on a trip with my boyfriend.|Do you have a boyfriend?|I gave my boyfriend a present.
+彼女|she; girlfriend|She is a student.|I got a girlfriend.|She is good at the piano.
+先輩|senior (at school or work)|A senior colleague taught me the job.|I'm going for drinks with a senior colleague.|Could you look at this? (to a senior)
+同僚|coworker|I have lunch with my coworkers.|I asked a coworker for advice.|He's a coworker from my last company.
+起きる|to get up|I get up at six every morning.|Are you up yet?|I got up late today.
+寝る|to sleep, to go to bed|I went to bed late last night.|I'm going to bed. Good night.|The baby is sleeping.
+食べる|to eat|Did you eat breakfast?|What do you want to eat?|I have eaten sushi before.
+飲む|to drink|Would you like some coffee?|I took my medicine.|I drink milk every morning.
+行く|to go|I'm going to the hospital tomorrow.|Let's go together.|Have you ever been to Japan?
+来る|to come|A friend came to my house.|The bus came.|What time are you coming tomorrow?
+帰る|to go home|I should be going home.|What time are you going home?|I got home late yesterday.
+働く|to work|I work at a bank.|My father works at a factory.|I work five days a week.
+休む|to rest, to take time off|I'm taking the day off today.|Let's rest a little.|I stayed home from school with a cold.
+会う|to meet|Let's meet in front of the station.|I'm seeing her tomorrow.|Let's meet again.
+話す|to speak, to talk|We talked on the phone.|I can speak a little Japanese.|Please speak a little more slowly.
+聞く|to listen, to ask|I like listening to music.|I'll ask the teacher.|I haven't heard about that.
+見る|to see, to watch|I watched TV yesterday.|Please look at this.|I went to see the cherry blossoms.
+読む|to read|I read a book before bed.|I can't read kanji.|I'm reading the newspaper.
+書く|to write|Please write your name.|I keep a diary.|Can you write it in kanji?
+買う|to buy|I bought new shoes.|I buy vegetables at the supermarket.|What did you buy?
+作る|to make|I'm making dinner.|I made a cake.|I want to make friends.
+使う|to use|May I use this pen?|I use a computer for work.|I spent too much money.
+待つ|to wait|Please wait a moment.|I'm waiting at the station.|I waited a whole hour.
+手伝う|to help|Could you help me move?|Shall I help you with something?|I helped my mother cook.
+貸す|to lend|Please lend me an umbrella.|I lent a book to a friend.|Could you lend me a pen?
+借りる|to borrow|I borrowed a book from the library.|May I borrow an umbrella?|I borrowed money from my brother.
+忘れる|to forget|I forgot my homework.|I left my umbrella on the train.|Please don't forget our promise.
+覚える|to memorize, to remember|I memorized ten words.|Please remember my name.|Do you remember me?
+始める|to start|I'll start exercising next month.|Let's start the meeting.|I started studying Japanese.
+終わる|to end, to finish|Work finishes at six.|The movie is over.|What time does class end?
+思う|to think|I think it's good.|What do you think?|I think it will be sunny tomorrow.
+知る|to know, to find out|I know about that.|Do you know him?|I didn't know.
+分かる|to understand|I don't understand the meaning.|Yes, I understand.|Do you understand English?
+開ける|to open|May I open the window?|Please open the box.|Who opened the window?
+閉める|to close|Please close the door.|Did you close the window?|It's time to close the shop.
+掃除|cleaning|I clean my room on weekends.|I do the cleaning every morning.|Please help with the cleaning.
+洗濯|laundry|The weather is nice, so I'll do laundry.|I hung out the laundry.|I do laundry twice a week.
+料理|cooking, dish|I like my mother's cooking best.|I'm learning to cook.|What is this dish?
+冷蔵庫|refrigerator|The milk is in the fridge.|There's nothing in the fridge.|I opened the fridge.
+電気|light, electricity|Please turn off the light.|May I turn on the light?|The electricity bill is high.
+携帯|cell phone|I left my phone at home.|Please tell me your cell phone number.|Your phone is ringing.
+ご飯|rice, meal|Let's eat together.|Another bowl of rice, please.|It's time to eat.
+仕事|work, job|I have a lot of work today.|What do you do for a living?|I'll contact you after work.
+会社|company, office|It takes an hour to get to the office.|I'm going to be late for work.|I work at a small company.
+会議|meeting|The meeting starts at ten.|The meeting was long and I got tired.|I'm in a meeting now.
+学校|school|The school is close to the station.|I met a friend at school.|My sister is still at school.
+宿題|homework|Have you finished your homework?|I have no homework today.|Please help me with my homework.
+約束|promise, appointment|I have plans with a friend.|I was late for our appointment.|Please keep your promise.
+予定|plan, schedule|What are your plans for tomorrow?|I have plans for the weekend.|The plan has changed.
+都合|convenience, circumstances|Saturday isn't convenient for me.|Please tell me a day that suits you.|I'll go if the timing works.
+電話|telephone, phone call|May I call you now?|I got a call from my mother.|They didn't answer the phone.
+忙しい|busy|I'm busy this week.|I was busy and couldn't go.|Thank you for making time when you're busy.
+暇|free time, free|Are you free tomorrow?|Please call me when you're free.|I'm bored to death.
+楽しい|fun, enjoyable|The trip was a lot of fun.|Yesterday was fun.|Studying Japanese is fun.
+嬉しい|happy, glad|I'm glad to see you.|I'm happy to get a present.|I'm happy you said so.
+悲しい|sad|I saw a sad movie.|Saying goodbye is sad.|I listen to music when I'm sad.
+寂しい|lonely|I'm lonely by myself.|I miss you.|I'll miss you.
+疲れる|to get tired|I'm really tired today.|I'm tired from work.|My legs are tired from walking.
+心配|worry|Please don't worry.|My mother is worried.|I'm worried about my child.
+好き|to like|I like sweet things.|What kind of music do you like?|I love Japanese anime.
+嫌い|to dislike|I don't like bugs.|Is there any food you don't like?|I don't dislike winter.
+欲しい|to want (something)|I want a new bicycle.|What do you want?|I want more time.
+面白い|interesting, funny|This manga is interesting.|Yesterday's drama was good.|I heard a funny story.
+大変|hard, tough|It's hard to do everything alone.|That must be tough.|It was a tough day yesterday with the snow.
+眠い|sleepy|I get sleepy after lunch.|I'm sleepy because I didn't sleep last night.|I'm so sleepy I can't stand it.
+お腹が空く|to be hungry|I'm hungry.|Eat when you get hungry.|I'm not hungry yet.
+喉が渇く|to be thirsty|I'm thirsty.|I ran and got thirsty.|I'm thirsty, so I'll drink some water.
+風邪|a cold|I caught a cold.|I took the day off with a cold.|Take care not to catch a cold.
+熱|fever, heat|I've had a fever since yesterday.|Did you take your temperature?|My fever went down.
+天気|weather|The weather is nice today, isn't it?|How will the weather be tomorrow?|We can't go because of the bad weather.
+雨|rain|It will rain in the afternoon.|The rain has stopped.|I stay home on rainy days.
+暑い|hot (weather)|It's very hot today.|It's hot, so let's open the window.|This summer was hot.
+寒い|cold (weather)|It's cold outside.|Aren't you cold?|Hot pot is great on a cold day.
+ちょっと|a little, for a moment|May I ask you something?|Today isn't really good for me...|It's a little expensive.
+たぶん|probably|They probably won't come.|It will probably rain.|He's probably at home.
+本当に|really|Thank you very much.|It's really delicious.|Are you really all right?
+全然|not at all|I don't drink at all.|I don't understand at all.|I'm totally fine.
+やっぱり|as expected, after all|There's no place like home after all.|It's raining, just as I thought.|I'll have coffee after all.
+一緒に|together|Would you like to go together?|Let's take a photo together.|I live with my younger brother.
+もちろん|of course|Of course, that's fine.|Of course I'll go.|Of course I know.
+頑張る|to do one's best|Good luck on tomorrow's exam.|Let's do our best together.|I've worked hard up to today.
+なるほど|I see|I see, so that's how it is.|I see, that's very clear now.|I see, so that's why it's crowded.
+お疲れ様でした|Good work today|Good work again today.|Good work. See you tomorrow.|Good work, everyone.
+久しぶり|it's been a long time|It's been a long time.|Long time no see! How are you?|I went to the sea for the first time in ages.
+気をつけて|take care, be careful|Get home safely.|Watch out for cars.|Take care on your way.

@@ -1,0 +1,296 @@
+{
+ "kana-hira": {
+  "ko": [
+   "히라가나가 뭔가요?",
+   [
+    [
+     "한글로 치면",
+     "‘가나다’에 해당하는 일본어의 기본 글자입니다. 한글은 자음과 모음을 합쳐 한 글자를 만들지만, 히라가나는 か 하나가 통째로 ‘카’입니다. 그래서 합치는 법 대신 글자마다 소리를 외웁니다."
+    ],
+    [
+     "왜 먼저 외우나요",
+     "일본어는 히라가나, 가타카나, 한자를 한 문장에 섞어 씁니다. 히라가나는 ‘은/는, 을/를’ 같은 조사와 ‘합니다’ 같은 말끝에 쓰고, 한자를 어떻게 읽는지도 히라가나로 적습니다. 이것을 알아야 단어의 읽는 법이 보입니다."
+    ],
+    [
+     "문장에서 보면",
+     "私は水を飲みます。 나는 물을 마십니다.\nは(는), を(를), みます(~ㅂ니다)가 히라가나이고, 私(나), 水(물), 飲(마실 음)은 한자입니다."
+    ],
+    [
+     "외우는 순서",
+     "기본 글자 46개부터 외웁니다. 글자표의 맨 왼쪽 줄을 ‘아카사타나 하마야라와’로 먼저 익히고, 옆으로 ‘아이우에오’를 붙이면 됩니다. 탁음(か카 → が가)과 요음(きゃ캬)은 기본 글자에 점이나 작은 글자를 더한 것이라 그다음에 봅니다."
+    ]
+   ]
+  ],
+  "en": [
+   "What is hiragana?",
+   [
+    [
+     "Compared with English",
+     "Hiragana is the basic Japanese script. An English letter stands for one sound, but each hiragana stands for a whole syllable: か is “ka”. So instead of spelling sounds out, you learn one sound per character."
+    ],
+    [
+     "Why learn it first",
+     "Japanese mixes hiragana, katakana and kanji in the same sentence. Hiragana writes the small words and verb endings, and it is also used to show how kanji are read. Once you know it, you can read the pronunciation of any word."
+    ],
+    [
+     "In a sentence",
+     "私は水を飲みます。 I drink water.\nは, を and みます are hiragana. 私 (I), 水 (water) and 飲 (drink) are kanji."
+    ],
+    [
+     "Suggested order",
+     "Start with the 46 basic characters. Learn the first column of the chart (a, ka, sa, ta, na, ha, ma, ya, ra, wa), then read across (a, i, u, e, o). Next come the voiced ones (か ka → が ga) and the combined ones (きゃ kya), which only add marks or small characters."
+    ]
+   ]
+  ],
+  "zh": [
+   "什么是平假名？",
+   [
+    [
+     "和中文相比",
+     "平假名是日语最基本的文字。汉字表示意思，平假名只表示读音，一个字就是一个音节，例如 か 读作“ka”。它来自汉字的草书，例如 安 变成了 あ。"
+    ],
+    [
+     "为什么要先学",
+     "日语的句子里混用平假名、片假名和汉字。助词和动词词尾用平假名写，汉字的读音也用平假名标注。学会平假名，才能看懂单词怎么读。"
+    ],
+    [
+     "在句子里",
+     "私は水を飲みます。 我喝水。\nは、を、みます 是平假名，私（我）、水、飲（喝）是汉字。"
+    ],
+    [
+     "建议的顺序",
+     "先记 46 个基本字。先背五十音图最左边一列（a、ka、sa、ta、na、ha、ma、ya、ra、wa），再横着读（a、i、u、e、o）。浊音（か ka → が ga）和拗音（きゃ kya）只是加上符号或小字，放在后面学。"
+    ]
+   ]
+  ]
+ },
+ "kana-kata": {
+  "ko": [
+   "가타카나가 뭔가요?",
+   [
+    [
+     "한글로 치면",
+     "히라가나와 소리가 똑같고 모양만 다른 글자입니다. か와 カ는 둘 다 ‘카’입니다. 영어의 소문자와 대문자처럼 같은 소리를 적는 다른 모양이라고 생각하면 쉽습니다."
+    ],
+    [
+     "왜 외워야 하나요",
+     "커피(コーヒー), 호텔(ホテル), 택시(タクシー)처럼 외국에서 온 말과 외국인의 이름은 가타카나로 적습니다. 메뉴판과 간판, 가게 이름에 많아서 여행에서 바로 쓸모가 있습니다. 읽기만 하면 뜻을 짐작할 수 있는 말도 많습니다."
+    ],
+    [
+     "문장에서 보면",
+     "ホテルはどこですか。 호텔은 어디예요?\nホテル(호테루)만 가타카나이고 나머지는 히라가나입니다. ー는 앞소리를 길게 끌라는 표시입니다."
+    ],
+    [
+     "외우는 순서",
+     "히라가나를 먼저 외운 다음에 시작하세요. 순서가 같아서 모양만 새로 익히면 됩니다. シ와 ツ, ソ와 ン은 많이 헷갈리니 카드의 도움말을 보세요."
+    ]
+   ]
+  ],
+  "en": [
+   "What is katakana?",
+   [
+    [
+     "Compared with English",
+     "Katakana has the same sounds as hiragana but different shapes: か and カ are both “ka”. Think of capital and small letters, two shapes for one sound."
+    ],
+    [
+     "Why learn it",
+     "Words from other languages and foreign names are written in katakana, such as コーヒー (coffee), ホテル (hotel) and タクシー (taxi). They are everywhere on menus and signs, and many come from English, so you can often guess the meaning just by reading them."
+    ],
+    [
+     "In a sentence",
+     "ホテルはどこですか。 Where is the hotel?\nOnly ホテル (hoteru) is katakana. The mark ー means the sound before it is long."
+    ],
+    [
+     "Suggested order",
+     "Learn hiragana first. The order is the same, so you only need the new shapes. シ and ツ, and ソ and ン look alike, so compare them in the chart."
+    ]
+   ]
+  ],
+  "zh": [
+   "什么是片假名？",
+   [
+    [
+     "和中文相比",
+     "片假名和平假名读音完全相同，只是字形不同。か 和 カ 都读“ka”。片假名大多取自汉字的一部分，例如 加 变成了 カ。"
+    ],
+    [
+     "为什么要学",
+     "外来语和外国人的名字用片假名写，例如 コーヒー（咖啡）、ホテル（酒店）、タクシー（出租车）。菜单和招牌上到处都是，旅行时马上用得到。"
+    ],
+    [
+     "在句子里",
+     "ホテルはどこですか。 酒店在哪里？\n只有 ホテル（hoteru）是片假名。ー 表示前面的音要拉长。"
+    ],
+    [
+     "建议的顺序",
+     "先学完平假名再开始。顺序一样，只需要记新的字形。シ 和 ツ、ソ 和 ン 很像，请在字表里对比着看。"
+    ]
+   ]
+  ]
+ },
+ "fr-abc": {
+  "ko": [
+   "프랑스어는 어떻게 읽나요?",
+   [
+    [
+     "한글로 치면",
+     "글자는 영어와 같은 알파벳 26개입니다. 다만 소리가 다르고, 여러 글자가 모여 한 소리가 됩니다. 한글에서 ㅗ와 ㅏ가 모여 ㅘ가 되듯이 o와 i가 모이면 ‘우아’, eau 세 글자가 모이면 ‘오’입니다."
+    ],
+    [
+     "왜 먼저 외우나요",
+     "영어처럼 읽으면 거의 틀립니다. 대신 규칙이 영어보다 일정해서, 이 규칙을 익히면 처음 보는 말도 읽을 수 있습니다. 메뉴판과 역 이름을 소리 내어 읽는 데 바로 쓰입니다."
+    ],
+    [
+     "꼭 알아 둘 세 가지",
+     "낱말 끝의 자음은 대개 읽지 않습니다. petit는 ‘쁘띠’입니다.\né, è, ç처럼 부호가 붙으면 소리가 달라집니다.\n끝 자음 뒤에 모음이 오면 이어 읽습니다. les amis는 ‘레 자미’입니다."
+    ],
+    [
+     "외우는 순서",
+     "알파벳의 이름을 훑고, 부호, 모음 묶음(ou, oi, eau), 콧소리(an, in, on) 순서로 봅니다. 한글로 적은 발음은 비슷한 소리일 뿐이니 꼭 들어 보세요."
+    ]
+   ]
+  ],
+  "en": [
+   "How do you read French?",
+   [
+    [
+     "Compared with English",
+     "French uses the same 26 letters, but they sound different, and groups of letters make a single sound: oi is “wah”, and eau is simply “oh”."
+    ],
+    [
+     "Why learn it first",
+     "If you read French like English, you will usually be wrong. But the rules are more regular than in English, so once you know them you can read words you have never seen, such as menus and station names."
+    ],
+    [
+     "Three things to know",
+     "Consonants at the end of a word are usually silent: petit is “puh-tee”.\nMarks change the sound, as in é, è and ç.\nA final consonant links to a vowel that follows: les amis is “lay zah-mee”."
+    ],
+    [
+     "Suggested order",
+     "Go through the letter names, then the marks, the vowel groups (ou, oi, eau) and the nasal sounds (an, in, on). The spellings here are only close to the real sounds, so be sure to listen."
+    ]
+   ]
+  ],
+  "zh": [
+   "法语怎么读？",
+   [
+    [
+     "和拼音相比",
+     "法语用的是和英语一样的 26 个字母，但读音不同，而且几个字母会合成一个音：oi 读“wa”，eau 三个字母只读“o”。"
+    ],
+    [
+     "为什么要先学",
+     "按英语的方式去读，多半会读错。不过法语的规则比英语更有规律，学会以后，没见过的词也能读出来，看菜单和站名时马上用得到。"
+    ],
+    [
+     "一定要知道的三点",
+     "词尾的辅音通常不发音，例如 petit 读 /pəti/。\n加上符号后读音会变，例如 é、è、ç。\n词尾辅音后面遇到元音时要连读，例如 les amis 读 /lezami/。"
+    ],
+    [
+     "建议的顺序",
+     "先看字母名称，再看符号、元音组合（ou、oi、eau）和鼻音（an、in、on）。这里用国际音标标注读音，请一定要听一听。"
+    ]
+   ]
+  ],
+  "ja": [
+   "フランス語はどう読む？",
+   [
+    [
+     "ローマ字と比べると",
+     "文字は英語と同じ26個ですが、音が違い、いくつかの文字が集まって一つの音になります。oi は「ワ」、eau は3文字で「オ」です。"
+    ],
+    [
+     "なぜ先に覚えるの？",
+     "英語のように読むと、たいてい間違えます。でも規則は英語より一定しているので、覚えれば初めて見る単語も読めます。メニューや駅名を読むのにすぐ役立ちます。"
+    ],
+    [
+     "知っておきたい3つのこと",
+     "語の終わりの子音はふつう読みません。petit は「プティ」です。\né、è、ç のように記号が付くと音が変わります。\n終わりの子音のあとに母音が来ると、つなげて読みます。les amis は「レザミ」です。"
+    ],
+    [
+     "覚える順番",
+     "文字の名前をひととおり見てから、記号、母音の組み合わせ（ou、oi、eau）、鼻に抜ける音（an、in、on）の順に進みます。カタカナは近い音を書いただけなので、必ず音を聞いてください。"
+    ]
+   ]
+  ]
+ },
+ "hangul": {
+  "ko": [
+   "한글을 처음 배우는 외국인에게",
+   [
+    [
+     "이 단어장은",
+     "한국어를 배우는 외국인을 위한 단어장입니다. 화면 언어가 영어, 중국어, 일본어이면 안내와 뜻이 그 언어로 나오고, 한국어 화면에서는 뜻이 영어로 나옵니다."
+    ],
+    [
+     "무엇을 배우나요",
+     "자음 19개와 모음 21개의 소리를 익힙니다. 글자표에는 자음과 모음을 합친 ‘가, 거, 고’도 있습니다."
+    ]
+   ]
+  ],
+  "en": [
+   "What is Hangul?",
+   [
+    [
+     "Compared with English",
+     "Hangul is the Korean alphabet. Like English letters, each one stands for a sound. The difference is that letters are stacked into square blocks, one block per syllable: ㅎ + ㅏ + ㄴ = 한 (han)."
+    ],
+    [
+     "Why learn it first",
+     "Signs, menus and station names are written in Hangul, and spelling follows sound closely. Once you know these letters you can read almost any word aloud, even before you know what it means. Romanized spelling hides sounds that Korean keeps apart."
+    ],
+    [
+     "In a real word",
+     "한국 = 한 (han) + 국 (guk), “Korea”.\nEvery block starts with a consonant, followed by a vowel. A consonant at the bottom closes the syllable. If a block starts with a vowel sound, the silent ㅇ fills the first place: 아 (a)."
+    ],
+    [
+     "Suggested order",
+     "Start with the basic vowels and consonants, then the strong letters (ㅋ ㅌ ㅍ ㅊ), the tense ones (ㄲ ㄸ ㅃ ㅆ ㅉ) and the combined vowels."
+    ]
+   ]
+  ],
+  "zh": [
+   "韩文字母是什么？",
+   [
+    [
+     "和中文比较",
+     "韩文字母是表音文字，作用类似拼音。不同的是，它把字母拼成一个方块字：ㅎ + ㅏ + ㄴ = 한 (han)，一个方块就是一个音节。"
+    ],
+    [
+     "为什么要先学",
+     "韩国的招牌、菜单和站名都用韩文书写。学会字母后，即使不懂意思也能读出来。很多词来自汉字，读出来就能猜到意思，例如 도서관（图书馆）。"
+    ],
+    [
+     "放在单词里看",
+     "한국 = 한 (han) + 국 (guk)，意思是“韩国”。\n每个方块先写辅音，再写元音，下面的辅音是收音。以元音开头时，用不发音的 ㅇ 占位：아 (a)。"
+    ],
+    [
+     "学习顺序",
+     "先学基本元音和辅音，再学送气音（ㅋ ㅌ ㅍ ㅊ）、紧音（ㄲ ㄸ ㅃ ㅆ ㅉ）和复合元音。"
+    ]
+   ]
+  ],
+  "ja": [
+   "ハングルとは？",
+   [
+    [
+     "日本語と比べると",
+     "ハングルは韓国語の文字で、かなと同じように音を表します。かなは「か」が一文字ですが、ハングルは子音と母音を組み合わせて一文字を作ります。ㅎ + ㅏ + ㄴ = 한 (han) です。ローマ字を四角く組み立てると考えるとわかりやすいです。"
+    ],
+    [
+     "なぜ最初に覚えるのか",
+     "看板、メニュー、駅名はほとんどハングルで書かれています。文字を覚えれば、意味を知らない単語も読めます。漢字語が多いので、読むだけで意味がわかる単語もあります。도서관（図書館）がその例です。"
+    ],
+    [
+     "単語で見ると",
+     "한국 = 한 (han) + 국 (guk)、「韓国」です。\n子音、母音の順に書き、下に付く子音をパッチムと呼びます。母音で始まるときは、音のない ㅇ を最初に置きます。아 (a) です。"
+    ],
+    [
+     "覚える順番",
+     "基本の母音と子音から始め、激音（ㅋ ㅌ ㅍ ㅊ）、濃音（ㄲ ㄸ ㅃ ㅆ ㅉ）、合成母音へ進みます。"
+    ]
+   ]
+  ]
+ }
+}

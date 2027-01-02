@@ -1,0 +1,100 @@
+passport|명|여권|May I see your passport, please?|여권을 보여 주시겠어요?|passport control 출입국 심사|공항
+boarding pass|명|탑승권|Please show me your boarding pass.|탑승권을 보여 주세요.|print a boarding pass 탑승권을 출력하다|공항
+gate|명|탑승구|Which gate does the flight leave from?|비행기가 몇 번 탑승구에서 출발하나요?|gate number 탑승구 번호|공항
+departure|명|출발|The departure time has changed.|출발 시간이 바뀌었습니다.|departure time 출발 시간|공항
+arrival|명|도착|Our arrival was two hours late.|우리는 두 시간 늦게 도착했다.|arrival hall 도착장|공항
+luggage|명|짐, 수하물|Where can I pick up my luggage?|제 짐은 어디에서 찾나요?|a piece of luggage 짐 한 개|공항
+suitcase|명|여행 가방|My suitcase is missing.|제 여행 가방이 없어졌어요.|pack a suitcase 여행 가방을 싸다|공항
+carry-on|명|기내에 들고 타는 짐|Can I take this as a carry-on?|이걸 기내에 들고 타도 되나요?|carry-on bag 기내용 가방|공항
+customs|명|세관|We went through customs quickly.|우리는 세관을 빨리 통과했다.|go through customs 세관을 통과하다|공항
+declare|동|(세관에) 신고하다|I have nothing to declare.|신고할 물건이 없습니다.|declare goods 물품을 신고하다|공항
+immigration|명|출입국 심사|The line at immigration was very long.|출입국 심사 줄이 아주 길었다.|immigration officer 출입국 심사관|공항
+transfer|동|갈아타다|Where do I transfer to the London flight?|런던행 비행기로 어디에서 갈아타나요?|transfer to ~로 갈아타다|공항
+layover|명|경유 대기 시간|I have a five-hour layover in Dubai.|두바이에서 다섯 시간 경유합니다.|a long layover 긴 경유 시간|공항
+delay|동|지연시키다|My flight has been delayed.|제 비행기가 지연되었어요.|be delayed 지연되다|공항
+aisle seat|명|통로 쪽 자리|I'd like an aisle seat, please.|통로 쪽 자리로 부탁합니다.|ask for an aisle seat 통로 쪽 자리를 달라고 하다|공항
+window seat|명|창가 자리|Is there a window seat left?|창가 자리가 남아 있나요?|get a window seat 창가 자리에 앉다|공항
+currency|명|통화, 화폐|What currency do they use there?|거기서는 어떤 화폐를 쓰나요?|local currency 현지 화폐|돈
+exchange|동|환전하다, 교환하다|I'd like to exchange some won for dollars.|원을 달러로 환전하고 싶어요.|exchange money 환전하다|돈
+cash|명|현금|Do you take cash?|현금 받으시나요?|pay in cash 현금으로 내다|돈
+credit card|명|신용 카드|Can I pay by credit card?|신용 카드로 내도 되나요?|by credit card 신용 카드로|돈
+change|명|거스름돈, 잔돈|You gave me the wrong change.|거스름돈을 잘못 주셨어요.|Keep the change. 거스름돈은 가지세요.|돈
+receipt|명|영수증|Can I have a receipt, please?|영수증 주시겠어요?|get a receipt 영수증을 받다|돈
+tip|명|팁, 봉사료|Is the tip included?|팁이 포함되어 있나요?|leave a tip 팁을 남기다|돈
+reservation|명|예약|I have a reservation under the name Kim.|김이라는 이름으로 예약했어요.|make a reservation 예약하다|숙소
+check in|동|투숙 수속을 하다|What time can I check in?|몇 시에 체크인할 수 있나요?|check in early 일찍 체크인하다|숙소
+check out|동|퇴실하다|We have to check out by eleven.|우리는 11시까지 퇴실해야 해요.|check out of a hotel 호텔에서 퇴실하다|숙소
+front desk|명|(호텔) 안내 데스크|Please leave the key at the front desk.|열쇠는 안내 데스크에 맡겨 주세요.|call the front desk 안내 데스크에 전화하다|숙소
+lobby|명|로비|Let's meet in the lobby at nine.|9시에 로비에서 만나요.|hotel lobby 호텔 로비|숙소
+available|형|이용할 수 있는, 비어 있는|Do you have any rooms available tonight?|오늘 밤 빈방 있나요?|be available 이용할 수 있다|숙소
+twin room|명|1인용 침대가 둘인 방|We booked a twin room for two nights.|우리는 트윈룸을 이틀 예약했다.|a twin room 트윈룸|숙소
+towel|명|수건|Could I get some extra towels?|수건을 더 주시겠어요?|a clean towel 깨끗한 수건|숙소
+blanket|명|담요|May I have another blanket?|담요 한 장 더 주시겠어요?|an extra blanket 여분의 담요|숙소
+air conditioner|명|에어컨|The air conditioner isn't working.|에어컨이 안 돼요.|turn on the air conditioner 에어컨을 켜다|숙소
+elevator|명|엘리베이터|Take the elevator to the fifth floor.|엘리베이터를 타고 5층으로 가세요.|take the elevator 엘리베이터를 타다|숙소
+laundry|명|빨래, 세탁|Is there a laundry service here?|여기 세탁 서비스가 있나요?|do the laundry 빨래하다|숙소
+luggage storage|명|짐 보관(소)|Where is the luggage storage?|짐 보관소가 어디인가요?|a luggage storage service 짐 보관 서비스|숙소
+deposit|명|보증금|You will get the deposit back tomorrow.|보증금은 내일 돌려받으실 거예요.|pay a deposit 보증금을 내다|숙소
+menu|명|메뉴판|Could we see the menu, please?|메뉴판을 볼 수 있을까요?|a menu in English 영어 메뉴판|식당
+appetizer|명|전채 요리|We shared an appetizer.|우리는 전채 요리를 나누어 먹었다.|order an appetizer 전채 요리를 주문하다|식당
+main course|명|주요리|I'll have the fish for my main course.|주요리는 생선으로 할게요.|choose a main course 주요리를 고르다|식당
+dessert|명|후식|Would you like some dessert?|후식 드시겠어요?|have dessert 후식을 먹다|식당
+beverage|명|음료|Beverages are served for free.|음료는 무료로 제공됩니다.|a cold beverage 찬 음료|식당
+bill|명|계산서|Can we have the bill, please?|계산서 주시겠어요?|pay the bill 계산하다|식당
+order|동|주문하다|Are you ready to order?|주문하시겠어요?|order food 음식을 주문하다|식당
+recommend|동|추천하다|What do you recommend?|무엇을 추천하시나요?|recommend a dish 요리를 추천하다|식당
+allergic|형|알레르기가 있는|I'm allergic to peanuts.|저는 땅콩 알레르기가 있어요.|be allergic to ~에 알레르기가 있다|식당
+spicy|형|매운|Is this dish very spicy?|이 요리는 많이 맵나요?|spicy food 매운 음식|식당
+vegetarian|형|채식의|Do you have any vegetarian dishes?|채식 요리가 있나요?|a vegetarian menu 채식 메뉴|식당
+takeout|명|포장 음식|We got takeout for dinner.|우리는 저녁으로 포장 음식을 샀다.|order takeout 포장 음식을 주문하다|식당
+reserve|동|예약하다|I'd like to reserve a table for two.|두 명 자리를 예약하고 싶어요.|reserve a table 자리를 예약하다|식당
+subway|명|지하철|Where is the nearest subway station?|가장 가까운 지하철역이 어디인가요?|take the subway 지하철을 타다|교통
+platform|명|승강장|The train leaves from platform two.|기차는 2번 승강장에서 출발합니다.|platform number 승강장 번호|교통
+ticket|명|표|I'd like two tickets to Boston.|보스턴행 표 두 장 주세요.|buy a ticket 표를 사다|교통
+round-trip|형|왕복의|How much is a round-trip ticket?|왕복표는 얼마인가요?|a round-trip ticket 왕복표|교통
+one-way|형|편도의|I only need a one-way ticket.|저는 편도표만 필요해요.|a one-way ticket 편도표|교통
+fare|명|요금|The bus fare is three dollars.|버스 요금은 3달러입니다.|taxi fare 택시 요금|교통
+schedule|명|시간표, 일정|Do you have a bus schedule?|버스 시간표 있나요?|a train schedule 기차 시간표|교통
+bus stop|명|버스 정류장|The bus stop is across the street.|버스 정류장은 길 건너편에 있어요.|wait at the bus stop 정류장에서 기다리다|교통
+get off|동|(버스·기차에서) 내리다|Where should I get off for the museum?|박물관에 가려면 어디에서 내려야 하나요?|get off the bus 버스에서 내리다|교통
+rent|동|빌리다|We want to rent a car for three days.|차를 사흘 동안 빌리고 싶어요.|rent a car 차를 빌리다|교통
+traffic|명|교통(량)|The traffic is heavy this morning.|오늘 아침에는 차가 많이 막힌다.|heavy traffic 교통 체증|교통
+crosswalk|명|횡단보도|Turn left after the crosswalk.|횡단보도를 지나서 왼쪽으로 도세요.|use the crosswalk 횡단보도로 건너다|길
+corner|명|모퉁이|The bank is on the corner.|은행은 모퉁이에 있어요.|around the corner 모퉁이를 돌면 바로|길
+straight|부|곧장, 똑바로|Go straight for two blocks.|두 블록 곧장 가세요.|go straight 곧장 가다|길
+block|명|(도로로 나뉜) 구역, 블록|It's three blocks from here.|여기서 세 블록 떨어져 있어요.|walk two blocks 두 블록을 걷다|길
+nearby|부|근처에|Is there a pharmacy nearby?|근처에 약국이 있나요?|live nearby 근처에 살다|길
+entrance|명|입구|The entrance is on the left.|입구는 왼쪽에 있습니다.|main entrance 정문|길
+exit|명|출구|Which exit should I take?|몇 번 출구로 나가야 하나요?|an emergency exit 비상구|길
+map|명|지도|Can you show me on the map?|지도에서 보여 주시겠어요?|a subway map 지하철 노선도|길
+lost|형|길을 잃은, 잃어버린|Excuse me, I think I'm lost.|실례합니다, 길을 잃은 것 같아요.|get lost 길을 잃다|길
+landmark|명|유명한 건물, 눈에 띄는 표지|This tower is a famous landmark.|이 탑은 유명한 명소이다.|a famous landmark 유명한 명소|관광
+sightseeing|명|관광|We went sightseeing in the old town.|우리는 구시가지로 관광을 갔다.|go sightseeing 관광하러 가다|관광
+admission|명|입장(료)|Admission is free on Sundays.|일요일에는 입장료가 없습니다.|admission fee 입장료|관광
+museum|명|박물관, 미술관|The museum closes at six.|박물관은 6시에 닫습니다.|visit a museum 박물관을 방문하다|관광
+souvenir|명|기념품|I bought some souvenirs for my family.|가족에게 줄 기념품을 샀다.|a souvenir shop 기념품 가게|관광
+guided tour|명|안내원이 있는 관광|When does the guided tour start?|안내 관광은 언제 시작하나요?|join a guided tour 안내 관광에 참여하다|관광
+brochure|명|안내 책자|Do you have a brochure in Korean?|한국어 안내 책자 있나요?|a travel brochure 여행 안내 책자|관광
+line|명|줄|Are you in line?|줄 서 계신 건가요?|wait in line 줄을 서서 기다리다|관광
+fitting room|명|탈의실|Where is the fitting room?|탈의실이 어디인가요?|use the fitting room 탈의실을 쓰다|쇼핑
+try on|동|입어 보다, 신어 보다|Can I try on this jacket?|이 재킷 입어 봐도 되나요?|try on shoes 신발을 신어 보다|쇼핑
+size|명|크기, 치수|Do you have this in a smaller size?|이거 더 작은 치수 있나요?|a large size 큰 치수|쇼핑
+discount|명|할인|Is there a student discount?|학생 할인이 있나요?|get a discount 할인을 받다|쇼핑
+tax refund|명|세금 환급|How can I get a tax refund?|세금 환급은 어떻게 받나요?|a tax refund form 세금 환급 서류|쇼핑
+refund|명|환불|I'd like a refund for this.|이것을 환불받고 싶어요.|ask for a refund 환불을 요청하다|쇼핑
+pharmacy|명|약국|The pharmacy is next to the bank.|약국은 은행 옆에 있어요.|go to the pharmacy 약국에 가다|긴급
+medicine|명|약|Do you have any medicine for a cold?|감기약 있나요?|take medicine 약을 먹다|긴급
+headache|명|두통|I have a bad headache.|머리가 많이 아파요.|have a headache 머리가 아프다|긴급
+emergency|명|응급 상황|Call this number in an emergency.|응급 상황에는 이 번호로 전화하세요.|an emergency room 응급실|긴급
+police station|명|경찰서|Could you take me to the police station?|경찰서에 데려다주시겠어요?|go to the police station 경찰서에 가다|긴급
+embassy|명|대사관|I need to contact the Korean embassy.|한국 대사관에 연락해야 해요.|the Korean embassy 한국 대사관|긴급
+steal|동|훔치다|Someone stole my wallet.|누가 제 지갑을 훔쳐 갔어요.|steal money 돈을 훔치다|긴급
+insurance|명|보험|Do you have travel insurance?|여행자 보험이 있으신가요?|travel insurance 여행자 보험|긴급
+How much is it?|표현|얼마예요?|How much is it with tax?|세금 포함해서 얼마예요?||바로 쓰는 말
+Could you help me?|표현|도와주시겠어요?|Could you help me with my bag?|제 가방 좀 도와주시겠어요?||바로 쓰는 말
+I'd like ...|표현|~로 주세요, ~을 원해요|I'd like a coffee, please.|커피 한 잔 주세요.|I'd like to do ~하고 싶어요|바로 쓰는 말
+Could you say that again?|표현|다시 말씀해 주시겠어요?|Sorry, could you say that again?|죄송하지만 다시 말씀해 주시겠어요?||바로 쓰는 말
+How do I get to ...?|표현|~에 어떻게 가나요?|How do I get to the airport?|공항에 어떻게 가나요?||바로 쓰는 말
+Where is the restroom?|표현|화장실이 어디예요?|Excuse me, where is the restroom?|실례합니다, 화장실이 어디예요?||바로 쓰는 말
+For here or to go?|표현|드시고 가세요, 가져가세요?|Is that for here or to go?|드시고 가시나요, 포장이신가요?||바로 쓰는 말
+I'm just looking.|표현|그냥 구경하는 중이에요.|No, thank you. I'm just looking.|괜찮아요. 그냥 구경하는 중이에요.||바로 쓰는 말

@@ -1,0 +1,40 @@
+ㄱ|g, k|カ・ガ行|가방|bag|包|かばん|c
+ㄴ|n|ナ行|나무|tree|树|木|c
+ㄷ|d, t|タ・ダ行|다리|leg, bridge|腿，桥|脚、橋|c
+ㄹ|r, l|ラ行|라면|instant noodles|方便面|ラーメン|c
+ㅁ|m|マ行|물|water|水|水|c
+ㅂ|b, p|パ・バ行|밥|cooked rice, meal|米饭，饭|ご飯|c
+ㅅ|s, sh|サ行|사람|person|人|人|c
+ㅇ|silent, -ng at the end|最初は無音、最後は「ン」|아이|child|孩子|子ども|c
+ㅈ|j|チャ・ジャ行|지도|map|地图|地図|c
+ㅊ|ch|強いチャ行|친구|friend|朋友|友だち|a
+ㅋ|k with a puff of air|強いカ行|커피|coffee|咖啡|コーヒー|a
+ㅌ|t with a puff of air|強いタ行|택시|taxi|出租车|タクシー|a
+ㅍ|p with a puff of air|強いパ行|표|ticket|票|切符|a
+ㅎ|h|ハ行|한국|Korea|韩国|韓国|c
+ㄲ|kk (tense)|詰まった「ッカ」|꽃|flower|花|花|t
+ㄸ|tt (tense)|詰まった「ッタ」|딸기|strawberry|草莓|いちご|t
+ㅃ|pp (tense)|詰まった「ッパ」|빵|bread|面包|パン|t
+ㅆ|ss (tense)|詰まった「ッサ」|쌀|uncooked rice|大米|米|t
+ㅉ|jj (tense)|詰まった「ッチャ」|찌개|stew|炖汤|チゲ|t
+ㅏ|a, as in father|ア|아침|morning|早晨|朝|v
+ㅑ|ya|ヤ|야구|baseball|棒球|野球|v
+ㅓ|eo, as in son|口を開けた「オ」|어머니|mother|妈妈|お母さん|v
+ㅕ|yeo|口を開けた「ヨ」|여름|summer|夏天|夏|v
+ㅗ|o, with round lips|口を丸めた「オ」|오늘|today|今天|今日|v
+ㅛ|yo|口を丸めた「ヨ」|요리|cooking|料理|料理|v
+ㅜ|u, as in moon|口を丸めた「ウ」|우유|milk|牛奶|牛乳|v
+ㅠ|yu|ユ|유리|glass|玻璃|ガラス|v
+ㅡ|eu, lips spread|口を横に引いた「ウ」|은행|bank|银行|銀行|v
+ㅣ|i, as in see|イ|이름|name|名字|名前|v
+ㅐ|ae, as in bed|エ（ae）|개|dog|狗|犬|w
+ㅒ|yae|イェ（yae）|얘기|story, talk|话，故事|話|w
+ㅔ|e, as in bed|エ（e）|세수|washing one's face|洗脸|洗顔|w
+ㅖ|ye|イェ（ye）|예약|reservation|预约|予約|w
+ㅘ|wa|ワ|과일|fruit|水果|果物|w
+ㅙ|wae|ウェ（wae）|왜|why|为什么|なぜ|w
+ㅚ|oe, sounds like we|ウェ（oe）|회사|company|公司|会社|w
+ㅝ|wo|ウォ|원|won (currency)|韩元|ウォン|w
+ㅞ|we|ウェ（we）|웨이터|waiter|服务员|ウェイター|w
+ㅟ|wi|ウィ|위|above|上面|上|w
+ㅢ|ui|ウイ（ui）|의사|doctor|医生|医者|w

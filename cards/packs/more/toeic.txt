@@ -1,0 +1,100 @@
+confirm|She confirmed the date by phone.|그녀는 전화로 날짜를 확정했다.|We are confirming the number of guests.|우리는 손님 수를 확인하고 있다.|예약이나 일정이 맞는지 확실히 할 때. 메일과 전화에서 흔히 쓴다.|비슷 verify / 반대 cancel|confirm 뒤에는 바로 목적어나 that절이 온다.|✅
+submit|He submitted his application online.|그는 온라인으로 지원서를 제출했다.|Submit the form to Ms. Lee.|양식을 이 씨에게 제출하세요.|서류나 과제를 공식적으로 낼 때 쓰는 격식 있는 말.|비슷 hand in|누구에게 내는지는 to로 쓴다. submit A to B|📤
+attend|I can't attend tomorrow's meeting.|저는 내일 회의에 참석할 수 없습니다.|She is attending a trade fair in Osaka.|그녀는 오사카에서 열리는 박람회에 참석하고 있다.|회의, 행사, 수업에 갈 때 쓰는 격식 있는 말.|비슷 go to / 반대 miss|attend 뒤에는 to를 쓰지 않는다. attend a meeting|🪑
+provide|The hotel provided us with a map.|호텔은 우리에게 지도를 제공했다.|Lunch will be provided at noon.|점심은 정오에 제공될 것입니다.|회사나 기관이 서비스나 물건을 줄 때.|비슷 supply|provide A with B, provide B for A 둘 다 시험에 나온다.|🎁
+require|This machine requires regular cleaning.|이 기계는 정기적인 청소가 필요하다.|All visitors were required to sign in.|모든 방문객은 서명을 해야 했다.|규칙이나 자격 조건을 말할 때 쓰는 격식 있는 말.|비슷 need|수동태 be required to가 특히 자주 나온다.|❗
+offer|They offered me the job yesterday.|그들은 어제 나에게 그 일자리를 제안했다.|We are offering free samples this week.|저희는 이번 주에 무료 샘플을 드리고 있습니다.|할인, 일자리, 서비스를 줄 뜻이 있다고 말할 때.|비슷 provide / 반대 refuse|offer는 명사로도 쓴다. a job offer 일자리 제안|🤝
+review|Please review the report before Monday.|월요일 전에 보고서를 검토해 주세요.|The committee is reviewing all applications.|위원회는 모든 지원서를 검토하고 있다.|계약서, 보고서, 지원서를 꼼꼼히 볼 때.|비슷 examine|명사 review는 검토와 후기 두 뜻이 있다.|🔍
+schedule|The interview has been scheduled for Friday.|면접은 금요일로 잡혔다.|Can we schedule a call this week?|이번 주에 통화 일정을 잡을 수 있을까요?|회의, 면접, 공사 날짜를 정할 때.|비슷 arrange|on schedule은 예정대로, behind schedule은 예정보다 늦게.|📅
+receive|I received your e-mail this morning.|오늘 아침에 이메일을 받았습니다.|Members receive a monthly newsletter.|회원은 매달 소식지를 받는다.|메일, 물건, 상을 받을 때 쓰며 get보다 격식 있다.|비슷 get / 반대 send|철자 순서는 c 다음에 ei이다.|📩
+apply|Apply for the position by June 5.|6월 5일까지 그 자리에 지원하세요.|This discount applies to all items.|이 할인은 모든 상품에 적용됩니다.|일자리에 지원할 때, 규칙이나 할인이 적용될 때.||apply for는 지원하다, apply to는 적용되다.|📝
+announce|She will announce the winner tonight.|그녀가 오늘 밤 수상자를 발표할 것이다.|It was announced that the store would close.|그 가게가 문을 닫는다고 발표되었다.|회사나 방송이 소식을 공식적으로 알릴 때.|비슷 declare|사람에게 알릴 때는 announce to 사람으로 쓴다.|📢
+increase|The company increased its budget.|그 회사는 예산을 늘렸다.|Demand is increasing rapidly.|수요가 빠르게 늘고 있다.|매출, 가격, 수요처럼 숫자가 커질 때.|비슷 raise / 반대 decrease|동사는 뒤를, 명사는 앞을 세게 읽는다.|📈
+reduce|The new system reduced waiting time.|새 시스템은 대기 시간을 줄였다.|They are reducing the number of staff.|그들은 직원 수를 줄이고 있다.|비용, 시간, 양을 줄일 때.|비슷 cut, lower / 반대 increase|얼마만큼 줄였는지는 by로 쓴다. reduce by 10%|📉
+replace|He replaced Ms. Park as manager.|그는 박 씨의 뒤를 이어 관리자가 되었다.|The old chairs have been replaced.|낡은 의자들이 교체되었다.|고장 난 물건을 바꾸거나 사람의 자리를 이을 때.|비슷 substitute|replace A with B에서 새것은 B이다.|🔄
+contact|He contacted the bank immediately.|그는 바로 은행에 연락했다.|You can contact me at this number.|이 번호로 저에게 연락하시면 됩니다.|안내문 끝에 문의처를 알릴 때 거의 빠지지 않는다.|비슷 get in touch with|contact 뒤에 to나 with를 쓰지 않는다.|☎️
+include|The tour included a boat ride.|그 관광에는 배 타기가 포함되어 있었다.|Please include your phone number.|전화번호를 함께 적어 주세요.|가격이나 목록에 무엇이 들어 있는지 말할 때.|비슷 contain / 반대 exclude|including은 '~을 포함하여'라는 전치사로 자주 나온다.|➕
+complete|The project was completed on time.|그 사업은 제때 완료되었다.|She has completed the training course.|그녀는 교육 과정을 마쳤다.|일을 끝까지 마치거나 양식을 다 채울 때.|비슷 finish|형용사로는 '완전한'이라는 뜻이다.|☑️
+hire|We are hiring part-time staff.|저희는 시간제 직원을 뽑고 있습니다.|She was hired as a designer.|그녀는 디자이너로 고용되었다.|직원을 뽑을 때. 구인 글과 기사에서 쓴다.|비슷 employ / 반대 fire|영국에서는 차나 물건을 빌린다는 뜻도 있다.|🧑‍💼
+purchase|She purchased a new laptop.|그녀는 새 노트북을 구매했다.|Thank you for purchasing our product.|저희 제품을 구매해 주셔서 감사합니다.|영수증, 약관, 안내문에서 쓰는 격식 있는 말. 일상에서는 buy를 쓴다.|비슷 buy / 반대 sell|동사와 명사 모양이 같다. make a purchase 구매하다|🛒
+deliver|The package was delivered to the wrong address.|그 소포는 다른 주소로 배달되었다.|He delivered a speech at the ceremony.|그는 기념식에서 연설을 했다.|물건을 가져다줄 때. 연설이나 발표에도 쓴다.|비슷 bring|deliver a speech는 Part 7에 자주 나온다.|🚚
+postpone|They postponed the launch until May.|그들은 출시를 5월로 미루었다.|Should we postpone the meeting?|회의를 미루어야 할까요?|날짜를 뒤로 옮길 때 쓰는 격식 있는 말.|비슷 put off, delay|뒤에 동사가 오면 ing를 쓴다. postpone doing|⏭️
+cancel|The flight was canceled due to snow.|눈 때문에 비행기가 취소되었다.|You may cancel at any time.|언제든지 취소하실 수 있습니다.|예약, 주문, 약속을 없던 일로 할 때.|비슷 call off|미국은 canceled, 영국은 cancelled로 쓴다.|❌
+reserve|These seats are reserved for guests.|이 자리는 손님용으로 예약되어 있습니다.|We reserve the right to change the price.|저희는 가격을 바꿀 권리를 가집니다.|좌석, 방, 회의실을 미리 잡을 때.|비슷 book|reserve the right to는 약관에 나오는 표현이다.|🔖
+notify|Employees were notified of the new policy.|직원들은 새 정책을 통지받았다.|We will notify you when your order arrives.|주문하신 물건이 도착하면 알려 드리겠습니다.|공지나 안내문에서 변경 사항을 공식적으로 알릴 때.|비슷 inform|notify 뒤에는 사람이 바로 온다.|🔔
+inform|She informed us that the train was late.|그녀는 기차가 늦는다고 우리에게 알려 주었다.|Please keep me informed.|계속 상황을 알려 주세요.|메일에서 소식을 전할 때 쓰는 격식 있는 말.|비슷 notify, tell|inform 뒤에는 알리는 내용이 아니라 사람이 먼저 온다.|ℹ️
+approve|The manager has approved your vacation request.|관리자가 휴가 신청을 승인했습니다.|The plan must be approved by the director.|그 계획은 이사의 승인을 받아야 한다.|예산, 휴가, 계획을 윗사람이 허락할 때.|비슷 authorize / 반대 reject|approve of는 '좋게 생각하다'라는 뜻이다.|👍
+sign|Both companies signed the agreement.|두 회사는 협정에 서명했다.|He is signing the delivery form.|그는 배송 서류에 서명하고 있다.|계약서나 서류에 이름을 적을 때.||sign up for는 '~에 신청하다'라는 뜻이다.|✍️
+renew|She renewed her passport last month.|그녀는 지난달에 여권을 갱신했다.|The contract will be renewed automatically.|계약은 자동으로 갱신될 것입니다.|계약, 구독, 면허의 기간을 다시 이어 갈 때.|비슷 extend / 반대 cancel|re(다시)와 new(새)가 합쳐진 말이다.|♻️
+expire|This coupon expired last week.|이 쿠폰은 지난주에 만료되었다.|Your membership will expire soon.|회원권이 곧 만료됩니다.|쿠폰, 계약, 여권의 기한이 끝날 때.|비슷 run out|수동태로 쓰지 않는다. is expired보다 has expired.|⌛
+extend|We have extended the deadline to Friday.|저희는 마감일을 금요일로 연장했습니다.|The sale is being extended by a week.|할인 행사가 일주일 연장되고 있다.|기한, 영업시간, 도로를 늘릴 때.|비슷 prolong / 반대 shorten|extend an invitation은 '초대하다'라는 격식 있는 말이다.|↔️
+enclose|Please enclose a check with the form.|양식과 함께 수표를 동봉해 주세요.|A brochure is enclosed.|안내 책자가 동봉되어 있습니다.|우편물 봉투 안에 무언가를 함께 넣을 때.|비슷 include|이메일 파일에는 attach, 우편에는 enclose를 쓴다.|✉️
+attach|Please find the attached document.|첨부한 문서를 확인해 주세요.|She attached a photo to the form.|그녀는 양식에 사진을 붙였다.|이메일에 파일을 붙일 때 거의 매번 쓴다.|비슷 enclose / 반대 detach|무엇에 붙이는지는 to로 쓴다.|📎
+ship|Your package was shipped this morning.|소포가 오늘 아침 발송되었습니다.|We ship products all over the world.|저희는 전 세계로 제품을 발송합니다.|물건을 보낼 때. 배로 보내지 않아도 쓴다.|비슷 send|명사 shipping은 배송, shipping fee는 배송비.|📦
+order|I ordered two desks online.|온라인으로 책상 두 개를 주문했다.|Are you ready to order?|주문하시겠어요?|물건이나 음식을 주문할 때.||in order to는 '~하기 위해'라는 다른 표현이다.|🧾
+refund|Your deposit will be refunded.|보증금은 환불될 것입니다.|They refused to refund my ticket.|그들은 표값을 환불해 주지 않으려 했다.|산 물건을 돌려주거나 예약을 취소했을 때.|비슷 reimburse|직원이 쓴 돈을 회사가 주는 것은 reimburse이다.|💸
+exchange|We exchanged business cards.|우리는 명함을 주고받았다.|Items can be exchanged within 30 days.|상품은 30일 안에 교환할 수 있습니다.|물건을 바꾸거나 정보, 명함을 주고받을 때.|비슷 swap|in exchange for는 '~의 대가로'라는 뜻이다.|🔁
+repair|The copier is being repaired now.|복사기는 지금 수리 중이다.|It will cost $50 to repair the phone.|그 전화기를 고치는 데 50달러가 들 것이다.|기계, 건물, 도로를 고칠 때.|비슷 fix / 반대 break|under repair는 '수리 중'이라는 뜻이다.|🔧
+install|He is installing a new air conditioner.|그는 새 에어컨을 설치하고 있다.|The app is easy to install.|그 앱은 설치하기 쉽다.|기계나 프로그램을 쓸 수 있게 넣을 때.|비슷 set up / 반대 remove|명사 installment는 '할부금'이라 뜻이 다르다.|⚙️
+inspect|The building was inspected last week.|그 건물은 지난주에 점검을 받았다.|An official is inspecting the kitchen.|담당 공무원이 주방을 점검하고 있다.|안전이나 품질에 문제가 없는지 자세히 볼 때.|비슷 examine, check|안쪽을 본다는 말에서 왔다. in(안)과 spect(보다)|🔎
+renovate|They are renovating the lobby.|그들은 로비를 새로 단장하고 있다.|The renovated store will open on Monday.|새로 단장한 가게는 월요일에 문을 연다.|건물이나 방을 고쳐 새롭게 할 때.|비슷 remodel|기계를 고칠 때는 repair를 쓴다.|🏗️
+relocate|The company relocated its headquarters.|그 회사는 본사를 옮겼다.|She is willing to relocate for work.|그녀는 일 때문에 이사할 생각이 있다.|사무실이나 직원이 다른 지역으로 옮길 때.|비슷 move|re(다시)와 locate(자리 잡다)가 합쳐진 말이다.|🚛
+expand|The store expanded its product line.|그 가게는 제품 종류를 늘렸다.|Our business is expanding quickly.|우리 사업은 빠르게 커지고 있다.|사업, 시장, 건물이 커질 때.|비슷 grow / 반대 reduce|기간을 늘릴 때는 extend, 규모를 키울 때는 expand.|🌐
+upgrade|Can I upgrade my room?|방 등급을 올릴 수 있을까요?|The software has been upgraded.|그 소프트웨어는 업그레이드되었다.|좌석, 방, 프로그램을 더 좋은 것으로 바꿀 때.|비슷 improve / 반대 downgrade|명사는 앞을 세게 읽는다.|⬆️
+improve|Her English has improved a lot.|그녀의 영어는 많이 늘었다.|We are always trying to improve our products.|저희는 늘 제품을 개선하려고 노력합니다.|품질, 실력, 상황이 나아질 때.|비슷 enhance / 반대 worsen||🌱
+develop|They developed a new vaccine.|그들은 새 백신을 개발했다.|He is developing a training program.|그는 교육 프로그램을 개발하고 있다.|제품, 계획, 기술을 만들어 갈 때.|비슷 create|develop into는 '~로 발전하다'라는 뜻이다.|🧪
+launch|The company launched a new website.|그 회사는 새 웹사이트를 열었다.|A new model is being launched today.|오늘 새 모델이 출시된다.|신제품, 광고, 사업을 시작할 때.|비슷 introduce|lunch(점심)와 철자가 비슷하니 조심한다.|🚀
+promote|They are promoting a new drink.|그들은 새 음료를 홍보하고 있다.|He hopes to be promoted next year.|그는 내년에 승진하기를 바란다.|승진 소식이나 상품 홍보에서.|비슷 advertise / 반대 demote|사람이면 승진, 물건이면 홍보로 읽는다.|🏅
+advertise|The event was advertised on the radio.|그 행사는 라디오로 광고되었다.|We advertise in local newspapers.|저희는 지역 신문에 광고를 냅니다.|상품, 행사, 일자리를 널리 알릴 때.|비슷 promote|줄여서 광고를 ad라고 한다.|📺
+recommend|The hotel was recommended by a friend.|그 호텔은 친구가 추천했다.|He recommended that she take the train.|그는 그녀에게 기차를 타라고 권했다.|좋은 것을 권할 때. 후기와 안내에서 자주 쓴다.|비슷 suggest|recommend that 뒤에는 동사원형을 쓴다. she take|⭐
+suggest|I suggest that we start early.|일찍 시작할 것을 제안합니다.|The data suggests a rise in demand.|그 자료는 수요 증가를 보여 준다.|의견을 조심스럽게 낼 때. 자료가 무엇을 보여 줄 때도 쓴다.|비슷 propose, recommend|suggest to do는 틀리고 suggest doing이 맞다.|💡
+consider|Have you considered working abroad?|해외에서 일하는 것을 고려해 보셨나요?|Your request will be considered carefully.|요청하신 내용은 신중히 고려하겠습니다.|결정하기 전에 잘 생각할 때.|비슷 think about|consider 뒤의 동사는 ing를 쓴다.|🤔
+discuss|We discussed the problem for an hour.|우리는 그 문제를 한 시간 동안 논의했다.|They are discussing a new contract.|그들은 새 계약을 논의하고 있다.|회의에서 의견을 나눌 때.|비슷 talk about|discuss about은 틀린 표현이다.|💬
+participate|Ten companies will participate in the fair.|열 개 회사가 박람회에 참가할 것이다.|She has participated in many projects.|그녀는 많은 프로젝트에 참여해 왔다.|행사, 설문, 교육에 직접 함께할 때.|비슷 take part in|항상 in과 함께 쓴다. attend는 in이 없다.|🙋
+register|He registered his new car.|그는 새 차를 등록했다.|Registering online takes five minutes.|온라인 등록은 5분이 걸립니다.|행사나 수업에 이름을 올리거나 공식 기록에 올릴 때.|비슷 sign up, enroll|명사로는 계산대라는 뜻도 있다. cash register|🗒️
+enroll|More than 50 students have enrolled.|50명이 넘는 학생이 등록했다.|You can enroll at any time.|언제든지 등록할 수 있습니다.|수업, 프로그램, 보험에 들 때.|비슷 register|전치사는 in을 쓴다. enroll in a course|🎓
+arrange|She arranged the chairs in rows.|그녀는 의자를 줄지어 놓았다.|A taxi has been arranged for you.|택시를 준비해 두었습니다.|회의나 교통편을 준비할 때, 물건을 가지런히 놓을 때.|비슷 organize|Part 1 사진 문제에서는 '가지런히 놓다'로 나온다.|🗂️
+organize|The files are organized by date.|파일은 날짜별로 정리되어 있다.|They are organizing a charity event.|그들은 자선 행사를 준비하고 있다.|행사를 준비하거나 자료를 정리할 때.|비슷 arrange||📚
+prepare|She prepared a report for the meeting.|그녀는 회의를 위해 보고서를 준비했다.|The chef is preparing lunch.|요리사가 점심을 준비하고 있다.|발표, 음식, 서류를 준비할 때.|비슷 get ready|be prepared to는 '~할 준비가 되어 있다'.|🧑‍🍳
+conduct|Interviews were conducted by phone.|면접은 전화로 진행되었다.|Ms. Han is conducting a tour of the factory.|한 씨가 공장 견학을 이끌고 있다.|조사, 면접, 실험을 할 때 쓰는 격식 있는 말.|비슷 carry out|conduct a survey, an interview를 통째로 외운다.|📋
+handle|She handled the situation well.|그녀는 그 상황을 잘 처리했다.|Please handle this box with care.|이 상자를 조심해서 다뤄 주세요.|일이나 불만을 맡아 처리할 때, 물건을 만질 때.|비슷 deal with|명사로는 손잡이라는 뜻이다.|🫴
+resolve|We are working to resolve the issue.|저희는 그 문제를 해결하려고 노력하고 있습니다.|The dispute has been resolved.|그 분쟁은 해결되었다.|고객 불만이나 기술 문제를 풀 때 쓰는 격식 있는 말.|비슷 solve, settle|solve는 문제와 수수께끼, resolve는 갈등과 불만에 쓴다.|🧩
+respond|She responded to my e-mail right away.|그녀는 내 이메일에 바로 답했다.|Few customers responded to the survey.|설문에 응답한 고객은 거의 없었다.|메일, 질문, 요청에 답할 때.|비슷 reply, answer|answer는 to 없이, respond는 to와 함께 쓴다.|↩️
+request|He requested a window seat.|그는 창가 자리를 요청했다.|Guests are requested to turn off their phones.|손님께서는 전화기를 꺼 주시기 바랍니다.|정중하게 부탁할 때 쓰며 ask보다 격식 있다.|비슷 ask for|be requested to는 안내문에 자주 나온다.|🙏
+inquire|She inquired about the price.|그녀는 가격을 문의했다.|Several people have inquired about the apartment.|여러 사람이 그 아파트에 대해 문의했다.|메일이나 전화로 정보를 물을 때 쓰는 격식 있는 말.|비슷 ask|영국에서는 enquire로도 쓴다.|❓
+assist|A guide will assist you during the tour.|관광하는 동안 안내원이 도와드릴 것입니다.|He assisted the manager with the event.|그는 관리자의 행사 일을 도왔다.|직원이 고객이나 동료를 도울 때 쓰는 격식 있는 말.|비슷 help|help보다 딱딱한 말이라 안내문에 어울린다.|🤲
+serve|He served as chairman for ten years.|그는 10년 동안 의장으로 일했다.|The waiter is serving drinks.|종업원이 음료를 나르고 있다.|음식을 내거나 어떤 직책을 맡을 때.||serve as는 '~로 일하다'라는 뜻이다.|🍽️
+ensure|This system ensures customer privacy.|이 시스템은 고객의 사생활을 지켜 준다.|We checked twice to ensure accuracy.|우리는 정확한지 확실히 하려고 두 번 확인했다.|안전, 품질, 정확함을 확실하게 할 때.|비슷 make sure|assure는 사람을 안심시키다, insure는 보험에 들다.|🛡️
+guarantee|The price is guaranteed for one year.|가격은 1년 동안 보장됩니다.|We cannot guarantee a refund.|환불을 보장할 수 없습니다.|품질, 배송, 가격을 약속할 때.|비슷 warrant|명사로는 보증, 보증서라는 뜻이다.|💯
+accept|She accepted the job offer.|그녀는 일자리 제안을 받아들였다.|Applications are being accepted until Friday.|지원서는 금요일까지 받습니다.|제안, 지원서, 카드를 받을 때.|비슷 take / 반대 decline, reject|except(~을 제외하고)와 헷갈리지 않는다.|🆗
+decline|Sales have declined since March.|3월부터 매출이 줄었다.|She declined to comment.|그녀는 말하기를 거절했다.|초대나 제안을 정중히 거절할 때, 숫자가 줄 때.|비슷 refuse, decrease / 반대 accept|사람이 주어면 거절, 숫자가 주어면 감소.|🙅
+reject|My application was rejected.|내 신청은 거부되었다.|He rejected the idea immediately.|그는 그 생각을 바로 거부했다.|제안이나 신청을 받아들이지 않을 때. decline보다 강하다.|비슷 turn down / 반대 accept||🚫
+permit|Pets are not permitted in the hotel.|호텔에는 반려동물이 들어올 수 없습니다.|The guard permitted us to enter.|경비원은 우리가 들어가는 것을 허락했다.|규칙이나 안내문에서 무엇이 되는지 말할 때.|비슷 allow / 반대 prohibit|명사 permit은 허가증이다. a parking permit|🅿️
+prohibit|The law prohibits smoking indoors.|법은 실내 흡연을 금지한다.|Visitors are prohibited from taking photos.|방문객은 사진을 찍을 수 없습니다.|법이나 규칙으로 막을 때 쓰는 격식 있는 말.|비슷 ban / 반대 permit|prohibit A from doing 형태로 쓴다.|⛔
+obtain|He obtained a visa last week.|그는 지난주에 비자를 받았다.|Tickets can be obtained at the front desk.|표는 안내 데스크에서 받을 수 있습니다.|허가, 정보, 자격을 얻을 때 쓰는 격식 있는 말.|비슷 get, acquire||🎫
+acquire|She acquired new skills at work.|그녀는 일하면서 새 기술을 익혔다.|The museum recently acquired a painting.|그 미술관은 최근에 그림 한 점을 사들였다.|회사를 사거나 기술, 지식을 얻을 때.|비슷 obtain, buy|회사 기사에서는 대개 '인수하다'로 읽는다.|🏢
+merge|The bank merged with its rival.|그 은행은 경쟁사와 합병했다.|The two departments were merged.|두 부서는 하나로 합쳐졌다.|회사, 부서, 길이 하나로 합쳐질 때.|비슷 combine / 반대 split||🔀
+invest|She invested her savings in stocks.|그녀는 저축한 돈을 주식에 투자했다.|We are investing heavily in training.|우리는 교육에 크게 투자하고 있다.|돈이나 시간을 들여 이익을 바랄 때.||무엇에 투자하는지는 in으로 쓴다.|💹
+estimate|The repair is estimated to take two days.|수리는 이틀이 걸릴 것으로 추산된다.|Can you estimate the total cost?|전체 비용이 얼마쯤일지 알려 주시겠어요?|비용, 시간, 수를 어림잡을 때.|비슷 guess|명사 estimate는 견적서라는 뜻으로 자주 나온다.|🧮
+exceed|The cost must not exceed $500.|비용은 500달러를 넘으면 안 된다.|Our results have exceeded last year's.|우리 실적은 작년 실적을 넘어섰다.|한도, 기대, 목표를 넘을 때.|비슷 go beyond / 반대 fall short of|exceed expectations를 통째로 외운다.|🔝
+achieve|She achieved great success.|그녀는 큰 성공을 거두었다.|We are close to achieving our target.|우리는 목표 달성에 가까워졌다.|노력해서 목표나 성공을 이룰 때.|비슷 accomplish / 반대 fail||🏆
+generate|The project generated a lot of interest.|그 사업은 많은 관심을 불러일으켰다.|Solar panels are generating electricity.|태양 전지판이 전기를 만들고 있다.|수익, 전기, 관심을 만들어 낼 때.|비슷 produce|명사 generation은 '세대'라는 뜻이 더 흔하다.|⚡
+distribute|The products are distributed nationwide.|그 제품은 전국에 유통된다.|Volunteers are distributing water.|자원봉사자들이 물을 나누어 주고 있다.|여러 사람이나 가게에 나누어 보낼 때.|비슷 hand out / 반대 collect||📰
+supply|We were supplied with safety gear.|우리는 안전 장비를 받았다.|This company supplies parts to car makers.|이 회사는 자동차 회사에 부품을 공급한다.|필요한 물건을 계속 대 줄 때.|비슷 provide|명사 supplies는 비품이다. office supplies|🏭
+display|Prices are displayed on the screen.|가격은 화면에 나온다.|The shop displayed its new shoes.|그 가게는 새 신발을 진열했다.|상품이나 작품을 보이게 놓을 때.|비슷 exhibit, show|on display는 '진열된'이라는 뜻으로 Part 1에 나온다.|🖼️
+manage|She managed to finish on time.|그녀는 간신히 제때 끝냈다.|He has managed the store since 2015.|그는 2015년부터 그 가게를 관리해 왔다.|사람, 가게, 일을 맡아 이끌 때.|비슷 run|manage to do는 '어떻게든 해내다'라는 뜻이다.|📊
+supervise|The work was supervised by an engineer.|그 작업은 기술자의 감독을 받았다.|Mr. Oh is supervising the construction.|오 씨가 공사를 감독하고 있다.|직원이나 공사를 지켜보며 이끌 때.|비슷 oversee|super(위에서)와 vise(보다)가 합쳐진 말이다.|👷
+assign|The teacher assigned us homework.|선생님은 우리에게 숙제를 내 주었다.|Seats will be assigned at check-in.|자리는 체크인할 때 배정됩니다.|일, 자리, 과제를 정해 줄 때.|비슷 allocate||📌
+appoint|Ms. Cho was appointed as vice president.|조 씨는 부사장으로 임명되었다.|They will appoint a new manager soon.|그들은 곧 새 관리자를 임명할 것이다.|높은 자리에 사람을 정식으로 앉힐 때.|비슷 name / 반대 dismiss|명사 appointment는 '예약'이라는 뜻이 더 흔하다.|🎖️
+retire|My father retired at sixty.|아버지는 예순에 은퇴하셨다.|She is retiring at the end of the year.|그녀는 올해 말에 은퇴한다.|나이가 들어 일을 완전히 그만둘 때.||중간에 회사를 그만두는 것은 resign이다.|🏖️
+resign|He resigned to start his own business.|그는 자기 사업을 하려고 사임했다.|She is thinking of resigning.|그녀는 사임할까 생각하고 있다.|직책이나 회사를 스스로 그만둘 때 쓰는 격식 있는 말.|비슷 quit|re-sign(다시 서명하다)과는 다른 말이다.|🚪
+transfer|I'll transfer your call to Mr. Shin.|신 씨에게 전화를 돌려 드리겠습니다.|The money was transferred this morning.|돈은 오늘 아침에 송금되었다.|부서, 돈, 전화를 옮길 때.|비슷 move|r이 두 번 겹친다. transferred, transferring|🔃
+commute|She commutes two hours a day.|그녀는 하루에 두 시간 통근한다.|Commuting by bike is healthy.|자전거로 통근하는 것은 건강에 좋다.|집과 직장을 매일 오갈 때.||명사로도 쓴다. a long commute 긴 통근|🚆
+depart|The bus departed on time.|버스는 제시간에 출발했다.|All flights to Rome are departing late.|로마행 비행기는 모두 늦게 출발하고 있다.|공항과 역 안내에서 쓰는 격식 있는 말. 일상에서는 leave.|비슷 leave / 반대 arrive||🛫
+board|We boarded the ship at noon.|우리는 정오에 배에 탔다.|Passengers are boarding the bus.|승객들이 버스에 타고 있다.|비행기, 배, 기차, 버스에 탈 때.|비슷 get on / 반대 get off|명사로는 판자, 이사회라는 뜻이다.|🛂
+delay|Heavy traffic delayed the delivery.|교통 체증이 배송을 지연시켰다.|We apologize for the delay.|지연되어 죄송합니다.|교통편, 배송, 공사가 늦어질 때.|비슷 postpone|일정을 일부러 미루는 것은 postpone이다.|⏰
+accommodate|We can accommodate your request.|요청하신 것을 맞춰 드릴 수 있습니다.|The hotel accommodated all the guests.|그 호텔은 손님을 모두 받았다.|자리가 충분할 때, 부탁을 들어줄 때.|비슷 hold|c와 m이 둘 다 두 번씩 들어간다.|🏨
+reimburse|She was reimbursed for her taxi fare.|그녀는 택시비를 환급받았다.|Meals will not be reimbursed.|식사비는 환급되지 않습니다.|직원이 먼저 쓴 돈을 회사가 돌려줄 때.|비슷 pay back|가게가 물건값을 돌려주는 것은 refund이다.|💵
+anticipate|The work took longer than anticipated.|그 일은 예상보다 오래 걸렸다.|We are anticipating higher sales.|우리는 매출이 더 오를 것으로 예상하고 있다.|앞일을 내다보고 준비할 때 쓰는 격식 있는 말.|비슷 expect|than anticipated(예상보다)를 통째로 외운다.|🔮
+implement|They are implementing safety measures.|그들은 안전 대책을 시행하고 있다.|The changes will be implemented gradually.|변경 사항은 조금씩 시행될 것이다.|계획, 정책, 시스템을 실제로 시작할 때.|비슷 carry out||🛠️
+publish|She has published three books.|그녀는 책을 세 권 냈다.|The results were published online.|결과는 온라인에 실렸다.|책, 기사, 결과를 세상에 낼 때.|비슷 release|publisher는 출판사, publication은 출판물.|📖

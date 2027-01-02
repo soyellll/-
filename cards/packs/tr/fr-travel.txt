@@ -1,0 +1,100 @@
+bonjour|hello (daytime)|Hello, ma'am.|Hello, a table for two.|你好（白天）|您好，女士。|您好，两位。|こんにちは|こんにちは。（女性に）|こんにちは、2名です。
+bonsoir|good evening|Good evening, sir.|Good evening, I have a reservation.|晚上好|晚上好，先生。|晚上好，我有预订。|こんばんは|こんばんは。（男性に）|こんばんは、予約しています。
+au revoir|goodbye|Thank you, goodbye!|Goodbye and have a nice day.|再见|谢谢，再见！|再见，祝您今天愉快。|さようなら|ありがとう、さようなら！|さようなら、よい一日を。
+merci|thank you|Thank you very much.|No, thank you.|谢谢|非常感谢。|不用了，谢谢。|ありがとう|どうもありがとうございます。|いいえ、結構です。
+de rien|you're welcome|You're welcome, ma'am.|You're welcome, have a nice day!|不客气|不客气，女士。|不客气，祝您愉快！|どういたしまして|どういたしまして。（女性に）|どういたしまして、よい一日を！
+s'il vous plaît|please|A coffee, please.|The bill, please.|请，麻烦您|请给我一杯咖啡。|请买单。|お願いします|コーヒーをお願いします。|お会計をお願いします。
+excusez-moi|excuse me|Excuse me, where is the metro?|Excuse me, ma'am.|打扰一下|请问，地铁在哪里？|打扰一下，女士。|すみません|すみません、地下鉄はどこですか。|すみません。（女性に）
+pardon|sorry, excuse me|Excuse me, I'm getting off here.|Pardon?|对不起，借过|不好意思，我在这里下车。|您说什么？|すみません、失礼|すみません、ここで降ります。|何とおっしゃいましたか。
+oui|yes|Yes, of course.|Yes, that's right.|是|是的，当然。|是的，没错。|はい|はい、もちろん。|はい、そうです。
+non|no|No, thank you.|No, not yet.|不|不用了，谢谢。|不，还没有。|いいえ|いいえ、結構です。|いいえ、まだです。
+parler|to speak|Do you speak English?|I don't speak French.|说（话）|您会说英语吗？|我不会说法语。|話す|英語を話しますか。|フランス語は話せません。
+comprendre|to understand|I don't understand.|Do you understand?|明白，理解|我不明白。|您明白吗？|理解する|わかりません。|わかりますか。
+aéroport|airport|Where is the airport?|I'm going to the airport.|机场|机场在哪里？|我去机场。|空港|空港はどこですか。|空港へ行きます。
+avion|airplane|The plane is late.|My plane leaves at noon.|飞机|飞机晚点了。|我的飞机中午起飞。|飛行機|飛行機が遅れています。|私の飛行機は正午に出ます。
+passeport|passport|Here is my passport.|I lost my passport.|护照|这是我的护照。|我的护照丢了。|パスポート|これが私のパスポートです。|パスポートをなくしました。
+valise|suitcase|My suitcase is heavy.|Where are the suitcases?|行李箱|我的行李箱很重。|行李箱在哪里？|スーツケース|私のスーツケースは重いです。|スーツケースはどこですか。
+douane|customs|Customs is over there.|I'm going through customs.|海关|海关在那边。|我正在过海关。|税関|税関はあちらです。|税関を通ります。
+gare|train station|Is the train station far?|I'm looking for the train station.|火车站|火车站远吗？|我在找火车站。|（鉄道の）駅|駅は遠いですか。|駅を探しています。
+train|train|The train leaves at nine.|Is this the train to Lyon?|火车|火车九点出发。|这是去里昂的火车吗？|列車|列車は9時に出ます。|これはリヨン行きの列車ですか。
+métro|metro, subway|I take the metro.|Where is the metro?|地铁|我坐地铁。|地铁在哪里？|地下鉄|地下鉄に乗ります。|地下鉄はどこですか。
+bus|bus|The bus is coming.|Which bus goes to the museum?|公交车|公交车来了。|哪路公交车去博物馆？|バス|バスが来ます。|どのバスが美術館に行きますか。
+taxi|taxi|A taxi, please.|Taxis are expensive.|出租车|请帮我叫出租车。|出租车很贵。|タクシー|タクシーをお願いします。|タクシーは高いです。
+billet|ticket|A ticket to Paris, please.|I have two tickets.|票|请给我一张去巴黎的票。|我有两张票。|切符|パリ行きの切符を1枚ください。|切符を2枚持っています。
+quai|platform|The train is at platform number three.|Which platform is it?|站台|火车在三号站台。|是哪个站台？|ホーム|列車は3番ホームです。|どのホームですか。
+arrêt|(bus) stop|Where is the bus stop?|It's the next stop.|（公交）车站|公交车站在哪里？|是下一站。|停留所|バス停はどこですか。|次の停留所です。
+départ|departure|Departure is at ten.|What time is the departure?|出发|十点出发。|几点出发？|出発|出発は10時です。|出発は何時ですか。
+arrivée|arrival|Arrival is at noon.|Here is the arrivals hall.|到达|中午到达。|这里是到达大厅。|到着|到着は正午です。|ここが到着ロビーです。
+retard|delay, being late|The train is delayed.|I'm late.|晚点，迟到|火车晚点了。|我迟到了。|遅れ|列車が遅れています。|遅刻しています。
+aller|to go|I want to go to the Louvre.|Where are we going?|去|我想去卢浮宫。|我们去哪儿？|行く|ルーブルに行きたいです。|どこへ行きますか。
+où|where|Where are the toilets?|Where are you going?|哪里|洗手间在哪里？|您去哪里？|どこ|お手洗いはどこですか。|どちらへ行きますか。
+ici|here|Stop here.|I'm here.|这里|请在这里停。|我在这里。|ここ|ここで止まってください。|私はここにいます。
+là-bas|over there|It's over there.|The entrance is over there.|那边|在那边。|入口在那边。|あそこ|あそこです。|入口はあちらです。
+à droite|on the right, to the right|Turn right.|It's to the right of the bank.|在右边，向右|请向右转。|在银行右边。|右に|右に曲がってください。|銀行の右側です。
+à gauche|on the left, to the left|Take the street on the left.|It's on the left.|在左边，向左|请走左边那条街。|在左边。|左に|左の通りに入ってください。|左側です。
+tout droit|straight ahead|Go straight ahead.|Keep going straight.|一直，笔直|请一直走。|请继续直走。|まっすぐ|まっすぐ行ってください。|そのまままっすぐ進んでください。
+près|near|It's very close.|The hotel is near the station.|近|非常近。|酒店在火车站附近。|近くに|すぐ近くです。|ホテルは駅の近くです。
+loin|far|Is it far from here?|No, it isn't far.|远|离这里远吗？|不，不远。|遠くに|ここから遠いですか。|いいえ、遠くありません。
+rue|street|Which street is it?|Cross the street.|街，路|是哪条街？|请过马路。|通り|どの通りですか。|通りを渡ってください。
+plan|(city) map|Do you have a city map?|I'm looking at the metro map.|（市区）地图|您有市区地图吗？|我在看地铁图。|（市街の）地図|街の地図はありますか。|地下鉄の路線図を見ています。
+hôtel|hotel|I'm looking for a hotel.|The hotel is full.|酒店|我在找酒店。|酒店客满了。|ホテル|ホテルを探しています。|ホテルは満室です。
+réservation|reservation|I have a reservation.|The reservation is under the name Kim.|预订|我有预订。|预订的名字是金。|予約|予約しています。|予約はキムの名前です。
+réserver|to reserve|I'd like to reserve a table.|Do I need to book?|预订（动作）|我想订一张桌子。|需要预订吗？|予約する|席を予約したいです。|予約が必要ですか。
+chambre|room (bedroom)|A room for two nights.|The room is clean.|房间（卧室）|一间房，住两晚。|房间很干净。|部屋（寝室）|2泊で1部屋お願いします。|部屋は清潔です。
+clé|key|Here is your key.|I lost the key.|钥匙|这是您的钥匙。|我把钥匙弄丢了。|鍵|こちらが鍵です。|鍵をなくしました。
+nuit|night|How much is it per night?|Good night!|夜晚，一晚|一晚多少钱？|晚安！|夜、1泊|1泊いくらですか。|おやすみなさい！
+douche|shower|The shower doesn't work.|I'm taking a shower.|淋浴|淋浴坏了。|我在洗澡。|シャワー|シャワーが壊れています。|シャワーを浴びます。
+toilettes|toilets, restroom|Where are the toilets?|The toilets are at the back.|洗手间|洗手间在哪里？|洗手间在最里面。|お手洗い|お手洗いはどこですか。|お手洗いは奥です。
+serviette|towel, napkin|A towel, please.|There are no towels.|毛巾，餐巾|请给我一条毛巾。|没有毛巾。|タオル、ナプキン|タオルを1枚ください。|タオルがありません。
+ascenseur|elevator|Is there an elevator?|The elevator is out of order.|电梯|有电梯吗？|电梯坏了。|エレベーター|エレベーターはありますか。|エレベーターは故障中です。
+étage|floor|Which floor is it on?|The room is one floor up.|楼层|在几楼？|房间在二楼（法国的一楼不算在内）。|階|何階ですか。|部屋は日本でいう2階です。
+bagages|luggage|Can I leave my luggage?|My luggage is here.|行李|可以寄存行李吗？|我的行李在这里。|荷物|荷物を預けてもいいですか。|私の荷物はここです。
+petit-déjeuner|breakfast|Is breakfast included?|I have breakfast at eight.|早餐|含早餐吗？|我八点吃早餐。|朝食|朝食は含まれていますか。|8時に朝食をとります。
+restaurant|restaurant|I'm looking for a good restaurant.|The restaurant is closed.|餐厅|我在找一家好餐厅。|餐厅关门了。|レストラン|いいレストランを探しています。|レストランは閉まっています。
+table|table|A table for two, please.|Is this table free?|桌子，座位|两位，谢谢。|这张桌子有人吗？|席、テーブル|2名でお願いします。|この席は空いていますか。
+carte|menu; card|The menu, please.|Do you take cards?|菜单；卡|请给我菜单。|可以刷卡吗？|メニュー、カード|メニューをお願いします。|カードは使えますか。
+menu|set menu|I'll have the twenty-euro set menu.|What's today's set menu?|套餐|我要二十欧元的套餐。|今天的套餐是什么？|定食、コース|20ユーロのコースにします。|今日の定食は何ですか。
+eau|water|A jug of water, please.|I'd like some water.|水|请给我一壶水。|我想要点水。|水|お水を水差しでください。|お水が欲しいです。
+café|coffee; café|A coffee, please.|Shall we go to the café?|咖啡，咖啡馆|请给我一杯咖啡。|我们去咖啡馆吧？|コーヒー、カフェ|コーヒーを1杯ください。|カフェに行きましょうか。
+pain|bread|More bread, please.|The bread is good.|面包|请再来点面包。|面包很好吃。|パン|パンをもう少しください。|パンがおいしいです。
+vin|wine|A glass of red wine.|Which wine do you recommend?|葡萄酒|一杯红葡萄酒。|您推荐哪种葡萄酒？|ワイン|赤ワインを1杯。|どのワインがお勧めですか。
+viande|meat|I don't eat meat.|What kind of meat is it?|肉|我不吃肉。|这是什么肉？|肉|肉は食べません。|何の肉ですか。
+poisson|fish|The fish is fresh.|I'll have the fish.|鱼|鱼很新鲜。|我要鱼。|魚|魚は新鮮です。|魚にします。
+fromage|cheese|I like cheese.|A cheese sandwich.|奶酪|我喜欢奶酪。|一个奶酪三明治。|チーズ|チーズが好きです。|チーズのサンドイッチを一つ。
+dessert|dessert|Will you have a dessert?|No dessert, thank you.|甜点|您要甜点吗？|不要甜点，谢谢。|デザート|デザートはいかがですか。|デザートは結構です。
+manger|to eat|I'd like to eat here.|Where shall we eat?|吃|我想在这里吃。|我们在哪儿吃？|食べる|ここで食べたいです。|どこで食べますか。
+boire|to drink|And to drink?|I want to drink some water.|喝|喝点什么？|我想喝水。|飲む|お飲み物は？|水が飲みたいです。
+commander|to order|I'd like to order.|You can order here.|点餐|我想点餐。|您可以在这里点餐。|注文する|注文したいです。|ここで注文できます。
+addition|bill|The bill, please.|There's a mistake in the bill.|账单|请买单。|账单有错。|お会計|お会計をお願いします。|お会計に間違いがあります。
+délicieux|delicious|It's delicious!|The cake is delicious.|美味的|太好吃了！|蛋糕很好吃。|おいしい|おいしいです！|ケーキがおいしいです。
+allergique|allergic|I'm allergic to nuts.|He's allergic to milk.|过敏的|我对坚果过敏。|他对牛奶过敏。|アレルギーのある|ナッツアレルギーがあります。|彼は牛乳アレルギーです。
+je voudrais|I would like|I'd like this sweater.|I'd like to pay.|我想要|我想要这件毛衣。|我想付款。|〜が欲しいのですが、〜したいのですが|このセーターが欲しいのですが。|支払いをしたいのですが。
+combien|how much, how many|How much is it?|How many are you?|多少|多少钱？|你们几位？|いくら、いくつ|いくらですか。|何名様ですか。
+acheter|to buy|Where can I buy tickets?|I want to buy a souvenir.|买|在哪里买票？|我想买一个纪念品。|買う|切符はどこで買えますか。|お土産を買いたいです。
+payer|to pay|Can I pay by card?|Where do we pay?|付款|可以刷卡吗？|在哪里付款？|払う|カードで払えますか。|どこで払いますか。
+magasin|store|Is the store open?|This store closes at seven.|商店|商店开门吗？|这家店七点关门。|店|店は開いていますか。|この店は7時に閉まります。
+marché|market|The market is on Sundays.|I like markets.|集市|集市在星期天。|我喜欢逛集市。|市場|市場は日曜日です。|市場が好きです。
+prix|price|What is the price?|The prices are high.|价格|价格是多少？|价格很高。|値段|値段はいくらですか。|値段が高いです。
+cher|expensive|It's too expensive.|It's cheaper here.|贵的|太贵了。|这里便宜一些。|（値段が）高い|高すぎます。|ここのほうが安いです。
+taille|size|Do you have my size?|What size is it?|尺码|有我的尺码吗？|这是什么尺码？|サイズ|私のサイズはありますか。|サイズはいくつですか。
+petit|small|It's too small.|A small coffee.|小的|太小了。|一小杯咖啡。|小さい|小さすぎます。|小さいコーヒーを一つ。
+grand|big|It's too big.|A big bag.|大的|太大了。|一个大包。|大きい|大きすぎます。|大きいかばん。
+essayer|to try, to try on|Can I try it on?|I'd like to try on this dress.|试穿，尝试|我可以试试吗？|我想试穿这条裙子。|試す、試着する|試着してもいいですか。|このワンピースを試着したいです。
+argent|money|I don't have any money.|Where can I withdraw money?|钱|我没有钱。|哪里可以取钱？|お金|お金がありません。|どこでお金を下ろせますか。
+espèces|cash|I'm paying in cash.|Cash or card?|现金|我付现金。|现金还是刷卡？|現金|現金で払います。|現金ですか、カードですか。
+cadeau|gift|It's for a gift.|Gift wrapping, please.|礼物|是送人的。|请包成礼物。|贈り物|贈り物用です。|プレゼント用に包んでください。
+musée|museum|The museum is closed on Tuesdays.|I like this museum.|博物馆，美术馆|博物馆星期二不开门。|我喜欢这个博物馆。|美術館、博物館|美術館は火曜日が休みです。|この美術館が好きです。
+église|church|This church is very old.|The church is open.|教堂|这座教堂很古老。|教堂开着。|教会|この教会はとても古いです。|教会は開いています。
+entrée|entrance, admission|Admission is free.|Where is the entrance?|入口，入场|免费入场。|入口在哪里？|入口、入場|入場は無料です。|入口はどこですか。
+sortie|exit|Where is the exit?|The exit is on the left.|出口|出口在哪里？|出口在左边。|出口|出口はどこですか。|出口は左側です。
+ouvert|open|Is it open on Sundays?|The café is open.|开着的|星期天开门吗？|咖啡馆开着。|開いている|日曜日は開いていますか。|カフェは開いています。
+fermé|closed|It's closed today.|The museum is closed.|关着的|今天不开门。|博物馆关门了。|閉まっている|今日は閉まっています。|美術館は閉まっています。
+photo|photo|Can I take a photo?|The photo is beautiful.|照片|我可以拍照吗？|照片很漂亮。|写真|写真を撮ってもいいですか。|きれいな写真です。
+plage|beach|We're going to the beach.|The beach is beautiful.|海滩|我们去海滩。|海滩很美。|海辺|海辺に行きます。|海辺はきれいです。
+aide|help|I need help.|Thank you for your help.|帮助|我需要帮助。|谢谢您的帮助。|助け|助けが必要です。|手伝ってくれてありがとうございます。
+police|police|Call the police!|Where are the police?|警察|快叫警察！|警察在哪里？|警察|警察を呼んでください！|警察はどこですか。
+médecin|doctor|I'd like to see a doctor.|We need a doctor.|医生|我想看医生。|需要叫医生。|医者|医者に診てもらいたいです。|医者が必要です。
+pharmacie|pharmacy|Where is the pharmacy?|The pharmacy is open.|药店|药店在哪里？|药店开着。|薬局|薬局はどこですか。|薬局は開いています。
+hôpital|hospital|Go to the hospital.|Is the hospital near here?|医院|请去医院。|医院离这里近吗？|病院|病院に行ってください。|病院はこの近くですか。
+malade|sick|I'm sick.|My friend is sick.|生病的|我生病了。|我朋友生病了。|病気の|具合が悪いです。|友達が病気です。
+perdu|lost|I'm lost.|I lost my phone.|迷路的，丢失的|我迷路了。|我的手机丢了。|道に迷った、なくした|道に迷いました。|携帯電話をなくしました。

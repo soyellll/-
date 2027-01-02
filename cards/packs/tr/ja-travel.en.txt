@@ -1,0 +1,100 @@
+空港|airport|How long does it take to get to the airport?|Which bus goes to the airport?|I'll call you when I get to the airport.
+飛行機|airplane|The plane leaves at three.|I missed my flight.|This plane is going to Osaka.
+搭乗口|boarding gate|Where is the boarding gate?|The gate has changed.|The boarding gate is number five.
+旅券|passport (パスポート is more common in speech)|Please show me your passport.|I lost my passport.|Please write your passport number.
+荷物|luggage, bags|I'd like to check my bags.|This is all my luggage.|My luggage hasn't arrived.
+手荷物|hand luggage, baggage|Only one piece of hand luggage is allowed.|We will inspect your baggage.|Where do I pick up my baggage?
+税関|customs|My bags were checked at customs.|Which way is customs?|You hand in this form at customs.
+両替|currency exchange|Where can I exchange money?|Please change ten thousand yen.|You can also exchange money at the hotel.
+出発|departure|What time is the departure?|We leave tomorrow morning.|There is an hour until departure.
+到着|arrival|The arrival is thirty minutes late.|What time does it arrive?|The train has arrived.
+遅れる|to be late, to be delayed|The train is running a little late.|Sorry, I'll be about ten minutes late.|The bus was late because of the snow.
+駅|station|Where is the nearest station?|Can I walk to the station?|I'm getting off at the next station.
+電車|train|Let's go by train.|It takes thirty minutes by train.|Does this train stop at Shibuya?
+地下鉄|subway|Please change to the subway.|Where is the subway station?|The subway is faster.
+新幹線|Shinkansen, bullet train|I'm going to Kyoto by Shinkansen.|I bought a Shinkansen ticket.|Which platform is the Shinkansen on?
+切符|ticket|Two tickets, please.|Where can I buy a ticket?|I lost my ticket.
+改札|ticket gate|Go through the ticket gate and turn right.|I'm waiting in front of the ticket gate.|Where is the south ticket gate?
+乗り場|boarding area, stand|Where is the taxi stand?|The bus boarding area is on the second floor.|Please line up at the boarding area.
+乗り換え|transfer, changing trains|You change trains once.|Do I need to transfer?|I change trains at Shinjuku.
+片道|one-way|One-way, please.|How much is it one-way?|It's about an hour each way.
+往復|round trip|How much is a round trip?|A round-trip ticket, please.|It takes two hours there and back.
+終電|last train|What time is the last train?|I made it to the last train.|I missed the last train.
+降りる|to get off|I'm getting off at the next station.|I'm getting off here.|I got off at the wrong stop.
+乗る|to get on, to ride|Which bus should I take?|Let's take a taxi.|Please take this train.
+運賃|fare|Please pay the fare in cash.|How much is the fare?|The fare has gone up.
+指定席|reserved seat|I booked a reserved seat.|Are there any reserved seats available?|Reserved seats cost a little more.
+自由席|non-reserved seat|Are there still non-reserved seats?|Which cars have non-reserved seats?|A non-reserved seat, please.
+右|right|Turn right at the next corner.|You'll see it on the right.|Please stand on the right side.
+左|left|There is a bank on the left.|Please turn left.|The doors on the left will open.
+まっすぐ|straight ahead|Please go straight along this road.|Go straight and you'll see the station.|Is it straight from here?
+信号|traffic light|Please cross at the traffic light.|Turn left at the next light.|The light is red.
+交差点|intersection|I'm waiting at the intersection.|Turn right at the next intersection.|There's a shop on the corner of the intersection.
+入口|entrance|The entrance is on the other side.|I'm waiting at the entrance.|Is this the entrance?
+出口|exit|The exit is over there.|I can't find the exit.|Please go out of exit three.
+地図|map|Can I have a map?|Please show me on the map.|Do you have a map in Korean?
+近く|nearby, near|Is there a convenience store near here?|I want to stay near the station.|I'm nearby now.
+歩く|to walk|It's a ten-minute walk to the station.|Let's walk a little.|Can I walk there from here?
+交番|police box|I asked for directions at the police box.|Where is the police box?|I handed in a wallet at the police box.
+予約|reservation|I have a reservation. My name is Kim.|I'd like to change my reservation.|I don't have a reservation. Can we get in?
+部屋|room|Do you have any rooms available?|Could I change rooms?|The room is a little cold.
+一泊|one night's stay|How much is it for one night?|I'm staying just one night.|One night with two meals.
+泊まる|to stay (overnight)|I'm staying at a hotel near the station.|Where are you staying?|I stayed at a friend's house.
+旅館|Japanese-style inn|I took a hot spring bath at the inn.|Dinner at this inn is delicious.|I booked a Japanese inn.
+温泉|hot spring|Until what time can I use the hot spring?|Is there a hot spring nearby?|I want to go to a hot spring.
+鍵|key|I lost my room key.|I left the key in my room.|I'm returning the key.
+朝食|breakfast|Is breakfast included?|What time does breakfast start?|Breakfast is on the first floor.
+布団|futon, bedding|One more futon, please.|Please lay out the futon.|This futon is warm.
+預ける|to leave, to check (a bag)|Can I leave my bags here until evening?|I left the key at the front desk.|Can I leave my bags here?
+受付|reception|Please ask at the reception.|The reception opens at nine.|Please give your name at the reception.
+食堂|diner, dining hall|I ate at a diner in front of the station.|This diner is cheap and good.|The dining hall is on the second floor.
+注文|order|I'd like to order.|May I order?|I didn't order this.
+お勧め|recommendation|What do you recommend?|Today's recommendation is fish.|Please recommend a good restaurant.
+定食|set meal|The daily set meal, please.|The grilled fish set, please.|The set meal comes with miso soup.
+お水|water|Could I have some water?|Another glass of water, please.|Water is free.
+箸|chopsticks|One more pair of chopsticks, please.|I dropped my chopsticks.|You're good at using chopsticks.
+辛い|spicy|Is this spicy?|I'm not good with spicy food.|Can you make it spicier?
+甘い|sweet|These sweets are very sweet.|Do you have anything that isn't sweet?|I want to eat something sweet.
+美味しい|delicious|It was very delicious.|The ramen here is delicious.|That looks delicious.
+お酒|alcohol|I can't drink alcohol.|You must be twenty to drink.|What kind of alcohol do you like?
+席|seat|Do you have a window seat?|May I sit here?|Could I change seats?
+満席|full (no seats left)|We're full right now.|It's fully booked.|The next flight is full too.
+持ち帰り|takeout|To go, please.|Do you do takeout?|Is this to go?
+お会計|the bill|The bill, please.|Separate checks, please.|Your total is three thousand yen.
+別々|separately|Can we pay separately?|Please wrap them separately.|Would you like separate checks?
+割り箸|disposable chopsticks|Do you need chopsticks?|Two pairs of chopsticks, please.|Are chopsticks included?
+値段|price|How much is it?|There's no price on it.|The price is the same.
+高い|expensive, high|It's a little expensive.|Hotels in front of the station are expensive.|What is that tall building?
+安い|cheap|Do you have a cheaper one?|This is the cheapest place.|I'm looking for a cheap hotel.
+割引|discount|Is there a discount?|Students get a discount.|Can I use this discount coupon?
+免税|tax-free|Tax-free, please.|Where is the tax-free counter?|Is this tax-free?
+現金|cash|We only take cash.|I'll pay in cash.|I'd like to withdraw some cash.
+お釣り|change (money)|The change is short.|Your change is three hundred yen.|Did you get your change?
+領収書|receipt|A receipt, please.|Do you need a receipt?|What name should I put on the receipt?
+試着|trying on|May I try this on?|Where is the fitting room?|I'd like to try on these pants.
+お土産|souvenir, gift|I bought souvenirs for my family.|What makes a good souvenir?|I'll buy souvenirs at the airport.
+袋|bag|I don't need a bag.|Please put it in a bag.|Do you charge for bags?
+売り切れ|sold out|This size is sold out.|It's already sold out.|Let's buy it before it sells out.
+営業中|open for business|The shop is open.|Are you still open?|I'm looking for a place that's open.
+定休日|regular closing day|We are closed on Wednesdays.|Which day are you closed?|It was closed today.
+観光|sightseeing|I'm here for sightseeing.|I went sightseeing in Kyoto.|I'm taking a sightseeing bus.
+案内所|information center|Where is the tourist information center?|I got a map at the information center.|There's an information center in the station.
+神社|Shinto shrine|I went to see an old shrine.|I bought a charm at the shrine.|What is this shrine famous for?
+お寺|Buddhist temple|This temple is very famous.|I took photos at the temple.|The temple closes at five.
+写真|photo|Could you take a photo for me?|Please show me the photo.|Let's take a photo together.
+撮影禁止|no photography|No photography here.|Photography is not allowed inside.|There is a no-photography sign.
+入場料|admission fee|Admission is five hundred yen.|Admission is free.|How much is admission for children?
+祭り|festival|I want to go to a summer festival.|The shrine festival is tomorrow.|I saw fireworks at the festival.
+お手洗い|restroom|Where is the restroom?|May I use the restroom?|The restroom is on the second floor.
+薬局|pharmacy|Is there a pharmacy?|Until what time is the pharmacy open?|I bought medicine at the pharmacy.
+薬|medicine|Some cold medicine, please.|I take medicine three times a day.|I have a headache. Do you have any medicine?
+病院|hospital|I'd like to go to a hospital.|Where is the hospital?|Please take me to the hospital.
+痛い|painful, to hurt|My stomach hurts.|My head hurts.|My foot hurts and I can't walk.
+忘れ物|something left behind|I left something on the train.|Have you left anything behind?|I came to pick up something I left.
+財布|wallet|I lost my wallet.|My wallet was found.|There's no cash in my wallet.
+警察|police|Please call the police.|I called the police.|Will the police come soon?
+助けて|Help!|Somebody, help!|Please help me.|Could somebody help me?
+すみません|Excuse me; I'm sorry|Excuse me, may I take a photo?|Excuse me, where is the station?|Sorry I'm late.
+お願いします|Please (when asking for something)|I'd like to check in, please.|This one, please.|To the station, please.
+大丈夫です|It's fine; No, thank you|I don't need a bag, thank you.|I'm fine by myself.|Is this all right?
+分かりません|I don't understand; I don't know|I don't understand Japanese well.|I don't know the way.|I don't know which one is good.

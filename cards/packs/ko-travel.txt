@@ -1,0 +1,100 @@
+안녕하세요|Hello|你好|こんにちは|p|greet|👋|안녕하세요, 만나서 반갑습니다.|Hello, nice to meet you.|你好，很高兴见到你。|こんにちは、お会いできてうれしいです。|안녕하세요, 두 명이에요.|Hello, there are two of us.|你好，我们两个人。|こんにちは、二人です。
+안녕히 계세요|Goodbye (to someone staying)|再见（对留下的人说）|さようなら（残る人に）|p|greet|🙋|감사합니다. 안녕히 계세요.|Thank you. Goodbye.|谢谢。再见。|ありがとうございます。さようなら。|저는 갈게요. 안녕히 계세요.|I'm leaving now. Goodbye.|我走了。再见。|もう行きます。さようなら。
+감사합니다|Thank you|谢谢|ありがとうございます|p|greet|🙏|도와주셔서 감사합니다.|Thank you for your help.|谢谢你帮我。|手伝ってくださってありがとうございます。|정말 감사합니다.|Thank you very much.|非常感谢。|本当にありがとうございます。
+죄송합니다|I'm sorry|对不起|申し訳ありません|p|greet|🙇|늦어서 죄송합니다.|I'm sorry I'm late.|对不起，我来晚了。|遅れて申し訳ありません。|죄송합니다, 잘 못 들었어요.|Sorry, I didn't hear you.|对不起，我没听清。|すみません、よく聞こえませんでした。
+괜찮아요|It's okay, No thanks|没关系，不用了|大丈夫です|p|greet|👌|저는 괜찮아요.|I'm okay.|我没事。|私は大丈夫です。|봉투는 괜찮아요.|I don't need a bag.|不用袋子。|袋は大丈夫です。
+네|Yes|是，好的|はい|p|greet|✅|네, 맞아요.|Yes, that's right.|是的，没错。|はい、そうです。|네, 알겠습니다.|Yes, I understand.|好的，知道了。|はい、わかりました。
+아니요|No|不，不是|いいえ|p|greet|❌|아니요, 아직이요.|No, not yet.|不，还没有。|いいえ、まだです。|아니요, 괜찮아요.|No, thank you.|不用了，谢谢。|いいえ、大丈夫です。
+저기요|Excuse me (calling someone)|打扰一下（叫人时）|すみません（呼びかけ）|p|greet|🙋|저기요, 주문할게요.|Excuse me, I'd like to order.|你好，我要点菜。|すみません、注文お願いします。|저기요, 길 좀 물을게요.|Excuse me, may I ask for directions?|打扰一下，我想问路。|すみません、道を聞きたいんですが。
+주세요|Please give me|请给我|ください|p|greet|🤲|이거 주세요.|This one, please.|请给我这个。|これをください。|물 좀 주세요.|Some water, please.|请给我点水。|お水をください。
+한국어|Korean (language)|韩语|韓国語|n|greet|🇰🇷|한국어를 조금 해요.|I speak a little Korean.|我会说一点韩语。|韓国語が少しできます。|한국어를 배우고 있어요.|I'm learning Korean.|我在学韩语。|韓国語を習っています。
+영어|English|英语|英語|n|greet|🔤|영어 할 수 있어요?|Can you speak English?|你会说英语吗？|英語を話せますか。|영어 메뉴판 있어요?|Do you have an English menu?|有英文菜单吗？|英語のメニューはありますか。
+몰라요|I don't know|不知道|わかりません、知りません|p|greet|🤷|저도 잘 몰라요.|I don't really know either.|我也不太清楚。|私もよくわかりません。|길을 몰라요.|I don't know the way.|我不认识路。|道がわかりません。
+천천히|slowly|慢慢地|ゆっくり|a|greet|🐢|천천히 말해 주세요.|Please speak slowly.|请说慢一点。|ゆっくり話してください。|천천히 드세요.|Take your time eating.|请慢用。|ゆっくり召し上がってください。
+다시|again|再，重新|もう一度|a|greet|🔁|다시 말해 주세요.|Please say it again.|请再说一遍。|もう一度言ってください。|다시 올게요.|I'll come again.|我会再来的。|また来ます。
+공항|airport|机场|空港|n|move|✈️|공항까지 얼마나 걸려요?|How long does it take to the airport?|到机场要多久？|空港までどのくらいかかりますか。|공항에 도착했어요.|I arrived at the airport.|我到机场了。|空港に着きました。
+비행기|airplane|飞机|飛行機|n|move|🛫|비행기가 늦어졌어요.|The plane is delayed.|飞机晚点了。|飛行機が遅れました。|비행기 표를 샀어요.|I bought a plane ticket.|我买了机票。|飛行機のチケットを買いました。
+여권|passport|护照|パスポート|n|move|🛂|여권 보여 주세요.|Please show me your passport.|请出示护照。|パスポートを見せてください。|여권을 잃어버렸어요.|I lost my passport.|我的护照丢了。|パスポートをなくしました。
+짐|luggage|行李|荷物|n|move|🧳|짐을 맡길 수 있어요?|Can I leave my luggage?|可以寄存行李吗？|荷物を預けられますか。|짐이 안 나왔어요.|My luggage didn't come out.|我的行李没出来。|荷物が出てきませんでした。
+지하철|subway|地铁|地下鉄|n|move|🚇|지하철을 타세요.|Take the subway.|请坐地铁。|地下鉄に乗ってください。|지하철이 빨라요.|The subway is faster.|地铁更快。|地下鉄のほうが速いです。
+버스|bus|公交车|バス|n|move|🚌|이 버스 명동에 가요?|Does this bus go to Myeongdong?|这辆公交车去明洞吗？|このバスは明洞に行きますか。|버스가 곧 와요.|The bus is coming soon.|公交车马上来。|バスはもうすぐ来ます。
+택시|taxi|出租车|タクシー|n|move|🚕|택시를 불러 주세요.|Please call a taxi.|请帮我叫出租车。|タクシーを呼んでください。|택시로 십 분 걸려요.|It takes ten minutes by taxi.|坐出租车要十分钟。|タクシーで十分かかります。
+기차|train|火车|列車|n|move|🚆|기차를 놓쳤어요.|I missed the train.|我没赶上火车。|列車に乗り遅れました。|부산행 기차는 어디서 타요?|Where do I catch the train to Busan?|去釜山的火车在哪里坐？|釜山行きの列車はどこで乗りますか。
+역|station|车站|駅|n|move|🚉|서울역이 어디예요?|Where is Seoul Station?|首尔站在哪里？|ソウル駅はどこですか。|다음 역에서 내리세요.|Get off at the next station.|请在下一站下车。|次の駅で降りてください。
+정류장|bus stop|公交车站|バス停|n|move|🚏|버스 정류장이 어디예요?|Where is the bus stop?|公交车站在哪里？|バス停はどこですか。|정류장에서 기다려요.|I'm waiting at the stop.|我在车站等。|バス停で待っています。
+표|ticket|票|切符|n|move|🎫|표 두 장 주세요.|Two tickets, please.|请给我两张票。|切符を二枚ください。|표는 어디서 사요?|Where do I buy a ticket?|在哪里买票？|切符はどこで買いますか。
+교통카드|transit card|交通卡|交通カード|n|move|💳|교통카드를 충전해 주세요.|Please top up my transit card.|请帮我给交通卡充值。|交通カードをチャージしてください。|교통카드로 탈 수 있어요.|You can ride with a transit card.|可以用交通卡乘车。|交通カードで乗れます。
+갈아타다|to transfer|换乘|乗り換える|v|move|🔄|어디서 갈아타요?|Where do I transfer?|在哪里换乘？|どこで乗り換えますか。|2호선으로 갈아타세요.|Transfer to Line 2.|请换乘二号线。|二号線に乗り換えてください。
+내리다|to get off|下车|降りる|v|move|🚶|여기서 내려요.|I'm getting off here.|我在这里下车。|ここで降ります。|다음에 내리세요.|Get off at the next one.|请在下一站下车。|次で降りてください。
+타다|to ride, to get on|乘坐|乗る|v|move|🚌|몇 번 버스를 타요?|Which bus do I take?|坐几路公交车？|何番のバスに乗りますか。|택시를 탔어요.|I took a taxi.|我坐了出租车。|タクシーに乗りました。
+어디|where|哪里|どこ|n|way|❓|화장실이 어디예요?|Where is the restroom?|洗手间在哪里？|トイレはどこですか。|어디 가세요?|Where are you going?|您去哪儿？|どちらへ行かれますか。
+여기|here|这里|ここ|n|way|📍|여기 세워 주세요.|Please stop here.|请在这里停车。|ここで止めてください。|여기 자리 있어요?|Is this seat taken?|这里有人吗？|ここ、空いていますか。
+저기|over there|那里|あそこ|n|way|👉|저기 보이는 건물이에요.|It's the building you see over there.|就是那边看到的那栋楼。|あそこに見える建物です。|저기 앉을까요?|Shall we sit over there?|我们坐那边吧？|あそこに座りましょうか。
+오른쪽|right side|右边|右|n|way|➡️|오른쪽으로 가세요.|Go to the right.|请往右走。|右に行ってください。|은행 오른쪽에 있어요.|It's to the right of the bank.|在银行右边。|銀行の右にあります。
+왼쪽|left side|左边|左|n|way|⬅️|왼쪽으로 도세요.|Turn left.|请往左拐。|左に曲がってください。|왼쪽 문이 열립니다.|The doors on the left will open.|左侧车门将打开。|左側のドアが開きます。
+똑바로|straight|一直，径直|まっすぐ|a|way|⬆️|똑바로 가세요.|Go straight.|请一直走。|まっすぐ行ってください。|이 길로 똑바로 가면 돼요.|Just go straight along this road.|沿这条路一直走就行。|この道をまっすぐ行けばいいです。
+길|road, way|路|道|n|way|🛣️|길을 잃었어요.|I'm lost.|我迷路了。|道に迷いました。|이 길이 맞아요?|Is this the right way?|这条路对吗？|この道で合っていますか。
+출구|exit|出口|出口|n|way|🚪|삼 번 출구로 나오세요.|Come out of Exit 3.|请从3号出口出来。|3番出口から出てください。|출구가 어디예요?|Where is the exit?|出口在哪里？|出口はどこですか。
+입구|entrance|入口|入口|n|way|🚪|입구에서 만나요.|Let's meet at the entrance.|在入口见吧。|入口で会いましょう。|입구는 저쪽이에요.|The entrance is over there.|入口在那边。|入口はあちらです。
+가깝다|to be near|近|近い|j|way|📌|역에서 가까워요.|It's close to the station.|离车站很近。|駅から近いです。|제일 가까운 약국이 어디예요?|Where is the nearest pharmacy?|最近的药店在哪里？|一番近い薬局はどこですか。
+멀다|to be far|远|遠い|j|way|🔭|여기서 멀어요?|Is it far from here?|离这里远吗？|ここから遠いですか。|생각보다 멀어요.|It's farther than I thought.|比想象的远。|思ったより遠いです。
+걸어서|on foot|走路，步行|歩いて|a|way|🚶|걸어서 갈 수 있어요?|Can I go on foot?|能走着去吗？|歩いて行けますか。|걸어서 오 분이에요.|It's five minutes on foot.|走路五分钟。|歩いて五分です。
+지도|map|地图|地図|n|way|🗺️|지도에서 보여 주세요.|Please show me on the map.|请在地图上指给我看。|地図で見せてください。|지도 하나 주세요.|One map, please.|请给我一张地图。|地図を一枚ください。
+호텔|hotel|酒店|ホテル|n|stay|🏨|호텔에 도착했어요.|I arrived at the hotel.|我到酒店了。|ホテルに着きました。|호텔이 역 앞에 있어요.|The hotel is in front of the station.|酒店在车站前面。|ホテルは駅の前にあります。
+예약|reservation|预订|予約|n|stay|📝|예약했어요.|I have a reservation.|我预订了。|予約しました。|예약을 취소하고 싶어요.|I'd like to cancel my reservation.|我想取消预订。|予約をキャンセルしたいです。
+방|room|房间|部屋|n|stay|🛏️|방 있어요?|Do you have a room?|有房间吗？|部屋はありますか。|방을 바꾸고 싶어요.|I'd like to change rooms.|我想换房间。|部屋を替えたいです。
+열쇠|key|钥匙|鍵|n|stay|🔑|열쇠를 방에 두고 왔어요.|I left the key in the room.|我把钥匙落在房间里了。|鍵を部屋に置いてきました。|열쇠를 잃어버렸어요.|I lost the key.|我把钥匙弄丢了。|鍵をなくしました。
+화장실|restroom|洗手间|トイレ|n|stay|🚻|화장실 좀 써도 돼요?|May I use the restroom?|可以用一下洗手间吗？|トイレをお借りしてもいいですか。|화장실은 이 층이에요.|The restroom is on the second floor.|洗手间在二楼。|トイレは二階です。
+수건|towel|毛巾|タオル|n|stay|🧺|수건 더 주세요.|More towels, please.|请再给我几条毛巾。|タオルをもっとください。|수건이 없어요.|There are no towels.|没有毛巾。|タオルがありません。
+와이파이|Wi-Fi|无线网|Wi-Fi|n|stay|📶|와이파이 비밀번호가 뭐예요?|What's the Wi-Fi password?|无线网密码是什么？|Wi-Fiのパスワードは何ですか。|와이파이가 안 돼요.|The Wi-Fi isn't working.|无线网连不上。|Wi-Fiがつながりません。
+층|floor|层，楼|階|n|stay|🏢|몇 층이에요?|What floor is it?|在几楼？|何階ですか。|오 층으로 가세요.|Go to the fifth floor.|请到五楼。|五階へ行ってください。
+식당|restaurant|餐厅|食堂|n|food|🍽️|맛있는 식당 있어요?|Is there a good restaurant?|有好吃的餐厅吗？|おいしい食堂はありますか。|식당이 문을 닫았어요.|The restaurant is closed.|餐厅关门了。|食堂が閉まっていました。
+메뉴판|menu|菜单|メニュー|n|food|📋|메뉴판 주세요.|Can I have the menu?|请给我菜单。|メニューをください。|사진 있는 메뉴판 있어요?|Do you have a menu with pictures?|有带图片的菜单吗？|写真付きのメニューはありますか。
+주문|order|点餐|注文|n|food|🛎️|주문하시겠어요?|Would you like to order?|您要点餐吗？|ご注文なさいますか。|주문이 잘못 나왔어요.|This isn't what I ordered.|上错菜了。|注文と違うものが来ました。
+추천|recommendation|推荐|おすすめ|n|food|👍|추천 메뉴가 뭐예요?|What do you recommend?|推荐菜是什么？|おすすめのメニューは何ですか。|하나 추천해 주세요.|Please recommend one.|请推荐一个。|一つおすすめしてください。
+물|water|水|水|n|food|💧|물은 셀프예요.|Water is self-service.|水请自取。|お水はセルフです。|따뜻한 물 있어요?|Do you have warm water?|有热水吗？|温かい水はありますか。
+밥|rice, meal|米饭，饭|ご飯|n|food|🍚|밥 먹었어요?|Have you eaten?|吃饭了吗？|ご飯食べましたか。|밥 한 공기 더 주세요.|One more bowl of rice, please.|请再来一碗米饭。|ご飯をもう一杯ください。
+고기|meat|肉|肉|n|food|🥩|고기를 못 먹어요.|I can't eat meat.|我不能吃肉。|肉が食べられません。|고기 이 인분 주세요.|Two servings of meat, please.|请来两份肉。|お肉を二人前ください。
+김치|kimchi|泡菜|キムチ|n|food|🥬|김치 더 주세요.|More kimchi, please.|请再给点泡菜。|キムチをもっとください。|이 김치는 안 매워요.|This kimchi isn't spicy.|这个泡菜不辣。|このキムチは辛くありません。
+커피|coffee|咖啡|コーヒー|n|food|☕|커피 한 잔 주세요.|One coffee, please.|请给我一杯咖啡。|コーヒーを一杯ください。|아이스커피로 주세요.|Iced coffee, please.|我要冰咖啡。|アイスコーヒーにしてください。
+맥주|beer|啤酒|ビール|n|food|🍺|맥주 두 병 주세요.|Two bottles of beer, please.|请来两瓶啤酒。|ビールを二本ください。|시원한 맥주 있어요?|Do you have cold beer?|有冰啤酒吗？|冷たいビールはありますか。
+맛있다|to be delicious|好吃|おいしい|j|food|😋|정말 맛있어요.|It's really delicious.|真好吃。|本当においしいです。|맛있게 드세요.|Enjoy your meal.|请慢用。|おいしく召し上がれ。
+맵다|to be spicy|辣|辛い|j|food|🌶️|너무 매워요.|It's too spicy.|太辣了。|辛すぎます。|안 매운 음식 있어요?|Do you have anything not spicy?|有不辣的菜吗？|辛くない料理はありますか。
+맛|taste|味道|味|n|food|👅|어떤 맛이에요?|What does it taste like?|是什么味道？|どんな味ですか。|이 맛을 좋아해요.|I like this flavor.|我喜欢这个味道。|この味が好きです。
+먹다|to eat|吃|食べる|v|food|🍜|이거 어떻게 먹어요?|How do I eat this?|这个怎么吃？|これはどうやって食べますか。|벌써 먹었어요.|I already ate.|我已经吃了。|もう食べました。
+마시다|to drink|喝|飲む|v|food|🥤|뭐 마시고 싶어요?|What would you like to drink?|想喝什么？|何を飲みますか。|차를 마셔요.|I drink tea.|我喝茶。|お茶を飲みます。
+배고프다|to be hungry|肚子饿|おなかがすく|j|food|😫|배고파요.|I'm hungry.|我饿了。|おなかがすきました。|배고프면 말해요.|Tell me if you're hungry.|饿了就告诉我。|おなかがすいたら言ってください。
+계산|payment, bill|结账|会計|n|food|🧾|계산해 주세요.|The bill, please.|请结账。|お会計お願いします。|계산은 어디서 해요?|Where do I pay?|在哪里结账？|会計はどこですか。
+포장|takeout, wrapping|打包，包装|持ち帰り、包装|n|food|🥡|포장해 주세요.|To go, please.|请帮我打包。|持ち帰りにしてください。|포장되나요?|Can I get this to go?|可以打包吗？|持ち帰りできますか。
+얼마|how much|多少钱|いくら|n|shop|💵|이거 얼마예요?|How much is this?|这个多少钱？|これはいくらですか。|모두 얼마예요?|How much is it in total?|一共多少钱？|全部でいくらですか。
+원|won|韩元|ウォン|n|shop|💴|만 원이에요.|It's ten thousand won.|一万韩元。|一万ウォンです。|천 원짜리 있어요?|Do you have a 1,000-won bill?|有一千韩元的纸币吗？|千ウォン札はありますか。
+돈|money|钱|お金|n|shop|💰|돈이 모자라요.|I don't have enough money.|钱不够。|お金が足りません。|돈을 찾고 싶어요.|I'd like to withdraw money.|我想取钱。|お金を下ろしたいです。
+카드|card|卡|カード|n|shop|💳|카드 돼요?|Do you take cards?|可以刷卡吗？|カードは使えますか。|카드로 할게요.|I'll pay by card.|我刷卡。|カードでお願いします。
+현금|cash|现金|現金|n|shop|💵|현금만 받아요.|We only accept cash.|只收现金。|現金のみです。|현금으로 낼게요.|I'll pay in cash.|我付现金。|現金で払います。
+영수증|receipt|收据|レシート|n|shop|🧾|영수증 주세요.|Receipt, please.|请给我收据。|レシートをください。|영수증은 버려 주세요.|Please throw the receipt away.|收据帮我扔了吧。|レシートは捨ててください。
+비싸다|to be expensive|贵|高い（値段）|j|shop|💸|너무 비싸요.|It's too expensive.|太贵了。|高すぎます。|생각보다 비싸요.|It's more expensive than I thought.|比想象的贵。|思ったより高いです。
+싸다|to be cheap|便宜|安い|j|shop|🏷️|시장이 더 싸요.|The market is cheaper.|市场更便宜。|市場のほうが安いです。|더 싼 거 있어요?|Do you have a cheaper one?|有更便宜的吗？|もっと安いのはありますか。
+깎다|to give a discount|讲价，便宜点|値引きする|v|shop|✂️|좀 깎아 주세요.|Please give me a discount.|便宜一点吧。|少しまけてください。|천 원 깎아 드릴게요.|I'll take off 1,000 won.|给您便宜一千韩元。|千ウォンお引きします。
+크다|to be big|大|大きい|j|shop|🐘|너무 커요.|It's too big.|太大了。|大きすぎます。|더 큰 거 있어요?|Do you have a bigger one?|有更大的吗？|もっと大きいのはありますか。
+작다|to be small|小|小さい|j|shop|🐭|조금 작아요.|It's a little small.|有点小。|少し小さいです。|작은 걸로 주세요.|The small one, please.|请给我小的。|小さいのをください。
+입어 보다|to try on|试穿|試着する|v|shop|👕|입어 봐도 돼요?|Can I try it on?|可以试穿吗？|試着してもいいですか。|한번 입어 보세요.|Try it on.|您试穿一下吧。|一度着てみてください。
+시장|market|市场|市場|n|shop|🧺|시장에서 떡볶이를 먹었어요.|I ate tteokbokki at the market.|我在市场吃了炒年糕。|市場でトッポッキを食べました。|시장은 몇 시에 열어요?|What time does the market open?|市场几点开门？|市場は何時に開きますか。
+편의점|convenience store|便利店|コンビニ|n|shop|🏪|근처에 편의점 있어요?|Is there a convenience store nearby?|附近有便利店吗？|近くにコンビニはありますか。|편의점에서 물을 샀어요.|I bought water at a convenience store.|我在便利店买了水。|コンビニで水を買いました。
+선물|gift|礼物|プレゼント、お土産|n|shop|🎁|선물할 거예요.|It's a gift.|这是要送人的。|プレゼント用です。|친구 선물을 사고 싶어요.|I want to buy a gift for a friend.|我想给朋友买礼物。|友だちへのお土産を買いたいです。
+봉투|bag|袋子|袋|n|shop|🛍️|봉투 필요하세요?|Do you need a bag?|需要袋子吗？|袋はご利用ですか。|봉투 한 장 주세요.|One bag, please.|请给我一个袋子。|袋を一枚ください。
+사진|photo|照片|写真|n|see|📷|사진 좀 찍어 주세요.|Please take a photo for me.|请帮我拍张照。|写真を撮ってください。|여기서 사진 찍어도 돼요?|May I take photos here?|这里可以拍照吗？|ここで写真を撮ってもいいですか。
+박물관|museum|博物馆|博物館|n|see|🏛️|박물관은 월요일에 쉬어요.|The museum is closed on Mondays.|博物馆周一休息。|博物館は月曜日が休みです。|박물관에 가고 싶어요.|I want to go to the museum.|我想去博物馆。|博物館に行きたいです。
+궁|palace|宫殿|宮殿|n|see|🏯|이 궁은 아주 오래됐어요.|This palace is very old.|这座宫殿很古老。|この宮殿はとても古いです。|한복을 입고 궁에 갔어요.|I went to the palace in hanbok.|我穿着韩服去了宫殿。|韓服を着て宮殿に行きました。
+바다|sea|大海|海|n|see|🌊|바다가 보여요.|I can see the sea.|能看到大海。|海が見えます。|바다에 가고 싶어요.|I want to go to the sea.|我想去海边。|海に行きたいです。
+산|mountain|山|山|n|see|⛰️|산에 올라갔어요.|I climbed the mountain.|我爬了山。|山に登りました。|저 산 이름이 뭐예요?|What's the name of that mountain?|那座山叫什么？|あの山の名前は何ですか。
+입장료|admission fee|门票费|入場料|n|see|🎟️|입장료가 있어요?|Is there an admission fee?|要门票吗？|入場料はありますか。|입장료는 무료예요.|Admission is free.|门票免费。|入場料は無料です。
+시간|time, hour|时间，小时|時間|n|see|⏰|시간이 없어요.|I don't have time.|没有时间。|時間がありません。|두 시간 걸려요.|It takes two hours.|要两个小时。|二時間かかります。
+오늘|today|今天|今日|n|see|📅|오늘 문 열어요?|Are you open today?|今天营业吗？|今日は開いていますか。|오늘은 날씨가 좋아요.|The weather is nice today.|今天天气很好。|今日は天気がいいです。
+내일|tomorrow|明天|明日|n|see|🗓️|내일 떠나요.|I'm leaving tomorrow.|我明天走。|明日出発します。|내일 다시 올게요.|I'll come back tomorrow.|我明天再来。|明日また来ます。
+도와주세요|Please help me|请帮帮我|助けてください|p|help|🆘|좀 도와주세요.|Please help me.|请帮帮我。|ちょっと助けてください。|누가 좀 도와주세요!|Somebody help!|谁来帮帮忙！|誰か助けてください！
+병원|hospital|医院|病院|n|help|🏥|병원에 가야 해요.|I need to go to the hospital.|我得去医院。|病院に行かなければなりません。|가까운 병원이 어디예요?|Where is a nearby hospital?|附近的医院在哪里？|近くの病院はどこですか。
+약국|pharmacy|药店|薬局|n|help|💊|약국을 찾고 있어요.|I'm looking for a pharmacy.|我在找药店。|薬局を探しています。|약국은 일 층에 있어요.|The pharmacy is on the first floor.|药店在一楼。|薬局は一階にあります。
+약|medicine|药|薬|n|help|💊|감기약 있어요?|Do you have cold medicine?|有感冒药吗？|風邪薬はありますか。|이 약은 언제 먹어요?|When do I take this medicine?|这个药什么时候吃？|この薬はいつ飲みますか。
+아프다|to hurt, to be sick|疼，不舒服|痛い、具合が悪い|j|help|🤒|배가 아파요.|My stomach hurts.|我肚子疼。|おなかが痛いです。|어디가 아프세요?|Where does it hurt?|您哪里不舒服？|どこが痛いですか。
+경찰|police|警察|警察|n|help|👮|경찰을 불러 주세요.|Please call the police.|请叫警察。|警察を呼んでください。|경찰서가 어디예요?|Where is the police station?|警察局在哪里？|警察署はどこですか。
+잃어버리다|to lose (something)|弄丢|なくす|v|help|😥|지갑을 잃어버렸어요.|I lost my wallet.|我的钱包丢了。|財布をなくしました。|잃어버린 물건을 찾고 있어요.|I'm looking for something I lost.|我在找丢失的东西。|なくした物を探しています。
