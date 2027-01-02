@@ -80,16 +80,17 @@ const VM = new Map(); // 메모 요소
   V.close = async () => { Media.close();
     V.token = null; Doc.close(); flush(); V.ann?.stop(); V.ann = null; V.pages.forEach(unmount); V.pages = []; VM.clear(); hidePop(); V.pdf?.destroy(); V.pdf = null; V.sel = null; V.dock = null; V.kb = 0; V.it = null;
   };
+  const kindsOf2 = out => { for (const b of V.it.blanks || []) { const p = b.k && out.find(q => q.key === 'b' + b.id); if (!p) continue; p.txt = b.k === 'text' ? 1 : 0; p.q = b.q || null; p.rec = b.k === 'rec' ? b : null; } };
   function buildPages(sizes) {
     const old = new Map(V.pages.map(p => [p.key, p])), out = [];
     const mk = (key, w, h, n) => { const p = old.get(key) || { key, objs: new Map(), dead: new Map(), dirty: new Set(), big: 0 }; Object.assign(p, { w, h, n, txt: 0 }); out.push(p); for (const b of V.it.blanks || []) if (b.after === key && !out.some(q => q.key === 'b' + b.id)) mk('b' + b.id, b.w, b.h, 0); };
     (V.it.blanks || []).filter(b => !b.after).forEach(b => mk('b' + b.id, b.w, b.h, 0));
     V.sizes = sizes; sizes.forEach((s, i) => mk('p' + (i + 1), s[0], s[1], i + 1));
+    kindsOf2(out); const cut = new Set(V.it.cut || []); V.gone = out.filter(p => cut.has(p.key)); if (V.gone.length === out.length) V.gone = []; V.gone.forEach(p => { p.i = -1; out.splice(out.indexOf(p), 1); }); // 지운 쪽은 뺀다. 필기는 남아 있다
     V.pages.filter(p => !out.includes(p)).forEach(unmount); V.natural = out.map(p => p.key);
     if (V.it.order?.length) { // 바꾼 순서. 거기 없는 쪽은 원래 앞에 있던 쪽 바로 뒤에 둔다
       const by = new Map(out.map(p => [p.key, p])), l = V.it.order.filter(k => by.has(k)), has = new Set(l); V.natural.forEach((k, i) => { if (!has.has(k)) { l.splice(i ? l.indexOf(V.natural[i - 1]) + 1 : 0, 0, k); has.add(k); } }); out.splice(0, out.length, ...l.map(k => by.get(k)));
     }
-    for (const b of V.it.blanks || []) { const p = b.k && out.find(q => q.key === 'b' + b.id); if (!p) continue; p.txt = b.k === 'text' ? 1 : 0; p.q = b.q || null; p.rec = b.k === 'rec' ? b : null; }
     V.pages = out; out.forEach((p, i) => { p.i = i; });
     for (const [k, d] of V.ann.docs) if (!old.size) break; else if (!old.has(k.split('~')[1])) absorb(k, d);
   }
@@ -201,7 +202,7 @@ const VM = new Map(); // 메모 요소
       p.left = (wide() - p.w) / 2 * z;
     }
     V.W = W * z; const c = $('#content'), more = V.pages.length > 0; V.H = top + (more ? innerWidth <= 640 ? 172 : 124 : 60) + (V.kb || 0);
-    if (more) { const b = $('#pgend') || c.appendChild(h('div', { id: 'pgend' }, h('button', { type: 'button', id: 'addpg', onclick: e => V.askPage(e.currentTarget, V.pages.at(-1)) }, icon('plus'), $t('쪽 추가')), h('button', { type: 'button', id: 'ordpg', onclick: () => V.askOrder() }, icon('order'), $t('쪽 순서')))); $('#ordpg').hidden = V.pages.length < 2; b.style.cssText = `top:${top + 4}px;left:${(V.ml + wide() / 2) * z}px`; } else $('#pgend')?.remove(); // 마지막 쪽 바로 아래
+    if (more) { const b = $('#pgend') || c.appendChild(h('div', { id: 'pgend' }, h('button', { type: 'button', id: 'addpg', onclick: e => V.askPage(e.currentTarget, V.pages.at(-1)) }, icon('plus'), $t('쪽 추가')), h('button', { type: 'button', id: 'ordpg', onclick: () => V.askOrder() }, icon('pages'), $t('쪽 편집')))); $('#ordpg').hidden = V.pages.length < 2; b.style.cssText = `top:${top + 4}px;left:${(V.ml + wide() / 2) * z}px`; } else $('#pgend')?.remove(); // 마지막 쪽 바로 아래
     c.style.width = V.W + 'px'; c.style.height = V.H + 'px'; V.x0 = Math.max(0, (sc().clientWidth - V.W) / 2); c.style.marginLeft = V.x0 + 'px';
     V.pages.forEach(p => { if (p.el) place(p); });
     view(); wires(); V.onview?.();
@@ -873,6 +874,12 @@ const VM = new Map(); // 메모 요소
     if (V.it.order) V.it.order = V.pages.flatMap(p => p.key === ref.key ? [p.key, 'b' + id] : [p.key]);
     Store.putItem(V.it); buildPages(V.sizes || []); layout(); V.goto({ p: 'b' + id, y: 0 }, false);
   };
+  // 쪽 지우기: 이름만 적어 두고 화면과 PDF에서 뺀다. uncut으로 그대로 되살린다
+  const recut = l => { const at = where(), i = at ? V.page(at.p)?.i || 0 : 0; flush(); if (l.length) V.it.cut = l; else delete V.it.cut; V.undoS = []; V.redoS = []; Store.putItem(V.it); buildPages(V.sizes || []); V.cur = V.page(V.cur?.key) || null; layout(); V.goto(at && V.page(at.p) ? at : { p: V.pages[Math.min(i, V.pages.length - 1)].key, y: 0 }, false, true); V.onpage?.(); V.onchange?.('obj'); Doc.changed(); };
+  V.cut = keys => recut([...new Set([...V.it.cut || [], ...keys])]);
+  V.uncut = keys => recut((V.it.cut || []).filter(k => !keys.includes(k)));
+  /** 지운 쪽의 필기를 작은 그림에 쓰려고 읽어 온다 */
+  V.fill = p => { if (!p.objs.size) for (const [k, d] of V.ann.docs) if (k.startsWith(`a~${p.key}~`)) for (const o of d.o || []) if (o.x !== 1) p.objs.set(o.id, o); };
   V.addPage = (p, k) => V.addBlank(p?.key || '', k);
   V.delBlank = key => { const p = V.page(key), b = V.it.blanks.find(x => 'b' + x.id === key), w = V.it.blanks.filter(x => x.after === key); w.forEach(x => { x.after = b.after; }); V.apply([...p.objs.values()].map(o => ({ p, id: o.id, b: o, a: null })), false); flush(); V.undoS = []; V.redoS = []; V.it.blanks = V.it.blanks.filter(x => x !== b); if (V.it.order) V.it.order = V.it.order.filter(k => k !== key); Store.putItem(V.it); buildPages(V.sizes || []); layout(); };
 

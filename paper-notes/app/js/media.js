@@ -175,12 +175,12 @@ const Media = (() => {
   }
 
   // ───────── 넣는 창, 끌어다 놓기, 붙여넣기
-  function choose(f, accept = 'image/*,video/*') { const i = $('#media'); i.accept = accept; i.value = ''; i.onchange = () => { const l = [...i.files]; if (l.length) f(l); }; i.click(); }
+  function choose(f, accept = 'image/*,video/*', own) { if (Tour.on && !own) return Sample.ask(/pdf/.test(accept) ? 'pdf' : 'pic', () => choose(f, accept, true), f); const i = $('#media'); i.accept = accept; i.value = ''; i.onchange = () => { const l = [...i.files]; if (l.length) f(l); }; i.click(); } // 사용법을 따라 하는 동안에는 예시로도 할 수 있다
   function dlg(where) {
     const at = where || spot(), box = h('div', { class: 'paste', id: 'pbx', contentEditable: 'true', role: 'textbox', 'aria-label': $t('유튜브 주소나 사진 붙여넣기'), data: { ph: $t('유튜브 주소, 또는 복사한 사진을 붙여넣기') } }), go = () => { const s = box.textContent; if (!s.trim()) return box.focus(); if (!tube(s)) return toast($t('유튜브 주소를 찾지 못했습니다')); m.done(); words(s, at); };
     box.addEventListener('paste', e => { e.preventDefault(); e.stopPropagation(); const f = [...e.clipboardData.files].filter(f => isPic(f) || isMov(f)), s = e.clipboardData.getData('text/plain'); if (f.length) { m.done(); insert(f, at); } else if (tube(s)) { m.done(); words(s, at); } else if (s) box.textContent = s; else toast($t('붙여넣을 사진이나 주소가 없습니다')); }); box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
     const read = async () => { const r = await phone().paste().catch(() => null); if (r?.image) { m.done(); insert([new File([await (await fetch(r.image)).blob()], $t('사진.jpg'), { type: 'image/jpeg' })], at); } else if (r?.text && tube(r.text)) { m.done(); words(r.text, at); } else toast($t('복사해 둔 사진이나 유튜브 주소가 없습니다')); };
-    const m = modal(where ? $t('사진·영상 넣기') : $t('유튜브·붙여넣기'), h('div', { class: 'steps' }, where && [btn($t('사진·동영상 고르기'), () => choose(l => { m.done(); insert(l, at); }), 'primary'), h('h3', {}, $t('유튜브 주소나 복사한 사진'))], box), [phone()?.paste && btn($t('붙여넣기'), read), btn($t('넣기'), go, where ? '' : 'primary')]); if (!where) box.focus();
+    const m = modal(where ? $t('사진·영상 넣기') : $t('유튜브·붙여넣기'), h('div', { class: 'steps' }, where && [btn($t('사진·동영상 고르기'), () => choose(l => { m.done(); insert(l, at); }), 'primary'), h('h3', {}, $t('유튜브 주소나 복사한 사진'))], Tour.on && btn($t('예시 영상으로 하기'), () => { m.done(); words(Sample.TUBE, at); }, 'primary ex'), box), [phone()?.paste && btn($t('붙여넣기'), read), btn($t('넣기'), go, where || Tour.on ? '' : 'primary')]); if (!where && !Tour.on) box.focus();
   }
   /** 사진 불러오기: 고르거나, 복사해 둔 사진을 붙여넣는다. f는 사진 파일들을 받는다 */
   function photos(f) {
@@ -189,7 +189,7 @@ const Media = (() => {
       if (phone()?.paste) { const r = await phone().paste().catch(() => null); return got(r?.image ? [new File([await (await fetch(r.image)).blob()], $t('사진.jpg'), { type: 'image/jpeg' })] : []); }
       try { const l = []; for (const c of await navigator.clipboard.read()) { const t = c.types.find(t => t.startsWith('image/')); if (t) l.push(new File([await c.getType(t)], $t('사진.{0}', t.split('/')[1]), { type: t })); } got(l); } catch { box.focus(); toast($t('이 화면에서는 칸을 길게 누르거나 Ctrl+V로 붙여넣으세요')); }
     };
-    const m = modal($t('사진 불러오기'), h('div', { class: 'steps' }, btn($t('사진 고르기'), () => choose(l => { m.done(); f(l); }, 'image/*'), 'primary'), h('h3', {}, $t('복사한 사진')), box, btn($t('붙여넣기'), read)));
+    const m = modal($t('사진 불러오기'), h('div', { class: 'steps' }, Tour.on && btn($t('예시 사진으로 하기'), async () => { m.done(); f(await Sample.files('pic')); }, 'primary ex'), btn($t('사진 고르기'), () => choose(l => { m.done(); f(l); }, 'image/*', true), Tour.on ? '' : 'primary'), h('h3', {}, $t('복사한 사진')), box, btn($t('붙여넣기'), read)));
     m.addEventListener('paste', e => { e.preventDefault(); e.stopPropagation(); got([...e.clipboardData.files]); }); box.addEventListener('input', () => { box.textContent = ''; });
   }
   function init() {

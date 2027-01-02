@@ -15,6 +15,7 @@ const Tour = (() => {
   const open = (g, name, k, say) => ({ t: say, at: first(item(name), tool(k), '#g' + g), b: () => { App.tool('hand'); }, ok: () => V.tool === k }), back = () => ({ t: $t('왼쪽 위의 화살표를 눌러 홈으로 가세요.'), at: '#bback', ok: () => !V.it });
   const line = () => ({ t: $t('문장을 끌어서 고르세요.'), ok: () => !!pop() }), side = say => ({ t: say, at: '#bpanel', b: () => Panel.toggle(false), ok: () => !$('#reader').classList.contains('nopanel') });
   const add = say => ({ t: say || $t('‘추가’를 누르세요.'), at: '#badd', ok: () => !!item($t('PDF 불러오기'))() });
+  const ex = () => $('dialog[open] .ex'), eg = ok => ({ t: $t('‘예시로 하기’를 누르세요. 가지고 있는 파일을 골라도 됩니다.'), at: ex, ok }); // 파일을 고르는 걸음
   // 실험과 임상에서 논문을 잇는 수업
   const refs = name => ({ k: 'ref', t: $t('논문 넣고 연결하기'), any: 1, make: async k => { await paper(); return sheet(k, { doc: 1 }, name); }, steps: [
     { t: $t('정리 페이지 아래쪽의 ‘논문에서 가져오기’를 누르세요.'), at: () => $$('#doc .dlast').find(b => b.textContent === $t('논문에서 가져오기')), b: () => setTimeout(() => $$('#doc .dlast').at(-1)?.scrollIntoView({ block: 'center' }), 200), ok: () => !!top()?.querySelector('#cq') || !!$('.cite .cp') },
@@ -27,11 +28,15 @@ const Tour = (() => {
 
   const LIST = [
     { k: 'paper', ic: 'paper', on: 'paper', l: [
-      { k: 'in', t: $t('논문 불러오기와 서지'), home: 'paper', steps: [
-        add(), { t: $t('PDF를 고르면 저자, 제목, 학술지, 연도가 PubMed에서 찾아져 저절로 채워집니다.'), at: item($t('PDF 불러오기')) },
-        { t: $t('PDF가 없어도 제목이나 DOI로 PubMed에서 찾아 서지를 담을 수 있습니다.'), at: item($t('PubMed에서 논문 찾기')), if: () => PM.on() },
-        { t: $t('EndNote에서 내보낸 파일을 고르면 논문 여러 편의 서지가 한 번에 들어옵니다.'), at: item($t('EndNote 파일 불러오기')) },
-        { t: $t('서지만 담아 둔 논문의 PDF를 나중에 넣으면 저절로 붙습니다. 서지를 찾지 못한 논문은 ‘정리’의 ‘PubMed에서 서지 채우기’를 누르세요.') }] },
+      { k: 'in', t: $t('논문 불러오기와 서지'), home: 'paper', any: 1, steps: [
+        add(), { t: $t('‘PDF 불러오기’를 누르세요.'), at: item($t('PDF 불러오기')), ok: () => !!ex() || !!$('.klist') }, eg(() => !!$('.klist')),
+        { t: $t('논문인지 확인하고 ‘불러오기’를 누르세요.'), at: press($t('불러오기')), ok: () => !!V.it }, side($t('‘정리’를 누르세요.')),
+        { t: $t('저자, 제목, 학술지, 연도가 채워졌습니다. 찾지 못한 논문은 여기의 ‘PubMed에서 서지 채우기’를 누르세요.'), at: '#pbody' }] },
+      { k: 'ref', t: $t('EndNote와 PubMed에서 가져오기'), home: 'paper', any: 1, steps: [
+        add(), { t: $t('‘EndNote 파일 불러오기’를 누르세요.'), at: item($t('EndNote 파일 불러오기')), ok: () => !!ex() || !!$('#reft') }, eg(() => !!$('#reft')),
+        { t: $t('‘넣기’를 누르세요. 논문 여러 편의 서지가 한 번에 들어옵니다.'), at: () => $('footer .primary', top()), ok: () => !!kid(i => i.kind === 'paper' && !i.hasPdf) },
+        { ...add(), if: () => PM.on() }, { t: $t('‘PubMed에서 논문 찾기’를 누르세요.'), at: item($t('PubMed에서 논문 찾기')), ok: () => !!$('#pmq'), if: () => PM.on() }, { t: $t('제목, 저자, DOI로 찾습니다. 예시가 적혀 있으니 ‘찾기’를 눌러 보고, 나온 논문에서 ‘서재에 담기’를 누르세요.'), at: press($t('찾기')), if: () => PM.on() },
+        { t: $t('서지만 담아 둔 논문의 PDF를 나중에 넣으면 저절로 붙습니다.') }] },
       { k: 'mark', t: $t('형광펜, 밑줄, 메모'), make: () => paper(), steps: [
         use('text'), line(), { t: $t('색을 누르면 형광펜이 칠해집니다.'), at: () => pop() && $('#pop .sw'), b: () => V.all('m').filter(x => x.o.k === 'h').length, ok: b => V.all('m').filter(x => x.o.k === 'h').length > b },
         { t: $t('다른 문장을 고르고, 색 옆의 밑줄을 누르세요.'), at: () => pop() && $('#pop .uln'), b: () => V.all('m').filter(x => x.o.k === 'u').length, ok: b => V.all('m').filter(x => x.o.k === 'u').length > b },
@@ -77,9 +82,12 @@ const Tour = (() => {
       { k: 'recall', t: $t('백지학습'), text: $t('세포 호흡\n미토콘드리아에서 ATP를 만든다.'), make: () => sheet('note', {}, $t('연습 노트')), steps: [
         { t: $t('외운 쪽에서 ‘도구’의 ‘백지학습’을 누르세요.'), at: first(item($t('백지학습')), '#gmore'), ok: () => !!top() || V.pages.some(p => p.rec) }, { t: $t('‘시작’을 누르세요. 외운 쪽은 접히고 빈 쪽이 생깁니다.'), at: press($t('시작')), ok: () => V.pages.some(p => p.rec) },
         { t: $t('떠오르는 대로 써 보세요.'), b: () => ink(), ok: b => ink() > b }, { t: $t('‘원본과 비교’를 누르세요.'), at: '.rcb button', ok: () => !!$('.rcmp') }, { t: $t('왼쪽이 원본, 오른쪽이 내가 쓴 것입니다. 쓴 백지는 노트에 남아 다음에 쓴 것과 견줄 수 있습니다.'), at: '.rcmp' }] },
-      { k: 'cover', t: $t('표지와 쪽 순서'), make: () => sheet('note', { blanks: two() }, $t('연습 노트')), steps: [
-        { t: $t('‘노트’에서 ‘표지’를 누르세요.'), at: first(() => $$('.nbox .btn').find(b => b.textContent === $t('표지')), '#bnote'), ok: () => !!$('.cvw') }, { t: $t('사진, 글씨, 손글씨로 꾸미고 ‘저장’을 누르세요.'), at: '.cvw', ok: () => !!now.it.cv }, { t: $t('X를 눌러 창을 닫으세요.'), at: () => $('header .ib', top()), ok: () => !top() },
-        { t: $t('‘노트’에서 ‘쪽 순서 바꾸기’를 누르세요.'), at: first(() => $$('.nbox .btn').find(b => b.textContent === $t('쪽 순서 바꾸기')), '#bnote'), ok: () => !!$('.olist') }, { t: $t('왼쪽 손잡이를 끌거나 화살표로 순서를 바꾸고 ‘저장’을 누르세요.'), at: '.olist', b: () => V.pages.map(p => p.key).join(), ok: b => V.pages.map(p => p.key).join() !== b }] },
+      { k: 'pages', t: $t('쪽 추가, 순서, 지우기'), make: () => sheet('note', { blanks: two() }, $t('연습 노트')), steps: [
+        { t: $t('‘더 보기’에서 ‘쪽 편집’을 누르세요.'), at: first(item($t('쪽 편집')), '#bmoreR'), ok: () => Pages.on }, { t: $t('1쪽을 길게 눌러 잡고 2쪽 뒤로 끌어 놓으세요.'), at: '.pgw', b: () => V.pages.map(p => p.key).join(), ok: b => V.pages.map(p => p.key).join() !== b },
+        { t: $t('쪽 번호를 누르고 ‘복제’를 누르세요. 앞뒤에 쪽 추가, 즐겨찾기, 내보내기도 여기에 있습니다.'), at: first(item($t('복제')), '.pgc .pgn'), b: () => V.pages.length, ok: b => V.pages.length > b }, { t: $t('같은 메뉴에서 ‘지우기’를 누르세요.'), at: first(item($t('지우기')), '.pgc .pgn'), ok: () => V.gone.length > 0 },
+        { t: $t('지운 쪽은 ‘지운 쪽’에서 되살립니다. 쪽 그림을 누르면 그 쪽으로 갑니다.'), at: () => $('.pgo .btn') }] },
+      { k: 'cover', t: $t('표지 꾸미기'), make: () => sheet('note', { blanks: two() }, $t('연습 노트')), steps: [
+        { t: $t('‘노트’에서 ‘표지’를 누르세요.'), at: first(() => $$('.nbox .btn').find(b => b.textContent === $t('표지')), '#bnote'), ok: () => !!$('.cvw') }, { t: $t('사진, 글씨, 손글씨로 꾸미고 ‘저장’을 누르세요.'), at: '.cvw', ok: () => !!now.it.cv }, { t: $t('X를 눌러 창을 닫으세요.'), at: () => $('header .ib', top()), ok: () => !top() }] },
       { k: 'move', t: $t('노트를 다른 카테고리로 옮기기'), home: 'study', make: () => sheet('note', {}, $t('연습 노트')), steps: [
         { t: $t('‘연습 노트’의 ⋯를 누르고 ‘카테고리 옮기기’를 누르세요.'), at: first(item($t('카테고리 옮기기')), () => $(`.it[data-it="${now.it.id}"] .ib`)), ok: () => !!top() }, { t: $t('옮길 곳을 고르고 ‘옮기기’를 누르세요.'), at: () => $('.chips', top()), b: () => now.it.kind, ok: b => now.it.kind !== b },
         { t: $t('여러 개를 옮기려면 목록에서 노트를 길게 누르고, 함께 옮길 것을 골라 위의 ‘옮기기’를 누르세요.') }] }] },
@@ -105,6 +113,8 @@ const Tour = (() => {
         { t: $t('‘넣기’에서 ‘곡에 넣기’를 누르세요.'), at: first(item($t('곡에 넣기')), '#gput'), ok: () => !!$('.shl.big') }, { t: $t('악보가 두 장입니다. 1쪽과 2쪽을 차례로 누르세요.'), at: '.shl.big', ok: () => $$('.shl.big [aria-pressed=true]').length > 1 },
         { t: $t('‘2장 넣기’를 누르세요.'), at: () => $('footer .primary', top()), ok: () => !!top() && !$('.shl.big') }, { t: $t('‘새 곡’을 누르세요. 있던 곡에 더할 수도 있습니다.'), at: press($t('새 곡')), ok: () => !!$('.sgl2') },
         { t: $t('키와 송폼을 적고 ‘저장’을 누르세요. 사진첩의 악보는 ‘사진 넣기’로 여러 장을 넣습니다.'), at: press($t('저장')), ok: () => !!kid(i => i.kind === 'song') }] },
+      { k: 'photo', t: $t('사진 악보 넣기'), home: 'score', any: 1, steps: [
+        add(), { t: $t('‘사진 불러오기’를 누르세요.'), at: item($t('사진 불러오기')), ok: () => !!ex() || !!$('.klist') }, { ...eg(() => !!$('.klist')), t: $t('‘예시 사진으로 하기’를 누르세요. 사진첩에서 악보 사진을 여러 장 골라도 됩니다.') }, { t: $t('악보인지 확인하고 ‘불러오기’를 누르세요.'), at: press($t('불러오기')), ok: () => !!V.it }, { t: $t('사진 두 장이 악보 한 부가 되었습니다. 한 장이 한 쪽입니다.') }] },
       { k: 'conti', t: $t('콘티 만들고 PDF로 내보내기'), home: 'score', make: () => { [['G', 1], ['D', 2]].forEach(([key, i]) => Store.putItem({ id: uid(), kind: 'song', at: Date.now() + i, t: $t('연습 곡 {0}', i), key, f: Song.added(Song.added([], 'Verse'), 'Chorus'), bpm: 72, beat: 4, l: [] })); }, steps: [
         { t: $t('‘새 콘티’를 누르세요.'), at: () => $$('.ctn.new').find(b => b.textContent.includes($t('새 콘티'))), ok: () => !!kid(i => i.kind === 'conti') }, { t: $t('부를 차례대로 곡을 두 개 고르고 ‘곡 넣기’를 누르세요.'), at: () => $('.clist', top()), ok: () => kid(i => i.kind === 'conti')?.l.length > 1 },
         { t: $t('손잡이를 끌면 순서가 바뀝니다. 곡을 누르면 이 콘티에서만 키와 송폼을 바꿉니다.'), at: '.conti .olist2' }, { t: $t('이 단추를 누르면 모든 곡의 악보가 차례대로 이어진 PDF 한 부가 됩니다. 첫 장 위에 키와 송폼이 적힙니다.'), at: () => $('.conti footer .primary') }] }] },
@@ -127,7 +137,7 @@ const Tour = (() => {
         { t: $t('제목을 적으세요.'), at: '.dtitle', ok: () => !!V.it.bib?.title && !$('.dtitle').matches(':focus') }, { t: $t('정보 한 가지를 눌러 고르거나 새로 적으세요. 같은 것끼리 나중에 모아 봅니다.'), at: first('.pick', '#doc .dprops .pval'), ok: () => propsOf(V.it).some(([k]) => ptext(V.it, k)) },
         { t: $t('아래 칸에 배운 점이나 과정을 적으세요.'), at: '#doc .dsec .bkl', ok: () => Object.values(V.it.f || {}).some(v => Blocks.plain(v).trim()) }] }, refs($t('연습 케이스')),
       { k: 'tube', t: $t('유튜브 수술 영상 넣기'), make: k => sheet(k, {}, $t('연습 케이스')), steps: [
-        { t: $t('유튜브에서 영상의 ‘공유’를 누르고 ‘링크 복사’를 눌러 두세요.') }, { t: $t('‘넣기’에서 ‘유튜브·붙여넣기’를 누르세요.'), at: first(item($t('유튜브·붙여넣기')), '#gput'), ok: () => !!$('#pbx') }, { t: $t('복사한 주소를 붙여넣고 ‘넣기’를 누르세요.'), at: '#pbx', ok: () => V.all('i').some(x => x.o.k === 'y') },
+        { t: $t('‘넣기’에서 ‘유튜브·붙여넣기’를 누르세요.'), at: first(item($t('유튜브·붙여넣기')), '#gput'), ok: () => !!$('#pbx') }, { t: $t('‘예시 영상으로 하기’를 누르세요. 유튜브의 ‘공유’에서 복사한 주소를 붙여넣어도 됩니다.'), at: ex, ok: () => V.all('i').some(x => x.o.k === 'y') },
         { t: $t('▶를 누르면 노트 안에서 재생됩니다. 옆에 과정을 적으면서 볼 수 있습니다.') }] }] },
 
     { k: 'cat', ic: 'folder', on: () => true, name: $t('나만의 카테고리'), l: [

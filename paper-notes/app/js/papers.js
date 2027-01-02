@@ -42,7 +42,7 @@ const Papers = (() => {
   // ───────── 논문마다 모은 발췌: 옮길 문장, 형광펜과 밑줄을 그은 글, 다른 노트에 발췌해 둔 문장
   const KIND = [$t('담아 둔 문장'), $t('표시한 문장'), $t('노트에 발췌한 문장')], one = s => s.replace(/\s+/g, ' ').trim(), said = (i, q) => $t('"{0}" ({1}쪽)', one(q.x), label(i, q.p));
   async function gather(list, ex, tell, alive) {
-    const objs = async (n, f) => { const l = []; for (const [k, d] of await Store.readAnn(n.id).catch(() => [])) if (k.startsWith('a~')) for (const o of d.o || []) { const r = o.x !== 1 && f(o, k.split('~')[1]); if (r) l.push(r); } return l; }, by = new Map(list.map(i => [i.id, i]));
+    const objs = async (n, f) => { const l = []; for (const [k, d] of await Store.readAnn(n.id).catch(() => [])) if (k.startsWith('a~') && !isCut(n, k)) for (const o of d.o || []) { const r = o.x !== 1 && f(o, k.split('~')[1]); if (r) l.push(r); } return l; }, by = new Map(list.map(i => [i.id, i]));
     const push = (id, l) => { const a = ex.get(id) || []; for (const q of l.sort((a, b) => a.g - b.g || +a.p.slice(1) - +b.p.slice(1) || a.y - b.y)) { q.x = one(q.x); if (q.x && !a.some(z => z.x === q.x)) a.push(q); } ex.set(id, a); }, each = async (l, f) => { for (let k = 0; k < l.length && alive(); k += 8) { await Promise.all(l.slice(k, k + 8).map(f)); if (alive()) tell(); } };
     await each(list, async i => push(i.id, await objs(i, (o, p) => 'qm'.includes(o.t) && o.r?.length && typeof o.x === 'string' && { g: o.t === 'q' ? 0 : 1, p, y: o.r[0][1], x: o.x, v: o.t === 'q' ? o.v : '' })));
     await each(Store.live().filter(n => n.op || n.hasPdf), async n => { const l = await objs(n, o => o.t === 'i' && o.k === 'r' && o.q && by.has(o.src?.i) && { g: 2, i: o.src.i, p: o.src.p, y: o.src.y || 0, x: o.q, v: titleOf(n) }); for (const id of new Set(l.map(q => q.i))) push(id, l.filter(q => q.i === id)); });
@@ -59,6 +59,6 @@ const Papers = (() => {
   /** 문장 뒤에 EndNote의 인용 표시를 붙여 복사한다 */
   function endnote(x, bib) { const t = Bib.temp(bib); if (!t) return toast($t('저자와 연도가 있어야 합니다. 정리 칸에서 채워 주세요.')); copyText(`${x} ${t}`); }
   const acts = (x, bib, plain) => h('div', { class: 'acts qa' }, h('button', { type: 'button', onclick: () => copyText(plain) }, $t('인용으로 복사')), h('button', { type: 'button', onclick: () => endnote(x, bib) }, $t('EndNote용 복사')));
-  async function read(i) { const l = []; for (const [k, d] of await Store.readAnn(i.id)) if (k.startsWith('a~')) for (const o of d.o || []) if (o.t === 'q' && !o.x1 && o.r) l.push({ i, p: k.split('~')[1], y: o.r[0][1], x: o.x, v: o.v || '', id: o.id }); return l.sort((a, b) => +a.p.slice(1) - +b.p.slice(1) || a.y - b.y); }
+  async function read(i) { const l = []; for (const [k, d] of await Store.readAnn(i.id)) if (k.startsWith('a~') && !isCut(i, k)) for (const o of d.o || []) if (o.t === 'q' && !o.x1 && o.r) l.push({ i, p: k.split('~')[1], y: o.r[0][1], x: o.x, v: o.v || '', id: o.id }); return l.sort((a, b) => +a.p.slice(1) - +b.p.slice(1) || a.y - b.y); }
   return { table, two, put, fields, acts, cited };
 })();

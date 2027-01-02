@@ -61,6 +61,8 @@ const propsOf = i => { const p = TYPES[i.kind].p || []; return isPt(i) ? p.filte
 const pvals = (i, k) => [i.p?.[k] ?? ''].flat().filter(v => v !== ''), ptext = (i, k) => pvals(i, k).join(', ');
 const TABS = { info: $t('정리'), quote: $t('옮길 문장'), word: $t('단어'), ref: $t('참고문헌'), memo: $t('메모'), ai: $t('번역·요약'), toc: $t('목차') };
 const BIBN = { title: $t('제목'), authors: $t('저자'), year: $t('연도'), journal: $t('학술지'), volume: $t('권'), issue: $t('호'), pages: $t('쪽'), doi: 'DOI', pmid: 'PMID', edition: $t('판'), publisher: $t('출판사'), key: $t('조성'), subject: $t('과목'), date: $t('날짜') };
+/** 쪽 편집에서 지운 쪽의 필기인지. k는 저장소의 이름 'a~쪽~번호'다 */
+const isCut = (i, k) => !!i.cut?.includes(k.split('~')[1]);
 const titleOf = i => i.bib?.title || i.title || $t('제목 없음');
 const byOf = i => i.kind === 'paper' || i.kind === 'book' ? Bib.byline(i.bib) : (i.bib?.authors || []).join(', ');
 function newItem(kind, bib = {}) {

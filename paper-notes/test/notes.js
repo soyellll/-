@@ -95,7 +95,7 @@ const { parse, text, plain } = require('../app/js/doc.js');
     await end(); await q.click('#tools >> text=펜'); await end(); await q.tap('#addpg'); await q.tap('.menu >> text=필기 노트'); await un(() => V.pages.length === 3); const [a, , z] = await keys();
     await q.evaluate(k => V.goto({ p: k, y: 100 }), a); await q.click('#bnote'); await shot('addbox', q); await q.click('.nbox >> text=이 쪽 뒤에 쪽 추가'); await q.click('.menu >> text=필기 노트'); await un(() => V.pages.length === 4); const k4 = await keys(); assert.equal(k4[0], a); assert.equal(k4[3], z); await un(() => document.querySelector('#bpage').textContent === '2/4');
     const g = await q.evaluate(() => { const b = document.querySelector('#addpg').getBoundingClientRect(), p = V.pages.at(-1), c = document.querySelector('#content').getBoundingClientRect(); return [b.top - c.top - p.top - p.vh, c.bottom - b.bottom]; }); assert(g[0] > 8 && g[1] > 16, g.join());
-    await q.click('#bmoreR'); await q.click('.menu >> text=쪽 편집'); await shot('sub', q); await q.click('.menu >> text=이 쪽 지우기'); await un(() => V.pages.length === 3); assert.deepEqual(await keys(), [a, k4[2], z]);
+    await q.click('#bmoreR'); await q.click('.menu >> text=쪽 편집'); await q.waitForSelector('.pgc'); await shot('sub', q); await q.click('.pgc.on .pgn'); await q.click('.menu >> text="지우기"'); await un(() => V.pages.length === 3); assert.deepEqual(await keys(), [a, k4[2], z]); await q.click('.pages header .ib');
     await q.waitForTimeout(400); await q.reload(); await un(() => V.pages.length === 3); assert.deepEqual(await keys(), [a, k4[2], z]); assert.deepEqual(q.errors, []); await c2.close();
   });
   await step('화면 오류 없음', async () => assert.deepEqual(p.errors, []));

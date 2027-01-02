@@ -35,7 +35,7 @@ const Exp = (() => {
   // 정리 칸에 적은 내용을 EndNote의 노트 칸으로 함께 보낸다
   async function withNotes(i) {
     const L = fieldsOf(i).filter(([k]) => i.f?.[k]).map(([k, n]) => `[${n}] ${Blocks.clean(i.f[k]).replace(/\n+/g, ' / ')}`); L.unshift(...propsOf(i).filter(([k]) => ptext(i, k)).map(([k, n]) => `[${n}] ${ptext(i, k)}`)); if (i.st) L.unshift($t('[상태] {0}', $t(i.st)));
-    for (const [k, d] of [...await Store.readAnn(i.id)].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))) if (k.startsWith('a~')) for (const o of d.o) if (o.t === 'q' && !o.x1 && o.r) L.push($t('[옮길 문장, {0}쪽] {1}{2}', i.first ? +i.first + +k.split('~')[1].slice(1) - 1 : k.split('~')[1].slice(1), o.x, o.v ? ' → ' + o.v : ''));
+    for (const [k, d] of [...await Store.readAnn(i.id)].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))) if (k.startsWith('a~') && !isCut(i, k)) for (const o of d.o) if (o.t === 'q' && !o.x1 && o.r) L.push($t('[옮길 문장, {0}쪽] {1}{2}', i.first ? +i.first + +k.split('~')[1].slice(1) - 1 : k.split('~')[1].slice(1), o.x, o.v ? ' → ' + o.v : ''));
     return { ...i.bib, title: titleOf(i), keywords: [...new Set([...(i.bib?.keywords || []), ...(i.topics || [])])], notes: L.join('\n') };
   }
   async function refs(list, name) {
@@ -70,7 +70,7 @@ const Exp = (() => {
     const P = PDFLib, doc = src ? await P.PDFDocument.load(src.slice(0), { updateMetadata: false }) : await P.PDFDocument.create(), pj = src ? await V.loadPDF(src) : null;
     if (src) {
       const orig = doc.getPages(); pages.forEach(p => { p._pg = p.n ? orig[p.n - 1] : null; });
-      if (it.order || part) { // 쪽 순서를 바꿨으면 원본 쪽을 모두 떼어 새 순서로 붙인다. 묶음에서 물려받던 값은 쪽에 직접 적어 둔다
+      if (it.order || part || it.cut?.length) { // 쪽 순서를 바꿨으면 원본 쪽을 모두 떼어 새 순서로 붙인다. 묶음에서 물려받던 값은 쪽에 직접 적어 둔다
         for (const g of orig) for (const k of ['Resources', 'MediaBox', 'CropBox', 'Rotate']) { const n = P.PDFName.of(k), v = g.node.getInheritableAttribute(n); if (v) g.node.set(n, v); }
         while (doc.getPageCount()) doc.removePage(doc.getPageCount() - 1); pages.filter(p => p.n).forEach(p => doc.addPage(p._pg));
       }
@@ -111,10 +111,10 @@ const Exp = (() => {
   const PDF = b => new Blob([b], { type: 'application/pdf' });
   /** 고른 페이지를 내보낸다. page: 'cur' 지금 페이지, 'all' 모두, 없으면 노트는 빼고. doc: 정리 페이지. fmt: 'pdf' | 'jpg' */
   async function out({ page = 'all', doc = Doc.on(V.it), fmt = 'pdf' } = {}) {
-    const it = V.it, t = safe(titleOf(it)), one = page === 'cur', name = !page ? $t('{0} 정리', t) : one ? t + ' ' + safe(V.name(V.cur)) : $t('{0} 필기', t); toast(fmt === 'jpg' ? $t('JPG를 만드는 중') : $t('PDF를 만드는 중')); V.flush();
+    const it = V.it, t = safe(titleOf(it)), some = Array.isArray(page), one = page === 'cur', name = !page ? $t('{0} 정리', t) : one || some && page.length === 1 ? t + ' ' + safe(V.name(one ? V.cur : page[0])) : $t('{0} 필기', t); toast(fmt === 'jpg' ? $t('JPG를 만드는 중') : $t('PDF를 만드는 중')); V.flush();
     try {
       let b; if (!page) { const d = await PDFLib.PDFDocument.create(); await docPages(d); b = await d.save(); }
-      else { const src = it.hasPdf ? await Store.getPDF(it) : null; if (it.hasPdf && !src) return toast($t('원본 PDF가 이 기기에 없습니다')); b = await annotated(src, one ? [V.cur] : V.pages, it, one, doc); }
+      else { const src = it.hasPdf ? await Store.getPDF(it) : null; if (it.hasPdf && !src) return toast($t('원본 PDF가 이 기기에 없습니다')); b = await annotated(src, some ? page : one ? [V.cur] : V.pages, it, one || some, doc); }
       if (fmt !== 'jpg') return await save(name + '.pdf', PDF(b));
       const l = await jpgs(b, name); if (l.length === 1) await save(l[0][0], l[0][1]); else if (dl?.saveAll) await dl.saveAll(l.map(([filename, data]) => ({ filename, data }))); else await save(name + '.zip', await Zip.pack(l));
     } catch (e) { if (/encrypt/i.test(e?.message || '')) toast($t('암호로 보호된 PDF라 필기를 넣어 내보낼 수 없습니다')); else if (!e?.code) { console.error(e); toast($t('내보내지 못했습니다: {0}', e?.message || '')); } }
@@ -162,13 +162,13 @@ const Exp = (() => {
   }
   // 읽기 화면의 내보내기: 어떤 페이지를, 어떤 형식으로. 글·원본·서지는 아래에 따로 둔다
   let fmt = 'pdf';
-  function share() {
-    const it = V.it, D = Doc.on(it), box = h('div', { class: 'steps' }); let page = V.pages.length ? 'all' : '', doc = D;
+  function share(list) {
+    const it = V.it, D = !!Doc.on(it), box = h('div', { class: 'steps' }); let page = list || (V.pages.length ? 'all' : ''), doc = list ? false : D;
     const chip = (n, sub, on, f) => h('button', { type: 'button', class: 'chip', 'aria-pressed': on, onclick: () => { f(); draw(); } }, n, sub && h('small', {}, ' ' + sub));
     const go = btn($t('내보내기'), () => { m.done(); out({ page, doc, fmt }); }, 'primary');
     const draw = () => {
-      go.disabled = !page && !doc; fill(box, h('h3', {}, $t('페이지')), h('div', { class: 'chips' }, V.cur && chip($t('현재 페이지'), V.name(V.cur), page === 'cur', () => { page = page === 'cur' ? '' : 'cur'; }), V.pages.length > 0 && chip($t('전체 페이지'), $t('{0}쪽', V.pages.length), page === 'all', () => { page = page === 'all' ? '' : 'all'; }), D && chip($t('정리 페이지'), '', doc, () => { doc = !doc; })),
-        h('h3', {}, $t('형식')), segs([['pdf', 'PDF'], ['jpg', 'JPG']], fmt, v => { fmt = v; draw(); }, $t('형식')), h('h3', {}, $t('다른 파일')), h('div', { class: 'opts' }, rest));
+      go.disabled = !page && !doc; fill(box, h('h3', {}, $t('페이지')), h('div', { class: 'chips' }, list && chip(list.length === 1 ? V.name(list[0]) : $t('고른 쪽'), list.length > 1 ? $t('{0}쪽 고름', list.length) : '', page === list, () => { page = page === list ? '' : list; }), !list && V.cur && chip($t('현재 페이지'), V.name(V.cur), page === 'cur', () => { page = page === 'cur' ? '' : 'cur'; }), V.pages.length > 0 && chip($t('전체 페이지'), $t('{0}쪽', V.pages.length), page === 'all', () => { page = page === 'all' ? '' : 'all'; }), D && chip($t('정리 페이지'), '', doc, () => { doc = !doc; })),
+        h('h3', {}, $t('형식')), segs([['pdf', 'PDF'], ['jpg', 'JPG']], fmt, v => { fmt = v; draw(); }, $t('형식')), !list && [h('h3', {}, $t('다른 파일')), h('div', { class: 'opts' }, rest)]);
     };
     const rest = [[$t('나의 노트 파일 저장'), $t('다시 불러와 필기까지 이어서 고칠 수 있는 {0} 파일입니다', EXT), () => { Doc.flush(); Panel.flush(); backup(true, [it]); }], [$t('정리 노트 저장 (글)'), $t('정리 칸, 단어, 메모를 글로 모읍니다'), notes], it.hasPdf && [$t('원본 PDF 저장'), $t('필기가 없는 처음 파일입니다'), original], TYPES[it.kind].cite && [$t('EndNote로 내보내기'), $t('서지와 정리 내용을 EndNote용 파일로 만듭니다'), () => library([it])]].filter(Boolean).map(([t, d, f]) => h('button', { type: 'button', class: 'orow', onclick: () => { m.done(); f(); } }, h('span', {}, h('b', {}, t), h('small', {}, d)), icon('chev')));
     draw(); const m = modal($t('내보내기'), box, [go]);

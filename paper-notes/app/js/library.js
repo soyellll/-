@@ -32,7 +32,7 @@ const Lib = (() => {
   }
   // '추가'와 '설정'의 목록은 어느 카테고리에서 눌러도 같다. 논문을 꺼 두면 논문 전용 두 줄만 빠진다
   const paper = () => shown().includes('paper');
-  const addMenu = e => menu(e.currentTarget, [{ label: $t('PDF 불러오기'), do: () => pick('application/pdf,.pdf') }, { label: $t('사진 불러오기'), do: () => Media.photos(take) }, { label: $t('빈 노트 만들기'), do: blankDlg }, paper() && '-', paper() && PM.on() && { label: $t('PubMed에서 논문 찾기'), do: () => pubmed() }, paper() && { label: $t('EndNote 파일 불러오기'), do: pick }]);
+  const addMenu = e => menu(e.currentTarget, [{ label: $t('PDF 불러오기'), do: () => pick('application/pdf,.pdf') }, { label: $t('사진 불러오기'), do: () => Media.photos(take) }, { label: $t('빈 노트 만들기'), do: blankDlg }, paper() && '-', paper() && PM.on() && { label: $t('PubMed에서 논문 찾기'), do: () => pubmed() }, paper() && { label: $t('EndNote 파일 불러오기'), do: () => pick() }, '-', { label: $t('예시로 연습하기'), do: () => Sample.choose($('#badd')) }]);
   const setMenu = e => menu(e.currentTarget, [{ label: $t('카테고리 편집'), do: Cats.settings }, { label: $t('모은 단어'), do: Words.open }, '-', { label: $t('백업'), do: () => Exp.backupDlg(pick, paper() && papersOut) }, { label: $t('사용법'), do: App.help }, Pro.sells && { label: $t('평생 이용권'), do: () => Pro.open() }, '-', h('label', { class: 'mrow' }, h('span', {}, $t('언어')), h('select', { id: 'lang', onchange: e => speak(e.target.value) }, [['', $t('시스템 설정 따름')], ...Object.entries(LANGS).map(([k, v]) => [k, v[0]])].map(([k, n]) => h('option', { value: k, selected: k === MYLANG }, n))))]);
   // 문구는 화면을 만들 때 정해지므로, 언어를 바꾸면 저장을 마치고 화면을 다시 연다
   const speak = async k => { if (k === MYLANG) return; pref.set('lang', k); for (let i = 0; i < 50 && Store.state.pending; i++) await sleep(100); location.reload(); };
@@ -91,11 +91,11 @@ const Lib = (() => {
   function welcome() {
     const W = { all: [$t('읽을 자료를 넣어 보세요'), $t('논문은 서지와 참고문헌까지, 전공서적은 목차와 단원 정리, 악보는 메트로놈과 연습 기록이 함께 열립니다.')], paper: [$t('첫 논문을 넣어 보세요'), $t('PDF를 고르면 저자·연도·제목을 PubMed에서 채웁니다. EndNote에서 내보낸 파일도 넣을 수 있습니다.')], study: [$t('공부할 자료를 넣어 보세요'), $t('전공서적과 수업 자료를 넣거나, 빈 노트를 만들어 바로 쓸 수 있습니다.')], exam: [$t('첫 기출문제를 넣어 보세요'), $t('시험일과 제한 시간을 적어 두면 디데이와 남은 시간이 보이고, OMR에 답을 표시한 뒤 채점할 수 있습니다.')], score: [$t('첫 악보를 넣어 보세요'), $t('한 쪽씩 넘기며 보고, 메트로놈과 연습 기록을 함께 씁니다.')] }[S.sp] || (clinOf(S.sp) ? [$t('첫 케이스를 적어 보세요'), $t('준비, 과정, 소견, 배운 점을 적어 둡니다. 수술명이나 진단명이 같은 지난 케이스에서 배운 점도 함께 보입니다.')] : 0) || [$t('첫 {0} 자료를 넣어 보세요', SPACES[S.sp].name), $t('PDF를 넣거나 빈 노트를 만들어 바로 쓸 수 있습니다.')];
     const s = icon(''); s.setAttribute('viewBox', '0 0 190 150'); s.removeAttribute('class'); s.firstChild.setAttribute('d', ART[S.sp] || ART.all);
-    return h('div', { class: 'welcome' }, s, h('h2', {}, W[0]), h('p', {}, W[1]), h('div', { class: 'link' }, clinOf(S.sp) ? btn($t('새 케이스'), blankDlg, 'primary') : null, btn($t('PDF 불러오기'), () => pick('application/pdf,.pdf'), clinOf(S.sp) ? '' : 'primary'), !clinOf(S.sp) && btn($t('빈 노트 만들기'), blankDlg), !Store.live().length && btn($t('예시로 연습하기'), () => Sample.open())));
+    return h('div', { class: 'welcome' }, s, h('h2', {}, W[0]), h('p', {}, W[1]), h('div', { class: 'link' }, clinOf(S.sp) ? btn($t('새 케이스'), blankDlg, 'primary') : null, btn($t('PDF 불러오기'), () => pick('application/pdf,.pdf'), clinOf(S.sp) ? '' : 'primary'), !clinOf(S.sp) && btn($t('빈 노트 만들기'), blankDlg), btn($t('예시로 연습하기'), e => Sample.choose(e.currentTarget))));
   }
 
   // ── 불러오기: PDF, EndNote/PubMed 파일, 백업을 내용으로 구분한다
-  const pick = only => { const f = $('#file'); f.value = ''; f.accept = typeof only === 'string' ? only : ''; f.click(); };
+  const pick = (only, own) => { const pdf = typeof only === 'string'; if (Tour.on && !own) return Sample.ask(pdf ? 'pdf' : 'ref', () => pick(only, true), take); const f = $('#file'); f.value = ''; f.accept = pdf ? only : ''; f.click(); };
   /** 백업 파일 하나를 지금 자료와 합친다 */
   async function restore(f) { if (!await ask($t('백업을 불러올까요?'), $t('지금 있는 자료는 그대로 두고 합칩니다.'), $t('불러오기'))) return; try { await Exp.restoreZip(f); } catch (e) { modal($t('읽지 못한 파일'), h('p', {}, `${f.name}: ${e.message}`)); } render(); }
   async function take(files) {
@@ -121,22 +121,24 @@ const Lib = (() => {
     const it = newItem(kind, { title: f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ') }); it.title = it.bib.title; if (topic?.trim()) it.topics = [topic.trim()]; if (kind === 'exam') it.ex = { c: 5, ...ex }; mark(it);
     try {
       const buf = await f.arrayBuffer(); let use = it; await (await V.loadPDF(buf)).destroy(); // 깨졌거나 암호가 걸린 파일은 여기서 걸러진다
-      if (kind === 'paper') { toast($t('서지 정보를 찾는 중')); const id = await probe(buf).catch(e => { if (e?.name === 'PasswordException') throw e; return null; }); if (id) { const have = Store.live().find(i => i.kind === 'paper' && !i.hasPdf && Bib.same(i.bib, id.sure || { doi: id.doi, title: id.title })); if (have) { use = have; if (topic?.trim()) use.topics = [...new Set([...use.topics || [], topic.trim()])]; } else if (id.sure) { it.bib = { ...it.bib, ...id.sure }; it.first = firstPage(id.sure.pages); } else { if (id.title.length > 15) it.bib.title = id.title; it.bib.doi = id.doi; } toast(have ? $t('서재에 있던 문헌에 PDF를 붙였습니다') : id.sure ? $t('PubMed에서 서지를 채웠습니다') : $t('PubMed에서 확실한 짝을 찾지 못했습니다. 정리 칸에서 찾아 넣을 수 있습니다.')); } }
+      if (kind === 'paper') { toast($t('서지 정보를 찾는 중')); const id = f.bib ? { sure: f.bib } : await probe(buf).catch(e => { if (e?.name === 'PasswordException') throw e; return null; }); if (id) { const have = Store.live().find(i => i.kind === 'paper' && !i.hasPdf && Bib.same(i.bib, id.sure || { doi: id.doi, title: id.title })); if (have) { use = have; if (topic?.trim()) use.topics = [...new Set([...use.topics || [], topic.trim()])]; } else if (id.sure) { it.bib = { ...it.bib, ...id.sure }; it.first = firstPage(id.sure.pages); } else { if (id.title.length > 15) it.bib.title = id.title; it.bib.doi = id.doi; } toast(have ? $t('서재에 있던 문헌에 PDF를 붙였습니다') : f.bib ? $t('서지를 채웠습니다') : id.sure ? $t('PubMed에서 서지를 채웠습니다') : $t('PubMed에서 확실한 짝을 찾지 못했습니다. 정리 칸에서 찾아 넣을 수 있습니다.')); } }
       await Store.putPDF(use, buf); if (use.ex) Exam.share(use.ex, use); if (use.local === 2) toast($t('32MB가 넘어 원본은 이 기기에만 저장됩니다. 필기는 계정에 저장됩니다.')); return use;
     } catch (e) { modal($t('불러오지 못했습니다'), h('p', {}, `${f.name}: ${e?.name === 'PasswordException' ? $t('암호가 걸린 PDF입니다. 암호를 푼 파일로 다시 넣어 주세요.') : e?.name === 'InvalidPDFException' ? $t('파일이 깨져 있습니다. 다시 내려받아 주세요.') : e?.message || $t('오류')}`)); return null; }
   }
   async function probe(buf) { const d = await V.loadPDF(buf); try { const old = V.pdf, lines = []; const meta = (await d.getMetadata().catch(() => null))?.info?.Title; for (let n = 1; n <= Math.min(2, d.numPages); n++) lines.push(...await linesOf(d, n)); V.pdf = old; return await PM.identify(lines, meta); } finally { d.destroy(); } }
   async function linesOf(d, n) { const o = { pdf: V.pdf, pages: V.pages }; V.pdf = d; V.pages = []; try { return await V.lines(n); } finally { V.pdf = o.pdf; V.pages = o.pages; } }
-  async function attach(it) { const f = $('#file1'); f.value = ''; f.onchange = async () => { if (!f.files[0]) return; const b = await f.files[0].arrayBuffer(); try { await (await V.loadPDF(b)).destroy(); } catch { return toast($t('열 수 없는 PDF입니다')); } await Store.misc.del('misc', 'sizes|' + it.id); await Store.misc.del('misc', 'thumb|' + it.id); thumbs.delete(it.id); await Store.putPDF(it, b); App.open(it); }; f.click(); }
+  async function attach(it) { const f = $('#file1'); f.value = ''; f.onchange = async () => { if (!f.files[0]) return; const b = await f.files[0].arrayBuffer(); try { await (await V.loadPDF(b)).destroy(); } catch { return toast($t('열 수 없는 PDF입니다')); } await Store.misc.del('misc', 'sizes|' + it.id); await Store.misc.del('misc', 'thumb|' + it.id); thumbs.delete(it.id); if (it.cut) it.cut = it.cut.filter(k => k[0] === 'b'); await Store.putPDF(it, b); App.open(it); }; f.click(); }
 
   // 열어 둔 노트에 PDF의 쪽을 이어 넣는다. 있던 쪽의 번호와 필기는 그대로 두고, 자리는 지금 쪽 다음이다
-  const pickPages = after => Media.choose(l => addPages(l, after), 'application/pdf,.pdf');
-  async function addPages(files, after) {
+  const pickPages = (after, then) => Media.choose(l => addPages(l, after).then(then), 'application/pdf,.pdf');
+  /** 이 노트의 PDF 쪽 하나를 바로 뒤에 한 번 더 넣는다 */
+  const copyPage = async p => { const b = await Store.getPDF(V.it).catch(() => null); return b ? addPages([new Blob([b])], p, [p.n - 1]) : toast($t('원본 PDF가 이 기기에 없어 쪽을 더할 수 없습니다')); };
+  async function addPages(files, after, only) {
     const it = V.it, at = (after || V.cur)?.key; if (!it) return; const D = PDFLib.PDFDocument;
     try {
       toast($t('PDF를 넣는 중')); const old = it.hasPdf ? await Store.getPDF(it).catch(() => null) : null; if (it.hasPdf && !old) return toast($t('원본 PDF가 이 기기에 없어 쪽을 더할 수 없습니다')); const doc = old ? await D.load(old.slice(0), { updateMetadata: false }) : await D.create(), n0 = doc.getPageCount();
-      for (const f of files) { const s = await D.load(await f.arrayBuffer()); for (const p of await doc.copyPages(s, s.getPageIndices())) doc.addPage(p); } const n = doc.getPageCount(), add = Array.from({ length: n - n0 }, (_, i) => 'p' + (n0 + i + 1)), buf = (await doc.save()).slice().buffer; if (V.it !== it) return; V.flush(); const keys = V.pages.map(p => p.key); keys.splice(keys.indexOf(at) + 1 || keys.length, 0, ...add); it.order = keys;
-      await Store.misc.del('misc', 'sizes|' + it.id); if (!n0) await Store.misc.del('misc', 'thumb|' + it.id); await Store.putPDF(it, buf); if (V.it !== it) return; await App.open(it, { p: add[0], y: 0 }); toast(it.local === 2 ? $t('{0}쪽을 넣었습니다. 32MB가 넘어 원본은 이 기기에만 저장됩니다.', add.length) : $t('{0}쪽을 넣었습니다', add.length));
+      for (const f of files) { const s = await D.load(await f.arrayBuffer()); for (const p of await doc.copyPages(s, only || s.getPageIndices())) doc.addPage(p); } const n = doc.getPageCount(), add = Array.from({ length: n - n0 }, (_, i) => 'p' + (n0 + i + 1)), buf = (await doc.save()).slice().buffer; if (V.it !== it) return; V.flush(); const keys = V.pages.map(p => p.key); keys.splice(keys.indexOf(at) + 1 || keys.length, 0, ...add); it.order = keys;
+      await Store.misc.del('misc', 'sizes|' + it.id); if (!n0) await Store.misc.del('misc', 'thumb|' + it.id); await Store.putPDF(it, buf); if (V.it !== it) return; await App.open(it, { p: add[0], y: 0 }); if (only) return add; toast(it.local === 2 ? $t('{0}쪽을 넣었습니다. 32MB가 넘어 원본은 이 기기에만 저장됩니다.', add.length) : $t('{0}쪽을 넣었습니다', add.length));
     } catch (e) { console.warn(e); toast(/encrypt/i.test(e?.message || '') ? $t('암호가 걸린 PDF라 넣을 수 없습니다') : $t('PDF를 넣지 못했습니다. 파일이 깨졌을 수 있습니다.')); }
   }
   // 노트를 보는 중에 놓거나 붙여넣은 파일: PDF면 이 노트에 넣을지, 새 자료로 둘지 묻는다
@@ -150,7 +152,7 @@ const Lib = (() => {
 
   // ── PubMed: target이 있으면 그 자료의 서지를 채우고, 없으면 서재에 담는다
   function pubmed(target) {
-    if (!PM.on()) return toast($t('PubMed 커넥터를 쓸 수 없는 화면입니다')); const q = h('input', { type: 'search', id: 'pmq', placeholder: $t('제목, 저자, DOI, PMID'), value: target ? target.bib?.doi || target.bib?.pmid || titleOf(target) : '', enterKeyHint: 'search' }), box = h('div', { class: 'pml' }), go = async () => {
+    if (!PM.on()) return toast($t('PubMed 커넥터를 쓸 수 없는 화면입니다')); const q = h('input', { type: 'search', id: 'pmq', placeholder: $t('제목, 저자, DOI, PMID'), value: target ? target.bib?.doi || target.bib?.pmid || titleOf(target) : Tour.on ? Sample.BIB.doi : '', enterKeyHint: 'search' }), box = h('div', { class: 'pml' }), go = async () => {
       if (!q.value.trim()) return; fill(box, h('p', { class: 'dim' }, $t('찾는 중')));
       try { const r = await PM.search(q.value); fill(box, !r.length && h('p', { class: 'empty' }, $t('결과가 없습니다. 낱말을 줄이거나 DOI로 찾아 보세요.')), r.map(b => { const have = Store.live().find(i => Bib.same(i.bib || {}, b)); return h('article', { class: 'ref' }, h('div', {}, h('strong', {}, b.title), h('p', {}, [Bib.byline(b), b.year, b.journal].filter(Boolean).join(' · ')), h('div', { class: 'acts' }, target ? h('button', { type: 'button', onclick: () => { target.bib = { ...target.bib, ...b }; target.first = firstPage(b.pages) || target.first; Store.putItem(target); m.done(); if (V.it === target) { Panel.show(); App.title(); App.page(); } render(); toast($t('서지를 채웠습니다')); } }, $t('이 서지로 채우기')) : have ? h('button', { type: 'button', onclick: () => { m.done(); App.open(have); } }, $t('서재에서 열기')) : h('button', { type: 'button', onclick: e => { const n = newItem('paper', b); if (S.topic && ['all', 'paper'].includes(S.sp)) n.topics = [S.topic]; Store.putItem(n); e.currentTarget.disabled = true; e.currentTarget.textContent = $t('담았습니다'); render(); } }, $t('서재에 담기')), b.doi && h('a', { href: 'https://doi.org/' + encodeURI(b.doi), target: '_blank', rel: 'noopener' }, 'DOI')), b.abstract && h('details', {}, h('summary', {}, $t('초록')), h('p', { class: 'abs' }, b.abstract)))); }), r.length ? h('p', { class: 'dim' }, $t('출처: PubMed. PDF 원문은 학술지나 도서관에서 받아 넣어 주세요.')) : null); }
       catch (e) { fill(box, h('p', { class: 'empty' }, PM.why(e))); }
@@ -178,5 +180,5 @@ const Lib = (() => {
     let t; Store.onchange(() => { clearTimeout(t); t = setTimeout(() => { status(); if (!$('#library').contains(document.activeElement) || document.activeElement.tagName !== 'SELECT') render(); }, 80); });
   }
   const only = f => { S.topic = S.st = ''; set({ f }); $('.shelf').scrollTop = 0; };
-  return { hay, restore, fresh, pickPages, addPages, drop, only, topics: topicDlg, init, render, select, take, addPDF, attach, pubmed, blankDlg, forget: id => thumbs.delete(id) };
+  return { space: () => S.sp, hay, restore, fresh, pickPages, addPages, copyPage, drop, only, topics: topicDlg, init, render, select, take, addPDF, attach, pubmed, blankDlg, forget: id => thumbs.delete(id) };
 })();

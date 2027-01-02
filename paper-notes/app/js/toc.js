@@ -56,9 +56,11 @@ const Toc = (() => {
   if (typeof document !== 'undefined') document.addEventListener('selectionchange', () => { if (!$('#tbar')?.hidden) show(); });
   /** PDF에서 고른 글 */
   function text(p, s) { V.add(p, { t: 'o', at: 1, x: s.r[0][0], y: s.r[0][1], l: 0, v: s.x.replace(/\s+/g, ' ').trim().slice(0, 200) }); done($t('목차에 넣었습니다'), true); }
+  /** 쪽 편집에서 고른 쪽을 목차에 넣는다 */
+  const page = (p, after) => dlg($t('목차에 넣기'), { v: '' }, (v, l) => { V.add(p, { t: 'o', at: 1, x: 0, y: 0, l, v: v || V.name(p) }); done($t('목차에 넣었습니다')); after?.(); });
   const go = e => { V.jump(e.p.key, e.y, e.x); if (e.i != null) setTimeout(() => { if (V.pages.includes(e.p)) V.goto({ p: e.p.key, y: Math.max(0, lineY(e.p, e.i, 1) - 90) }); }, 350); };
   function rows(leave, edit) {
     return (V.it?.kind === 'score' ? Song.rows(leave) : []).concat(list().map(e => h('div', { class: 'tr', style: `--l:${e.l}` }, h('button', { type: 'button', class: 'tl', onclick: () => leave(() => go(e)) }, e.v ? h('span', {}, e.v) : mini(e), h('small', {}, V.name(e.p))), edit && e.o && ibtn($t('목차 항목 고치기'), 'more', q => menu(q.currentTarget, [{ label: $t('이름과 단계'), do: () => dlg($t('목차 고치기'), { ...e, ink: !!e.ss }, (v, l) => { V.edit(e.op, e.o, { v, l }); Panel.toc(); }) }, { label: $t('목차에서 빼기'), do: () => { V.remove(e.op, e.o); done($t('목차에서 뺐습니다'), true); } }]), 'tiny'))));
   }
-  return { list, rows, track, pick, can, at, press, text };
+  return { list, rows, track, pick, can, at, press, text, page };
 })();

@@ -37,7 +37,7 @@ const Cal = (() => {
   /** 글 쪽 하나하나에 적은 기한 */
   async function sheet(i) {
     const add = []; if (V.it?.id === i.id && V.pages.length) for (const p of V.pages) { const o = p.objs.get('body'); if (o?.v) add.push(...Due.rowsOf(i, '', o.v).map(r => ({ ...r, p: p.key }))); }
-    else for (const [k, d] of await Store.readAnn(i.id)) if (k.startsWith('a~')) for (const o of d.o || []) if (o.t === 'b' && !o.x1 && o.v) add.push(...Due.rowsOf(i, '', o.v).map(r => ({ ...r, p: k.split('~')[1] }))); return add;
+    else for (const [k, d] of await Store.readAnn(i.id)) if (k.startsWith('a~') && !isCut(i, k)) for (const o of d.o || []) if (o.t === 'b' && !o.x1 && o.v) add.push(...Due.rowsOf(i, '', o.v).map(r => ({ ...r, p: k.split('~')[1] }))); return add;
   }
   // 글 노트에 적은 기한은 필기와 함께 저장되어 있어, 창을 연 뒤에 읽어 온다
   async function more() {
