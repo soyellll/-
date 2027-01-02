@@ -22,7 +22,7 @@ class AlbumBook {
     this.libraryColumns = 5,
     this.photoColumns = 3,
     this.albumSize = 1,
-    this.adFreeUntil,
+    this.fullAdFreeUntil,
   }) : names = names ?? {},
        trips = trips ?? [],
        phone = phone ?? {},
@@ -49,8 +49,8 @@ class AlbumBook {
   static const albumSizes = 4;
   int albumSize;
 
-  /// 보상형 광고를 본 뒤 다른 광고를 쉬는 때까지.
-  DateTime? adFreeUntil;
+  /// 보상형 광고를 본 뒤 전체 화면 광고를 쉬는 때까지.
+  DateTime? fullAdFreeUntil;
 
   Map<String, Object?> toJson() => {
     'names': names,
@@ -69,7 +69,7 @@ class AlbumBook {
     'libraryColumns': libraryColumns,
     'photoColumns': photoColumns,
     'albumSize': albumSize,
-    'adFreeUntil': ?adFreeUntil?.millisecondsSinceEpoch,
+    'fullAdFreeUntil': ?fullAdFreeUntil?.millisecondsSinceEpoch,
   };
 
   factory AlbumBook.fromJson(Object? json) {
@@ -95,7 +95,7 @@ class AlbumBook {
         final int n when n >= 0 && n < albumSizes => n,
         _ => 1,
       },
-      adFreeUntil: switch (j['adFreeUntil']) {
+      fullAdFreeUntil: switch (j['fullAdFreeUntil']) {
         final int ms => DateTime.fromMillisecondsSinceEpoch(ms),
         _ => null,
       },

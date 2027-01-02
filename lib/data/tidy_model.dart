@@ -221,21 +221,21 @@ class TidyModel extends ChangeNotifier {
 
   /// 전체 화면 광고를 띄울 차례인지. 띄울 차례면 처음부터 다시 센다.
   bool takeAdBreak() {
-    if (adFree || _tidied.length < 30) return false;
+    if (fullAdFree || _tidied.length < 30) return false;
     _tidied.clear();
     return true;
   }
 
-  static const _adFreeFor = Duration(hours: 24);
+  static const _fullAdFreeFor = Duration(hours: 24);
 
-  /// 보상형 광고를 봐서 다른 광고를 쉬는 중인지. 휴대폰 시계를 되돌려도 24시간을 넘기지 않는다.
-  bool get adFree => switch (_book.adFreeUntil?.difference(_now())) {
-    final left? => left > Duration.zero && left <= _adFreeFor,
+  /// 보상형 광고를 봐서 전체 화면 광고를 쉬는 중인지. 휴대폰 시계를 되돌려도 24시간을 넘기지 않는다.
+  bool get fullAdFree => switch (_book.fullAdFreeUntil?.difference(_now())) {
+    final left? => left > Duration.zero && left <= _fullAdFreeFor,
     null => false,
   };
 
-  void earnAdFree() {
-    _book.adFreeUntil = _now().add(_adFreeFor);
+  void earnFullAdFree() {
+    _book.fullAdFreeUntil = _now().add(_fullAdFreeFor);
     notifyListeners();
     _saveBook().ignore();
   }

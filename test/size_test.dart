@@ -335,12 +335,12 @@ void main() {
     await t.drag(find.byType(CustomScrollView).last, const Offset(0, -4000));
     await settle(t);
     expect(t.getRect(find.byType(PhotoThumb).last).bottom, lessThan(t.getRect(banner).top));
-    m.earnAdFree();
+    m.earnFullAdFree();
     await settle(t);
-    expect(banner, findsNothing, reason: '보상으로 쉬는 중');
+    expect(banner, findsOneWidget, reason: '보상을 받아도 띠는 남는다');
   });
 
-  testWidgets('정리를 시작하면 보상형 광고를 권하고, 끝까지 봤을 때만 다른 광고가 쉰다', (t) async {
+  testWidgets('정리를 시작하면 보상형 광고를 권하고, 끝까지 봤을 때만 전체 화면 광고가 쉰다', (t) async {
     addTearDown(() => ads = null);
     final fake = ads = FakeAds();
     await launch(t);
@@ -355,13 +355,13 @@ void main() {
     await offer(99, null);
     expect(find.text('광고 보기'), findsNothing, reason: '금방 끝나는 정리');
     await offer(100, '괜찮아요');
-    expect((fake.rewards, m.adFree), (0, false));
+    expect((fake.rewards, m.fullAdFree), (0, false));
     await offer(100, '광고 보기');
-    expect((fake.rewards, m.adFree), (1, false), reason: '중간에 닫음');
+    expect((fake.rewards, m.fullAdFree), (1, false), reason: '중간에 닫음');
     fake.watched = true;
     await offer(100, '광고 보기');
-    expect((fake.rewards, m.adFree), (2, true));
-    expect(find.text('24시간 동안 다른 광고가 나오지 않아요.'), findsOneWidget);
+    expect((fake.rewards, m.fullAdFree), (2, true));
+    expect(find.text('24시간 동안 전체 화면 광고가 나오지 않아요.'), findsOneWidget);
     await offer(100, null);
     expect(find.text('광고 보기'), findsNothing, reason: '쉬는 중');
   });
@@ -412,7 +412,7 @@ void main() {
     expect(fakeShown, 1, reason: '같은 사진은 한 번만 센다');
     await swipe(ids.skip(30).take(5));
     expect(fakeShown, 0);
-    m.earnAdFree();
+    m.earnFullAdFree();
     await swipe(ids.skip(40).take(40));
     expect(fakeShown, 0, reason: '쉬는 중');
   });
@@ -427,17 +427,17 @@ void main() {
     );
     final a = open();
     await a.start();
-    expect(a.adFree, isFalse);
-    a.earnAdFree();
+    expect(a.fullAdFree, isFalse);
+    a.earnFullAdFree();
     await Future<void>.delayed(const Duration(milliseconds: 100));
     clock = now.add(const Duration(hours: 23));
     final b = open();
     await b.start();
-    expect(b.adFree, isTrue);
+    expect(b.fullAdFree, isTrue);
     clock = now.add(const Duration(hours: 24));
-    expect(b.adFree, isFalse);
+    expect(b.fullAdFree, isFalse);
     clock = now.subtract(const Duration(days: 30));
-    expect(b.adFree, isFalse, reason: '시계를 되돌림');
+    expect(b.fullAdFree, isFalse, reason: '시계를 되돌림');
   });
 }
 

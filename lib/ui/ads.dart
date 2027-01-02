@@ -34,7 +34,7 @@ class AdShelf extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (ads) {
-    final ads? when show && !ModelScope.of(context).adFree => ColoredBox(
+    final ads? when show => ColoredBox(
       color: context.paper,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -54,7 +54,7 @@ class AdShelf extends StatelessWidget {
 /// 보상형 광고는 미리 보상을 알리고, 직접 골랐을 때만 띄워야 한다(애드몹 정책).
 Future<void> offerAd(BuildContext context, int n) async {
   final ads_ = ads, m = ModelScope.read(context);
-  if (ads_ == null || n < 100 || m.adFree || !ads_.rewardReady) return;
+  if (ads_ == null || n < 100 || m.fullAdFree || !ads_.rewardReady) return;
   final yes = await showDialog<bool>(
     context: context,
     builder: (context) => AskWindow(
@@ -63,15 +63,15 @@ Future<void> offerAd(BuildContext context, int n) async {
         SoftButton(onPressed: () => Navigator.pop(context), child: Text(tr('괜찮아요'))),
         FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('광고 보기'))),
       ],
-      child: Text(tr('끝까지 보면 24시간 동안 다른 광고가 나오지 않아요.\n보지 않아도 정리는 계속돼요.')),
+      child: Text(tr('끝까지 보면 24시간 동안 전체 화면 광고가 나오지 않아요.\n보지 않아도 정리는 계속돼요.')),
     ),
   );
   if (yes != true || !context.mounted) return;
   if (!await ads_.reward(context)) return;
-  m.earnAdFree();
+  m.earnFullAdFree();
   if (!context.mounted) return;
   ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(tr('24시간 동안 다른 광고가 나오지 않아요.'))));
+      .showSnackBar(SnackBar(content: Text(tr('24시간 동안 전체 화면 광고가 나오지 않아요.'))));
 }
 
 /// 정리를 마치고 나온 자리에서 부른다. 그동안 30장 넘게 정리했으면 전체 화면 광고를 한 번 띄운다.
