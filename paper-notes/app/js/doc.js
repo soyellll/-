@@ -83,7 +83,8 @@ const Blocks = (() => {
           const more = parts.slice(1).map(s => { const q = line(s); return q.t === 'p' && (LIST.includes(b.t) || F && (b.t === 'dec' || b.t === 'ask')) ? { t: b.t, n: b.n, v: s, c: b.c } : q.t === 'p' && b.t === 'p' && b.c ? { ...q, c: b.c } : q; }); b.v = parts[0]; l.splice(i + 1, 0, ...more);
           const k = i + before.length - 1; draw(k, Math.max(0, before.at(-1).length - ((parts[k - i]?.length || 0) - l[k].v.length))); return emit();
         }
-        if (b.t === 'p') { const q = line(e.value); if (q.t !== 'p') { Object.assign(b, q, { c: b.c || q.c }); if (q.t === 'hr') { l.splice(i + 1, 0, { t: 'p', n: 0, v: '' }); draw(i + 1, 0); } else draw(i, 0); return emit(); } }
+        const list = !F && LIST.includes(b.t); if (b.t === 'p' || list) { const q = line(e.value); if (q.t !== 'p' && (!list || q.t !== b.t && e.selectionStart === e.value.length - q.v.length)) { Object.assign(b, q, { c: b.c || q.c, n: list && LIST.includes(q.t) ? b.n : q.n }); // 목록의 새 줄에서도 다른 모양으로 바꿀 수 있다
+          if (q.t === 'hr') { l.splice(i + 1, 0, { t: 'p', n: 0, v: '' }); draw(i + 1, 0); } else draw(i, 0); return emit(); } }
         if (e.value === '/') menu(e, (F ? Object.entries(F).map(([t, x]) => [t, x[0]]) : [['todo', $t('체크리스트')], ['li', $t('글머리 목록')], ['num', $t('번호 목록')], ['h', $t('제목1')], ['h2', $t('제목2')], ['h3', $t('제목3')], ['quote', $t('인용')], ['hr', $t('구분선')]]).map(([t, n]) => ({ label: n, do: () => { b.v = ''; turn(i, t); } }))); else if (popAt === e) closeMenu();
         put();
       });
@@ -153,7 +154,7 @@ const Doc = (() => {
     fill($('.dsheet', el), h('p', { class: 'dkind' }, icon(SPACES[spaceOf(it.kind)]?.ic || 'file'), T.name + (isPt(it) ? $t(' · 프로토콜') : '')), Grp.strip(it), ti,
       h('div', { class: 'dprops' }, props(it, again), T.bib.includes('date') && h('label', { class: 'prow' }, h('span', {}, $t('날짜')), h('input', { type: 'date', class: 'pval', value: it.bib?.date || '', 'aria-label': $t('날짜'), onchange: e => { (it.bib ||= Bib.blank()).date = e.target.value; later(); } })),
         !isPt(it) && h('div', { class: 'prow' }, h('span', {}, $t('상태')), h('button', { type: 'button', class: 'pval', 'aria-label': $t('진행 상태'), onclick: e => pickSt(e.currentTarget, it, again) }, $t(it.st))),
-        h('div', { class: 'prow' }, h('span', {}, $t('주제')), h('button', { type: 'button', class: 'pval' + (it.topics?.length ? '' : ' none'), 'aria-label': $t('주제'), onclick: e => pickTopic(e.currentTarget, it, again) }, it.topics?.length ? it.topics.join(', ') : $t('비어 있음')))),
+        it.kind === 'paper' && h('div', { class: 'prow' }, h('span', {}, $t('주제')), h('button', { type: 'button', class: 'pval' + (it.topics?.length ? '' : ' none'), 'aria-label': $t('주제'), onclick: e => pickTopic(e.currentTarget, it, again) }, it.topics?.length ? it.topics.join(', ') : $t('비어 있음')))),
       Case.past(it), fieldsOf(it).map(field), h('div', { class: 'dfound' }, found())); size(); Blocks.grow(el);
   }
   // ── PDF로 내보낼 그림. A4 한 장씩 그린다

@@ -20,7 +20,7 @@ const Stat = (() => {
   }
   const chip = (sp, l) => !!catOf(sp) && l.length > 1 && hchip('bars', $t('통계'), 0, () => open(sp));
   function open(sp) {
-    const P = TYPES[sp].p || [], N = P.filter(p => p[3] === 'n'), dims = [...P.filter(p => p[3] !== 'n').map(p => [p[0], p[1]]), ['month', $t('달')], ['st', $t('상태')], ['topic', $t('주제')]], all = Store.live().filter(i => i.kind === sp && !isPt(i)), key = 'stat.' + sp, S = { per: 'all', k: '', by: '', ...pref.get(key, {}) }, box = h('div', { class: 'stat' });
+    const P = TYPES[sp].p || [], N = P.filter(p => p[3] === 'n'), dims = [...P.filter(p => p[3] !== 'n').map(p => [p[0], p[1]]), ['month', $t('달')], ['st', $t('상태')]], all = Store.live().filter(i => i.kind === sp && !isPt(i)), key = 'stat.' + sp, S = { per: 'all', k: '', by: '', ...pref.get(key, {}) }, box = h('div', { class: 'stat' });
     const ok = k => dims.some(d => d[0] === k); if (!ok(S.k)) S.k = dims.find(d => count(all, d[0]).a.length)?.[0] || dims[0][0]; if (!ok(S.by) || S.by === S.k) S.by = '';
     const pickd = (v, f, id, extra = []) => h('select', { id, onchange: e => f(e.target.value) }, [...extra, ...dims].map(([k, n]) => h('option', { value: k, selected: k === v }, n)));
     const to = o => { Object.assign(S, o); if (S.by === S.k) S.by = ''; pref.set(key, S); draw(); };

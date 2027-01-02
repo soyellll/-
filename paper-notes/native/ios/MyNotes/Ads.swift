@@ -2,7 +2,7 @@
 import UIKit
 @preconcurrency import UserMessagingPlatform
 
-/// 무료로 쓰는 앱에서 PDF로 내보낼 때 나오는 전면 광고(AdMob). 평생 이용권을 사면 켜지 않는다.
+/// 무료로 쓰는 앱에서 PDF나 JPG로 내보낼 때 나오는 전면 광고(AdMob). 평생 이용권을 사면 켜지 않는다.
 /// 내보내기 창을 열기 전에는 구글에 아무것도 보내지 않는다. 맞춤형 광고, 추적 권한, 광고용 기기 번호(IDFA)를 쓰지 않는다.
 /// 광고가 없거나 늦거나 인터넷이 없으면 그냥 내보낸다.
 @MainActor

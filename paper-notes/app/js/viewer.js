@@ -77,7 +77,7 @@ const VM = new Map(); // 메모 요소
     };
     const p = (V.lent || Promise.resolve()).catch(() => {}).then(run); V.lent = p; p.catch(() => {}).then(() => { if (V.lent === p) V.lent = null; }); return p;
   };
-  V.close = async () => { Media.close();
+  V.close = async () => { Media.close(); Recall.leave();
     V.token = null; Doc.close(); flush(); V.ann?.stop(); V.ann = null; V.pages.forEach(unmount); V.pages = []; VM.clear(); hidePop(); V.pdf?.destroy(); V.pdf = null; V.sel = null; V.dock = null; V.kb = 0; V.it = null;
   };
   const kindsOf2 = out => { for (const b of V.it.blanks || []) { const p = b.k && out.find(q => q.key === 'b' + b.id); if (!p) continue; p.txt = b.k === 'text' ? 1 : 0; p.q = b.q || null; p.rec = b.k === 'rec' ? b : null; } };
@@ -96,7 +96,7 @@ const VM = new Map(); // 메모 요소
   }
   V.page = key => V.pages.find(p => p.key === key);
   // PDF가 없는 노트는 순서대로 1쪽, 2쪽. PDF 사이에 끼운 쪽은 PDF 쪽 번호를 흔들지 않게 따로 부른다
-  V.name = p => p.rec ? $t('백지 {0}차', p.rec.no) : p.n ? $t('{0}쪽', V.label(p.key)) : V.it?.hasPdf ? $t('추가한 쪽') : $t('{0}쪽', p.i + 1);
+  V.name = p => p.rec ? $t('백지 {0}차', p.rec.no) : p.n ? $t('{0}쪽', V.label(p.key)) : V.it?.hasPdf ? $t('추가한 쪽') : $t('{0}쪽', V.pages.filter(q => !q.rec && q.i < p.i).length + 1); // 백지는 쪽 번호에 세지 않는다
   // 쪽 이름: 논문은 실제 인쇄된 쪽 번호를 함께 보여 준다
   V.label = key => { const n = +String(key).slice(1); if (key[0] === 'b') return $t('빈 쪽'); const f = +(V.it?.first || 0); return f ? String(f + n - 1) : String(n); };
 
@@ -190,8 +190,9 @@ const VM = new Map(); // 메모 요소
   const closed = p => { const f = [...p.objs.values()].filter(o => o.t === 'f' && !o.o).sort((a, b) => a.y0 - b.y0), m = []; for (const o of f) { const l = m[m.length - 1]; if (l && o.y0 <= l.y1 + 2) { l.y1 = Math.max(l.y1, o.y1); l.ids.push(o.id); } else m.push({ y0: o.y0, y1: o.y1, ids: [o.id] }); } return m; };
   function layout() {
     if (!V.it) return;
-    Doc.place(); V.docH = Doc.height; const z = V.z; let top = 58 + (V.docH ? V.docH + GAP : 0), prevAll = null; const W = V.pages.length ? V.ml + wide() + V.mr : 0; // 정리 페이지가 있으면 첫 쪽은 그 아래에서 시작한다
+    Doc.place(); V.docH = Doc.height; const z = V.z; let top = (V.solo && innerWidth <= 640 ? 104 : 58) + (V.docH ? V.docH + GAP : 0), prevAll = null; const W = V.pages.length ? V.ml + wide() + V.mr : 0; // 정리 페이지가 있으면 첫 쪽은 그 아래에서 시작한다
     for (const p of V.pages) {
+      if (V.solo && p.key !== V.solo) { Object.assign(p, { all: true, segs: [{ y0: 0, y1: p.h, v: 0 }], creases: [], top, vh: 0, hd: 0, jn: false }); prevAll = null; continue; } // 백지학습은 한 쪽씩 본다(recall.js)
       const f = closed(p); p.all = f.length === 1 && f[0].y0 <= 1 && f[0].y1 >= p.h - 1; p.segs = []; p.creases = [];
       let v = 0, y = 0;
       for (const c of f) { if (c.y0 > y) { p.segs.push({ y0: y, y1: c.y0, v }); v += (c.y0 - y) * z; } p.creases.push({ ...c, v }); v += CREASE; y = c.y1; }
@@ -215,7 +216,7 @@ const VM = new Map(); // 메모 요소
   // 화면 좌표 → 쪽 좌표
   function locate(cx, cy, fixed) {
     const r = $('#content').getBoundingClientRect(), Y = cy - r.top;
-    let q = V.pages[0]; for (const o of V.pages) if (o.vh && Y >= o.top - (o.hd || 0) * V.z - (V.pages[o.i - 1]?.jn ? 0 : GAP / 2)) q = o; const p = fixed || q; if (!p) return null; let y = invY(q, Y - q.top);
+    let q = V.pages.find(o => o.vh) || V.pages[0]; for (const o of V.pages) if (o.vh && Y >= o.top - (o.hd || 0) * V.z - (V.pages[o.i - 1]?.jn ? 0 : GAP / 2)) q = o; const p = fixed || q; if (!p) return null; let y = invY(q, Y - q.top);
     if (p !== q) { if (Math.abs(q.i - p.i) > 2 || !(q.i > p.i ? V.next(p) : V.prev(p))) y = invY(p, Y - p.top); else for (let i = p.i; i !== q.i; i += Math.sign(q.i - p.i)) y += i < q.i ? V.pages[i].h : -V.pages[i - 1].h; } // 쪽을 넘어가며 그으면 다음 쪽으로 이어진다
     return { p, x: (cx - r.left - p.left) / V.z - V.ml, y };
   }
@@ -230,7 +231,7 @@ const VM = new Map(); // 메모 요소
     const w = where(); if (w && w.p !== V.cur?.key) { V.cur = V.page(w.p); V.onpage?.(); }
   }
   // 정리 페이지를 보고 있으면 y를 음수로 적어 둔다
-  const where = () => { if (V.docH && V.pages[0] && sc().scrollTop < V.docH - 40) return { p: V.pages[0].key, y: -(Math.round(sc().scrollTop) + 1) }; const t = sc().scrollTop + Math.min(120, sc().clientHeight / 4); let p = V.pages[0]; for (const q of V.pages) if (q.vh && q.top <= t) p = q; return p ? { p: p.key, y: invY(p, Math.max(0, sc().scrollTop + 8 - p.top)) } : null; };
+  const where = () => { if (V.docH && V.pages[0] && sc().scrollTop < V.docH - 40) return { p: V.pages[0].key, y: -(Math.round(sc().scrollTop) + 1) }; const t = sc().scrollTop + Math.min(120, sc().clientHeight / 4); let p = V.pages.find(q => q.vh) || V.pages[0]; for (const q of V.pages) if (q.vh && q.top <= t) p = q; return p ? { p: p.key, y: invY(p, Math.max(0, sc().scrollTop + 8 - p.top)) } : null; };
   V.where = where;
   function mount(p) {
     p.el = h('div', { class: 'pg' + (p.n ? '' : ' blank') }, p.mgL = h('div', { class: 'mg' }), p.sheet = h('div', { class: 'sheet' }), p.mgR = h('div', { class: 'mg' }), p.pics = h('div', { class: 'pics' }), p.hdr = h('div', { class: 'phd' }), p.ink = h('canvas', { class: 'ink' }), p.over = h('div', { class: 'over' }));
@@ -241,7 +242,7 @@ const VM = new Map(); // 메모 요소
   // 자료의 pc: 자동(없음, 'auto') | white | gray | black. PDF 쪽과 시험지, 오답노트 틀은 흰색 그대로 둔다
   const NIGHT = { gray: '#1c1c1e', black: '#000000' }, dim = matchMedia('(prefers-color-scheme: dark)'), theme = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : dim.matches; };
   V.night = pc => NIGHT[pc] || (pc === 'white' || !theme() ? '' : NIGHT.gray);
-  V.dark = p => p && !p.n && !p.q && !p.rec && V.it && !['exam', 'wrong'].includes(V.it.kind) ? V.night(V.it.pc) : '';
+  V.dark = p => p && !p.n && !p.q && (!p.rec || V.page(p.rec.of?.[0]) && V.dark(V.page(p.rec.of[0]))) && V.it && !['exam', 'wrong'].includes(V.it.kind) ? V.night(V.it.pc) : '';
   const shades = new Map();
   /** 흰 종이에 맞춘 펜 색을 어두운 종이에서 읽히는 같은 계열의 밝은 색으로 바꾼다 */
   function shade(c) {
@@ -422,11 +423,11 @@ const VM = new Map(); // 메모 요소
   V.goto = (to, push, instant) => {
     if (!to) return;
     if (to.i && to.i !== V.it.id) { V.back.push({ i: V.it.id, ...where() }); $('#goback').hidden = false; V.openItem?.(to.i, { p: to.p, y: to.y }); return; }
-    const p = V.page(to.p); if (!p) { toast($t('연결된 쪽을 찾지 못했습니다')); return; }
+    const p = V.page(to.p); if (!p) { toast($t('연결된 쪽을 찾지 못했습니다')); return; } if (V.solo && p.key !== V.solo) Recall.see(p.key);
     if (push) { V.back.push({ i: V.it.id, ...where() }); if (V.back.length > 30) V.back.shift(); $('#goback').hidden = false; }
     if (to.y < 0) { sc().scrollTop = -to.y - 1; return view(); }
     const inFold = p.creases.find(c => to.y > c.y0 && to.y < c.y1); if (inFold && push) unfold(p, inFold.ids, 1);
-    sc().scrollTo({ top: Math.max(0, p.top + mapY(p, to.y || 0) - (to.y > 4 || p.i && !p.q && !p.rec ? 8 : 58) - (to.y > 4 ? 0 : (p.hd || 0) * V.z)), behavior: 'auto' }); if (to.x != null) { const x = (V.ml + to.x) * V.z + p.left, l = sc().scrollLeft; if (x < l + 20 || x > l + sc().clientWidth - 60) sc().scrollLeft = x - sc().clientWidth / 3; } view();
+    sc().scrollTo({ top: Math.max(0, p.top + mapY(p, to.y || 0) - (to.y > 4 || p.i && !p.q && !p.rec ? 8 : V.solo ? 104 : 58) - (to.y > 4 ? 0 : (p.hd || 0) * V.z)), behavior: 'auto' }); if (to.x != null) { const x = (V.ml + to.x) * V.z + p.left, l = sc().scrollLeft; if (x < l + 20 || x > l + sc().clientWidth - 60) sc().scrollLeft = x - sc().clientWidth / 3; } view();
   };
   // 옮겨 간 줄을 잠깐 옅게 칠한다
   V.goBack = () => { const b = V.back.pop(); $('#goback').hidden = !V.back.length; if (!b) return; if (b.i !== V.it.id) V.openItem(b.i, b); else V.goto(b); };
@@ -775,7 +776,8 @@ const VM = new Map(); // 메모 요소
     if (texting) { V.typed = true; return Sheet.write(p, x, y); } // 펜슬을 쓰는 동안에도 글자 도구는 손가락으로 누를 수 있다
     if (V.it.turn) { const r = sc().getBoundingClientRect(), f = (e.clientX - r.left) / r.width; if (f > .7) V.turn(1); else if (f < .3) V.turn(-1); }
   }
-  V.turn = d => { if (!V.pages.length) return; const w = V.page(where().p); let i = w.i + d; while (V.pages[i] && !V.pages[i].vh) i += d; const p = V.pages[i]; if (p) sc().scrollTop = Math.max(0, p.top - (p.hd || 0) * V.z - 4); };
+  V.drawing = () => !!G?.act;
+  V.turn = d => { if (!V.pages.length) return; if (V.solo) return Recall.turn(d); const w = V.page(where().p); let i = w.i + d; while (V.pages[i] && !V.pages[i].vh) i += d; const p = V.pages[i]; if (p) sc().scrollTop = Math.max(0, p.top - (p.hd || 0) * V.z - 4); };
 
   // 고른 글자에 할 일
   function pop(cx, cy, ...kids) { const e = $('#pop'); fill(e, kids); e.hidden = false; $('#toast').hidden = true; const r = $('#vwrap').getBoundingClientRect(), q = $('#panel').getBoundingClientRect(), W = q.width && q.left < r.right - 1 && q.left > r.left + 200 ? q.left - r.left : r.width; e.style.maxWidth = Math.min(440, W - 16) + 'px'; e.style.left = clamp(cx - r.left - e.offsetWidth / 2, 8, Math.max(8, W - e.offsetWidth - 8)) + 'px'; const y = cy - r.top; e.style.top = clamp(y + 22 + e.offsetHeight > r.height ? y - e.offsetHeight - 30 : y + 22, 8, r.height - e.offsetHeight - 8) + 'px'; }

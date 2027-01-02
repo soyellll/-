@@ -4,7 +4,7 @@ import WebKit
 import WidgetKit
 
 /// 나의 노트. 화면과 기능은 app 폴더의 웹 파일 그대로이고, 여기서는 그 파일을 띄우고
-/// 저장, 파일 내보내기, 복사, 바깥 링크만 아이폰 기능으로 잇는다. 인터넷은 PubMed를 찾을 때, 유튜브를 볼 때, 무료에서 PDF로 내보내며 광고를 받을 때만 쓴다.
+/// 저장, 파일 내보내기, 복사, 바깥 링크만 아이폰 기능으로 잇는다. 인터넷은 PubMed를 찾을 때, 유튜브를 볼 때, 무료에서 PDF나 JPG로 내보내며 광고를 받을 때만 쓴다.
 @main
 struct MyNotesApp: App {
     var body: some Scene {

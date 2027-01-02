@@ -165,7 +165,7 @@ const Exp = (() => {
   function share(list) {
     const it = V.it, D = !!Doc.on(it), box = h('div', { class: 'steps' }); let page = list || (V.pages.length ? 'all' : ''), doc = list ? false : D;
     const chip = (n, sub, on, f) => h('button', { type: 'button', class: 'chip', 'aria-pressed': on, onclick: () => { f(); draw(); } }, n, sub && h('small', {}, ' ' + sub));
-    const go = btn($t('내보내기'), async () => { go.disabled = true; if (fmt === 'pdf') await Pro.ad('show'); if (!m.isConnected) return; m.done(); out({ page, doc, fmt }); }, 'primary');
+    const go = btn($t('내보내기'), async () => { go.disabled = true; await Pro.ad('show'); if (!m.isConnected) return; m.done(); out({ page, doc, fmt }); }, 'primary');
     const draw = () => {
       go.disabled = !page && !doc; fill(box, h('h3', {}, $t('페이지')), h('div', { class: 'chips' }, list && chip(list.length === 1 ? V.name(list[0]) : $t('고른 쪽'), list.length > 1 ? $t('{0}쪽 고름', list.length) : '', page === list, () => { page = page === list ? '' : list; }), !list && V.cur && chip($t('현재 페이지'), V.name(V.cur), page === 'cur', () => { page = page === 'cur' ? '' : 'cur'; }), V.pages.length > 0 && chip($t('전체 페이지'), $t('{0}쪽', V.pages.length), page === 'all', () => { page = page === 'all' ? '' : 'all'; }), D && chip($t('정리 페이지'), '', doc, () => { doc = !doc; })),
         h('h3', {}, $t('형식')), segs([['pdf', 'PDF'], ['jpg', 'JPG']], fmt, v => { fmt = v; draw(); }, $t('형식')), !list && [h('h3', {}, $t('다른 파일')), h('div', { class: 'opts' }, rest)]);

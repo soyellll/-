@@ -95,11 +95,13 @@ const Cite = (() => {
   }
   /** 큰 화면(쓸 수 있는 쪽)과 옆 창의 논문을 서로 바꾼다 */
   async function swap() { const a = V.it, b = it, w = V.where(), s = pages.length ? spot() : null; if (!a || !b || a === b || !s) return; await App.open(b, { p: s.p.key, y: s.y }); if (V.it === b && el) await show(a, w && { p: w.p, y: w.y }); }
+  /** 사용법에서 ‘건너뛰기’를 누르면 첫 문장을 대신 골라 준다 */
+  me.demo = async () => { const p = pages[0]; if (!p) return; p.runs ||= await V.runs(await pdf.getPage(p.n)); const t = p.runs.find(r => r.s.trim().length > 30); if (!t || !el) return; const r = [t.x, t.y, t.w, t.h]; got = { p, q: t.s.trim(), rs: [r], r }; marks(); foot(); };
   me.show = show; me.foot = () => el && foot(); return me;
   }
   const wins = [win(0), win(1)].slice(0, MAX), up = () => wins.filter(w => w.on).sort((a, b) => b.at - a.at);
   // 반쪽으로 펴면 노트도 나머지 반쪽에 맞춘다. 반쪽 창은 하나만 둔다
-  const rest = []; let was = false; function sync(w) { const l = [...wins, ...rest]; if (w.split) l.forEach(q => q !== w && q.split && q.unwide()); const on = l.some(q => q.split); $('#reader').classList.toggle('ud', on && Floats.TALL()); if (on === was) return; was = on; $('#reader').classList.toggle('split', on); if (on) Panel.toggle(false, true); wins.forEach(q => q.foot()); }
+  const rest = []; let was = false; function sync(w) { const l = [...wins, ...rest]; if (w.split) l.forEach(q => q !== w && q.split && q.unwide()); const on = l.some(q => q.split); $('#reader').classList.toggle('ud', on && Floats.TALL()); if (!on) Floats.unsplit(); if (on === was) return; was = on; $('#reader').classList.toggle('split', on); if (on) Panel.toggle(false, true); wins.forEach(q => q.foot()); }
   /** 지금 연 자료의 옆에 논문을 반쪽으로 편다 */
   function half(id, to) { wins.slice(1).forEach(w => w.close()); const r = open(id, to); if (r) { const i = Store.items.get(id); i.op = Date.now(); Store.putItem(i); wins[0].half(); } return r; }
   /** 두 편을 같이 연다 */
@@ -114,5 +116,5 @@ const Cite = (() => {
   }
   /** 이 노트에 가져온 것들. 정리 페이지에 모아 보여 준다 */
   const all = () => V.all('i').filter(x => x.o.k === 'r');
-  return { CAP, choose, open, half, pair, end, sync, join, get split() { return was; }, close: () => wins.forEach(w => w.close()), tall, card, fill: fillCard, all, label, get on() { return up().length; }, get item() { return up()[0]?.item || null; } };
+  return { CAP, ratio: Floats.ratio, demo: () => up()[0]?.demo(), choose, open, half, pair, end, sync, join, get split() { return was; }, close: () => wins.forEach(w => w.close()), tall, card, fill: fillCard, all, label, get on() { return up().length; }, get item() { return up()[0]?.item || null; } };
 })();

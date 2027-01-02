@@ -1,6 +1,6 @@
 'use strict';
 // 쪽 편집: 쪽을 작은 그림으로 늘어놓고 추가, 복제, 옮기기, 내보내기, 지우기를 한다.
-// 지운 쪽은 it.cut에 이름만 적어 두고 필기는 남긴다. ‘지운 쪽’에서 되살린다. 즐겨찾기는 it.fav에 적는다.
+// 지운 쪽은 it.cut에 이름만 적어 두고 필기는 남긴다. 휴지통에서 되살린다. 즐겨찾기는 it.fav에 적는다.
 const Pages = (() => {
   let d = null, tab = 'all', pick = null, art = new Map(), io = null, box, bar, foot, drag = null, moved = false;
   const live = k => V.page(k), favs = () => (V.it.fav || []).filter(live), shown = () => tab === 'fav' ? V.pages.filter(p => favs().includes(p.key)) : tab === 'cut' ? V.gone : V.pages;
@@ -41,7 +41,7 @@ const Pages = (() => {
   }
   function draw() {
     if (!d || !V.it) return; const l = shown(), all = tab === 'all', F = favs(); if (pick) pick = new Set([...pick].filter(live)); io?.disconnect(); io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); thumb(e.target); } }), { root: d.querySelector('.mbody'), rootMargin: '300px' });
-    fill(bar, tab === 'cut' ? h('b', {}, $t('지운 쪽')) : segs([['all', $t('축소판')], ['fav', $t('즐겨찾기')], ['toc', $t('목차')]], tab, v => { tab = v; pick = null; draw(); }, $t('보기')), tab === 'cut' ? h('button', { type: 'button', class: 'txt', onclick: () => { tab = 'all'; draw(); } }, $t('모든 쪽')) : tab !== 'toc' && l.length > 0 && h('button', { type: 'button', class: 'txt', onclick: () => { pick = pick ? null : new Set(); draw(); } }, pick ? $t('취소') : $t('선택')));
+    fill(bar, tab === 'cut' ? h('b', {}, $t('휴지통')) : segs([['all', $t('축소판')], ['fav', $t('즐겨찾기')], ['toc', $t('목차')]], tab, v => { tab = v; pick = null; draw(); }, $t('보기')), tab === 'cut' ? h('button', { type: 'button', class: 'txt', onclick: () => { tab = 'all'; draw(); } }, $t('모든 쪽')) : tab !== 'toc' && l.length > 0 && h('button', { type: 'button', class: 'txt', onclick: () => { pick = pick ? null : new Set(); draw(); } }, pick ? $t('취소') : $t('선택')));
     if (tab === 'toc') { const r = Toc.rows(f => { close(); f(); }); fill(box, r.length ? r : h('p', { class: 'empty' }, $t('목차가 없습니다. 쪽의 메뉴에서 ‘목차에 넣기’를 누르세요.'))); box.className = ''; }
     else {
       box.className = 'pgw'; fill(box, l.map(p => h('div', { class: 'pgc' + (V.cur === p ? ' on' : ''), data: { k: p.key } },
@@ -51,7 +51,7 @@ const Pages = (() => {
       $$('.pgt[data-k]', box).forEach(e => { if (!$('canvas', e)) io.observe(e); });
     }
     const P = pick && V.pages.filter(p => pick.has(p.key)), n = V.gone.length;
-    fill(foot, pick ? [h('b', {}, $t('{0}쪽 고름', P.length)), btn($t('내보내기'), () => { close(); Exp.share(P); }), btn($t('지우기'), () => del(P))] : tab === 'all' && [V.pages.length > 1 && h('small', {}, $t('길게 눌러 끌면 순서가 바뀝니다')), n > 0 && btn($t('지운 쪽 {0}', n), () => { tab = 'cut'; draw(); }, 'small'), V.it.hasPdf && btn($t('PDF 바꾸기'), swap, 'small')]); $$('.btn', foot).forEach(b => { b.disabled = !!pick && !P.length; }); foot.hidden = !foot.childNodes.length;
+    fill(foot, pick ? [h('b', {}, $t('{0}쪽 고름', P.length)), btn($t('내보내기'), () => { close(); Exp.share(P); }), btn($t('지우기'), () => del(P))] : tab === 'all' && [V.pages.length > 1 && h('small', {}, $t('길게 눌러 끌면 순서가 바뀝니다')), n > 0 && btn($t('휴지통 {0}', n), () => { tab = 'cut'; draw(); }, 'small pgx'), V.it.hasPdf && btn($t('PDF 바꾸기'), swap, 'small')]); $$('.btn', foot).forEach(b => { b.disabled = !!pick && !P.length; }); foot.hidden = !foot.childNodes.length;
   }
   async function swap() { const it = V.it; if (!await ask($t('PDF를 바꿀까요?'), $t('필기는 같은 쪽 번호의 같은 자리에 남습니다. 쪽 구성이 다르면 어긋날 수 있습니다.'), $t('PDF 고르기'))) return; close(); Lib.attach(it); }
   function shift(a, b) { const l = V.pages.map(p => p.key); if (b < 0 || b >= l.length || a === b) return; const [k] = l.splice(a, 1); l.splice(b, 0, k); V.reorder(l); draw(); see(k); }

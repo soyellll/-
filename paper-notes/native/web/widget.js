@@ -56,6 +56,7 @@
   window.__go = async u => {
     await App.ready; const [, what, q] = /^mynotes:\/\/(\w+)\/?(?:\?(.*))?$/.exec(u) || [], o = Object.fromEntries(new URLSearchParams(q || '')), i = o.i && Store.items.get(o.i);
     if (!what || !await clear()) return; document.activeElement?.blur?.();
+    if (what === 'pro') return Pro.ok('cal', 0) ? Cal.at('') : Pro.open('cal'); // 잠긴 위젯의 자물쇠
     if (what === 'cal') return Cal.at(/^\d{4}-\d\d-\d\d$/.test(o.d) ? o.d : '');
     if (what === 'new') return make(o.k);
     if (!i || i.del) return toast($t('그 노트는 지워졌습니다'));

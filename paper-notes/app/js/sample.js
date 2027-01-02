@@ -43,9 +43,5 @@ const Sample = (() => {
     if (kind === 'ref') return [new File([RIS], $t('예시 문헌') + '.ris', { type: 'text/plain' })]; if (kind === 'pic') return shots(await score(), $t('예시 악보'));
     const sp = V.it?.kind || Lib.space(), [f, n] = sp === 'score' ? [score, $t('예시 악보')] : sp === 'exam' ? [exam, $t('예시 시험지')] : [make, $t('예시 논문')], o = new File([await f(f === make)], n + '.pdf', { type: 'application/pdf' }); if (f === make) o.bib = Bib.parse(RIS)[0]; return [o];
   }
-  /** 예시로 할지, 내 것으로 할지 고른다. 사용법을 따라 하는 동안 파일을 고를 때 먼저 뜬다 */
-  function ask(kind, own, f) {
-    const m = modal({ pdf: $t('PDF 불러오기'), pic: $t('사진 불러오기'), ref: $t('EndNote 파일 불러오기') }[kind], h('div', { class: 'exk' }, btn($t('예시로 하기'), async () => { m.done(); f(await files(kind)); }, 'primary ex'), btn($t('내 파일 고르기'), () => { m.done(); own(); }))); m.classList.add('mini');
-  }
-  return { make, exam, files, ask, BIB, TUBE };
+  return { make, exam, files, BIB, TUBE };
 })();

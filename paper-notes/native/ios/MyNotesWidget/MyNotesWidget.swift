@@ -106,7 +106,7 @@ struct CalendarWidget: Widget {
     }
 }
 
-/// 무료에서는 캘린더가 흐리게 비치고 자물쇠가 보인다. 누르면 앱의 캘린더로 가고, 거기서 평생 이용권을 살 수 있다
+/// 무료에서는 캘린더가 흐리게 비치고 자물쇠가 보인다. 누르면 앱에서 평생 이용권 창이 뜬다
 struct CalendarGate: View {
     let family: WidgetFamily
     let now: Moment
@@ -114,13 +114,13 @@ struct CalendarGate: View {
     var body: some View {
         if now.board.lock == true {
             ZStack {
-                CalendarFace(family: family, now: still, links: false).blur(radius: 1.6).accessibilityHidden(true)
-                Color(uiColor: .systemBackground).opacity(0.3).padding(-20)
+                CalendarFace(family: family, now: still, links: false).blur(radius: 4).accessibilityHidden(true)
+                Color(uiColor: .systemBackground).opacity(0.35).padding(-20)
                 Image(systemName: "lock.fill").font(.system(size: family == .accessoryRectangular ? 13 : 17, weight: .semibold)).foregroundStyle(Color(uiColor: .systemBackground))
                     .frame(width: family == .accessoryRectangular ? 30 : 46, height: family == .accessoryRectangular ? 30 : 46).background(Circle().fill(Color.primary))
                     .accessibilityLabel(Say.t("평생 이용권으로 열기"))
             }
-            .widgetURL(URL(string: "mynotes://cal"))
+            .widgetURL(URL(string: "mynotes://pro"))
         } else { CalendarFace(family: family, now: now) }
     }
 }

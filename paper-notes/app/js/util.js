@@ -5,6 +5,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 7);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// 사용법을 따라 하는 동안 누를 곳만 눌리게 지키는 자리(tour.js). 다른 것보다 먼저 받아야 해서 여기서 건다
+let guard = null; for (const n of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick', 'contextmenu', 'keydown']) addEventListener(n, e => guard?.(e), { capture: true, passive: /^touch|move/.test(n) });
+/** 화면 맨 위에서 안내가 차지한 높이 */
+const inset = () => parseFloat(document.documentElement.style.getPropertyValue('--tour')) || 0;
 
 function h(tag, props, ...kids) {
   const e = document.createElement(tag);
@@ -108,7 +112,7 @@ function popover(at, kids, role) {
   popEl = h('div', { class: 'menu', role }, kids); popAt = at; at.setAttribute('aria-expanded', 'true'); (at.closest('dialog') || document.body).append(popEl);
   const r = at.getBoundingClientRect(), H = popEl.offsetHeight, low = r.bottom + 6 + H > innerHeight - 8;
   popEl.style.left = clamp(r.left > innerWidth / 2 ? r.right - popEl.offsetWidth : r.left, 8, Math.max(8, innerWidth - popEl.offsetWidth - 8)) + 'px';
-  popEl.style.top = Math.max(8, low && r.top - H - 8 > 0 ? r.top - H - 8 : Math.min(r.bottom + 6, innerHeight - H - 8)) + 'px';
+  popEl.style.top = Math.max(8 + inset(), low && r.top - H - 8 > inset() ? r.top - H - 8 : Math.min(r.bottom + 6, innerHeight - H - 8)) + 'px';
   return popEl;
 }
 addEventListener('pointerdown', e => {
@@ -127,7 +131,7 @@ const menu = (at, items) => popover(at, rows(items), 'menu');
 function submenu(at, items) {
   const same = subEl?.at === at; subEl?.remove(); subEl = null; $$('.more', popEl).forEach(b => b.setAttribute('aria-expanded', 'false')); if (same) return;
   subEl = h('div', { class: 'menu', role: 'menu' }, rows(items)); subEl.at = at; at.setAttribute('aria-expanded', 'true'); popEl.after(subEl); const p = popEl.getBoundingClientRect(), r = at.getBoundingClientRect(), w = subEl.offsetWidth;
-  subEl.style.left = (p.right + 6 + w <= innerWidth - 8 ? p.right + 6 : Math.max(8, p.left - w - 6)) + 'px'; subEl.style.top = clamp(r.top - 8, 8, Math.max(8, innerHeight - subEl.offsetHeight - 8)) + 'px';
+  subEl.style.left = (p.right + 6 + w <= innerWidth - 8 ? p.right + 6 : Math.max(8, p.left - w - 6)) + 'px'; subEl.style.top = clamp(r.top - 8, 8 + inset(), Math.max(8 + inset(), innerHeight - subEl.offsetHeight - 8)) + 'px';
 }
 // 고르는 칸(select)도 기기의 메뉴 대신 이 앱의 목록으로 연다. 기기의 메뉴가 뜨지 않게 칸은 손길을 받지 않고(style.css), 그 자리를 누른 것을 여기서 받는다
 const over = (s, e) => { const r = s.getBoundingClientRect(); return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
@@ -135,7 +139,7 @@ function openSelect(s) {
   const row = o => ({ label: o.textContent, on: o.value === s.value, do: () => { if (o.value === s.value) return; s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); } });
   const l = [...s.children].flatMap(o => o.tagName === 'OPTGROUP' ? [h('small', { class: 'mgh' }, o.label), ...[...o.children].map(row)] : [row(o)]); s.closest('.menu') ? submenu(s, l) : menu(s, l); const t = [...(subEl || popEl)?.querySelectorAll('.tick') || []].find(x => x.textContent); t?.parentNode.scrollIntoView({ block: 'nearest' });
 }
-addEventListener('click', e => { const t = e.target, s = t.tagName === 'SELECT' ? t : t.querySelectorAll && e.detail ? [...t.querySelectorAll('select')].find(s => over(s, e)) : null; if (!s) return; e.preventDefault(); e.stopPropagation(); if (!s.disabled) openSelect(s); }, true);
+addEventListener('click', e => { const t = e.target, s = t.tagName === 'SELECT' ? t : t.querySelectorAll && e.detail ? [...t.querySelectorAll('select')].find(s => !s.dataset.own && over(s, e)) : null; if (!s || s.dataset.own) return; e.preventDefault(); e.stopPropagation(); if (!s.disabled) openSelect(s); }, true);
 addEventListener('keydown', e => { if (e.target.tagName === 'SELECT' && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); openSelect(e.target); } }, true);
 const toggle = (label, on, f, sub, off) => h('button', { type: 'button', class: 'swrow', role: 'switch', 'aria-checked': on, disabled: off, onclick: f }, h('span', {}, label, sub && h('small', {}, sub)), h('i', { class: 'switch' }));
 /** 홈의 작은 단추: 아이콘, 이름, 개수 */
@@ -147,6 +151,17 @@ for (const n of ['gesturestart', 'gesturechange']) document.addEventListener(n, 
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
 const settle = () => { if (scrollX || scrollY) scrollTo(0, 0); for (const e of [document.documentElement, document.body, $('#vwrap'), $('#reader')]) if (e && (e.scrollTop || e.scrollLeft)) e.scrollTop = e.scrollLeft = 0; };
 document.addEventListener('focusout', () => setTimeout(() => { if (!/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName)) settle(); }, 60));
+
+// 글을 쓰다가 빈 바탕을 톡 누르면 자판만 내려간다. 이때 누른 것은 다른 일을 하지 않는다
+{
+  let t = null, eat = 0, hand = 0, mine = null; const KEEP = 'button,a,input,select,textarea,label,summary,[contenteditable],[role=button],.menu,.btb,#tbar,#pop,.grip,.memo,.tbox';
+  const typing = e => e?.matches?.('textarea,[contenteditable=true],input:not([type=checkbox],[type=radio],[type=range],[type=date],[type=color],[type=file])');
+  // 앱이 스스로 글 칸을 연 것이면 아이폰은 자판을 올리지 않는다. 사람이 눌러서 열었거나 글자를 친 칸만 본다
+  for (const n of ['pointerup', 'keydown', 'touchend']) addEventListener(n, () => { hand = performance.now(); if (n === 'keydown') mine = document.activeElement; }, { capture: true, passive: true }); addEventListener('focusin', e => { mine = performance.now() - hand < 700 ? e.target : null; }, true);
+  addEventListener('pointerdown', e => { const a = document.activeElement; t = e.isPrimary && e.button <= 0 && a === mine && typing(a) && !e.target.closest?.(KEEP) && !(e.target.closest?.('#sc') && !['hand', 'text'].includes(V.tool)) ? { a, x: e.clientX, y: e.clientY, id: e.pointerId, sc: e.target.closest?.('#sc') } : null; }, true);
+  addEventListener('pointerup', e => { const d = t; t = null; if (!d || e.pointerId !== d.id || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return; d.a.blur(); eat = performance.now(); if (d.sc) { e.stopPropagation(); d.sc.dispatchEvent(new PointerEvent('pointercancel', { pointerId: d.id, pointerType: e.pointerType, isPrimary: true, bubbles: true, clientX: d.x, clientY: d.y })); } }, true);
+  addEventListener('click', e => { if (eat && performance.now() - eat < 400) { e.stopPropagation(); e.preventDefault(); } eat = 0; }, true);
+}
 
 // 글에 맞춰 칸 높이를 늘인다
 function grow(e) { if (!e) return; const k = +e.dataset.k || 1; e.style.height = 'auto'; if (e.scrollHeight) { e.style.height = e.scrollHeight + 'px'; if (k < 1) e.style.marginBottom = e.offsetHeight * (k - 1) + 'px'; } }
