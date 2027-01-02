@@ -70,7 +70,7 @@ node test/link.js     # 연결선, 도구 다시 누르기, 펜슬 두 번 톡, 
 node test/words.js    # 단어: 담기, 채우기, 보내기
 node test/fresh.js    # 여섯 색, 형광펜, 번역, 나의 노트 파일
 node test/songs.js    # 곡과 콘티, 밑줄, 펜 두께, 프로젝트별 보기, 실험 마치기
-node test/tours.js 1  # 사용법의 모든 수업 따라 하기 (1, 2, 3으로 나눠 돌린다)
+node test/tours.js 1  # 사용법의 모든 수업 따라 하기 (1, 2, 3, 4로 나눠 돌린다)
 node test/look.js ja  # 새 창들이 언어와 화면 크기마다 넘치지 않는지
 node test/plan.js     # 기한, 프로토콜, 비교표, 사진 붙여넣기, 곡 목차
 node test/design.js   # 디자인: 디자인-지침.md의 크기·자리·색을 다섯 화면에서 잰다
