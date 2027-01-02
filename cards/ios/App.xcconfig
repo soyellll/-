@@ -1,4 +1,8 @@
 // 앱과 위젯이 함께 쓰는 이름과 서명 팀. 내 맥의 값은 Local.xcconfig에 적는다(open.sh가 만든다. 저장소에는 올리지 않는다).
 APP_ID = com.leylos.mywords
 DEVELOPMENT_TEAM =
+// 광고(AdMob). AD_APP은 물결표(~)가 든 앱 번호, AD_UNIT은 빗금(/)이 든 배너 번호다.
+// 지금 AD_APP은 구글의 시험용 번호이고, AD_UNIT이 비어 있으면 스토어용 앱에는 광고가 나오지 않는다.
+AD_APP = ca-app-pub-3940256099942544~1458002511
+AD_UNIT =
 #include? "Local.xcconfig"

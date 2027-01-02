@@ -6,7 +6,7 @@ import WebKit
 import WidgetKit
 
 /// 나의 단어장. 화면과 기능은 ../의 웹 파일 그대로이고, 여기서는 그 파일을 띄우고
-/// 저장, 파일 내보내기, 복사, 발음, 결제만 아이폰 기능으로 잇는다. 결제(애플) 말고는 인터넷을 쓰지 않는다.
+/// 저장, 파일 내보내기, 복사, 발음, 결제, 광고만 아이폰 기능으로 잇는다. 결제(애플)와 광고(구글) 말고는 인터넷을 쓰지 않는다.
 @main
 struct MyCardsApp: App {
     var body: some Scene {
@@ -36,6 +36,9 @@ final class CardsController: UIViewController {
     private let store = CardStore()
     private let voice = AVSpeechSynthesizer()
     private var speaking: [ObjectIdentifier: Int] = [:]
+    private lazy var ad = AdBanner(in: self) { [weak self] on in
+        self?.web.evaluateJavaScript("window.__ad && void __ad(\(on))", completionHandler: nil)
+    }
 
     // MARK: 위젯에서 누른 카드
 
@@ -165,6 +168,9 @@ extension CardsController: WKScriptMessageHandlerWithReply {
             reply(Self.asked ?? NSNull(), nil)
             Self.asked = nil
         case "save": export(m["name"] as? String ?? "cards.json", (m["data"] as? String).flatMap { Data(base64Encoded: $0) } ?? Data((m["text"] as? String ?? "").utf8), reply: reply)
+        case "ad":
+            ad.place((m["bottom"] as? NSNumber).map { CGFloat($0.doubleValue) })
+            reply(true, nil)
         case "shop":
             if Shop.trial { return reply(nil, "trial") }
             Task { reply(await Shop.owned(), nil) }

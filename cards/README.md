@@ -81,9 +81,10 @@ claude.ai 아티팩트로 열면 카드와 기록이 내 계정에 저장되고,
 
 맥에서 `ios/open.sh`를 실행하면 최신 코드를 받아 Xcode로 연다. Signing & Capabilities에서 MyCards와 MyCardsWidget의 Team을 고른 뒤 아이폰을 골라 실행한다(iOS 17.5 이상). 고른 팀과 앱 번호는 `ios/Local.xcconfig`에 옮겨 적어 다음에도 쓴다. 유료 계정 없이 내 아이폰에서 써 볼 때는 `open.sh com.leylos.mywords.test`로 받는다. 번호가 `.test`로 끝나면 이용권 없이 모두 열리고(`Shop.trial`), 스토어에 올릴 번호를 건드리지 않는다. 웹 파일은 복사본이 아니라 `cards/`의 것을 그대로 담으므로, 고친 뒤 다시 실행하면 앱에도 들어간다.
 
-- 카드와 기록은 앱의 파일로 저장한다(`App.swift`의 `CardStore`). 인터넷을 쓰지 않으며 글꼴과 수식도 `ios/offline/`에 담았다.
+- 카드와 기록은 앱의 파일로 저장한다(`App.swift`의 `CardStore`). 결제와 광고 말고는 인터넷을 쓰지 않으며 글꼴과 수식도 `ios/offline/`에 담았다.
 - 발음은 아이폰 목소리로 읽는다. claude.ai에서만 되는 'Claude로 바로 만들기'는 나오지 않고, 요청문을 복사해 쓴다.
 - claude.ai에서 쓰던 카드는 설정의 백업 파일로 옮긴다. 외운 상태, 기록, 설정, 그림, 소리가 모두 들어간다. 산 것은 들어가지 않으며 애플 계정으로 복원한다.
+- 광고는 구글 애드몹의 320×50 배너다(`ios/MyCards/Ads.swift`, 자리는 `app.js`의 `adSpot`). 단어장, 찾기, 추가, 설정에만 나오고 평생 이용권이 있으면 나오지 않는다. 맞춤 광고는 끄고, 동의 화면이 필요한 유럽 경제 지역·영국·스위스에서는 띄우지 않는다. 진짜 번호 두 개는 `ios/App.xcconfig`의 `AD_APP`, `AD_UNIT`에 적는다. Xcode에서 바로 실행하거나 앱 번호가 `.test`로 끝나면 늘 시험용 광고다.
 - 쓰는 공개 코드와 글꼴의 라이선스 전문은 설정의 ‘오픈소스 라이선스’에 있다. `vendor/`나 `ios/offline/`의 `LICENSES.txt`를 고치면 `packs/build.py`를 다시 돌린다.
 - 위젯은 둘이다(`ios/Widget/`). 단어: 10분마다 바뀌고, 단어장(전체 또는 하나)·보여 줄 단어·뜻 가리기를 위젯 편집에서 고른다. 오늘 목표: 외운 횟수, 이어서 외운 날, 남은 카드. 위젯은 앱이 공용 폴더(App Groups)에 남긴 요약(`app.js`의 `widgetData`)만 읽고, 본 것을 기록하지 않는다.
 - 맥이 없어도 `.github/workflows/cards-ios.yml`이 빌드하고 시뮬레이터에서 켜 본다.

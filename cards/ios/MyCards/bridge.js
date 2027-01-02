@@ -9,6 +9,7 @@
     media: async key => { const v = await ask({ op: 'media', key }); return v ? JSON.parse(v) : null; },
     widget: text => ask({ op: 'widget', text }),
     buzz: kind => ask({ op: 'buzz', kind }),
+    ad: bottom => ask({ op: 'ad', ...(bottom == null ? {} : { bottom }) }),
     opened: () => ask({ op: 'opened' }),
     shop: () => ask({ op: 'shop' }), price: ids => ask({ op: 'price', ids }), buy: id => ask({ op: 'buy', id }), restore: () => ask({ op: 'restore' }),
     save: (name, text, data) => ask({ op: 'save', name, text, ...(data ? { data } : {}) }),

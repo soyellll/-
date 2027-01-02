@@ -473,7 +473,7 @@ function render(fresh, y) {
   // 단어장 안에서는 같은 크기의 학습과 추가를 가운데에 나란히 둔다. 묶음은 여러 단어장에 걸칠 수 있어 학습만 둔다.
   nav.innerHTML = inside ? `<div class="ui-pill learn"><button type="button" data-a="learnMenu"${pool().some(c => !idle(c)) ? '' : ' disabled'}>${ic('cards')}${T`학습`}</button></div>${V.n === 'deck' && !shut().has(V.id) ? `<div class="ui-pill"><button type="button" class="add" data-a="addMenu">${ic('plus')}${T`추가`}</button></div>` : ''}` : `<div class="ui-pill">${tabs.slice(0, -1).join('')}</div><div class="ui-pill">${tabs[tabs.length - 1]}</div>`; nav.setAttribute('aria-label', T`메뉴`);
   scrollTo(0, y || keep);
-  math(); fillPics();
+  math(); fillPics(); adSpot();
 }
 addEventListener('scroll', () => { V.y = scrollY; }, { passive: true });
 const head = (t, right = '') => `<div class="bar"><span><button class="ico" data-a="back" aria-label="${T`뒤로`}">${ic('back')}</button></span><b>${esc(t)}</b><span>${right}</span></div>`;
@@ -711,7 +711,7 @@ async function askPrice(ids) {
   if (v) { b.disabled = false; b.textContent = T`${v}에 구매`; } else if (ids.includes(b.dataset.v)) b.textContent = T`가격을 불러오지 못했습니다`;
 }
 function shopSheet(why = '') {
-  openSheet(`<div class="shop"><h2>${T`평생 이용권`}</h2>${why ? `<p class="note">${why}</p>` : ''}<dl class="facts">${[[T`직접 만든 단어장`, T`개수 제한 없음`], [T`단어장마다 넣는 카드`, T`장수 제한 없음`], [T`통계`, T`달, 해, 지난 기록까지`], [T`기본 제공 단어장`, T`하나씩 따로 구매`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  openSheet(`<div class="shop"><h2>${T`평생 이용권`}</h2>${why ? `<p class="note">${why}</p>` : ''}<dl class="facts">${[[T`직접 만든 단어장`, T`개수 제한 없음`], [T`단어장마다 넣는 카드`, T`장수 제한 없음`], [T`통계`, T`달, 해, 지난 기록까지`], [T`광고`, T`나오지 않음`], [T`기본 제공 단어장`, T`하나씩 따로 구매`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   <p class="note">${pro ? T`평생 이용권을 쓰고 있습니다.` : T`한 번만 결제하면 계속 쓸 수 있습니다. 환불하면 무료 범위를 넘는 단어장과 카드는 잠깁니다.`}</p>${buyActs(pro ? '' : 'full')}</div>`);
   if (!pro) askPrice(['full']);
 }
@@ -730,6 +730,22 @@ function setPro(ids) {
   if (['home', 'deck', 'group', 'find', 'stats', 'settings', 'packs'].includes(V.n) && !sheet.open) render();
 }
 window.__shop = setPro;
+
+/* ---------- 광고 ----------
+   아이폰 앱의 단어장, 찾기, 추가, 설정 화면 아래에만 띄운다. 외우는 중이거나 창이 떠 있거나 글을 쓸 때는 감추고, 평생 이용권이 있으면 나오지 않는다.
+   그리는 것은 앱(ios/MyCards/Ads.swift)이고, 여기서는 아랫변의 높이만 알려 준다. 광고가 실제로 왔을 때만 자리를 비운다. */
+const AD_ON = ['home', 'find', 'add', 'settings'];
+let adAsk = false, adLoaded = false, adAt = null;
+function adSpot() {
+  if (!native || !native.ad || !adAsk) return;
+  const typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName), on = AD_ON.includes(V.n) && pro !== true && cards.size > 0 && !V.sel && !sheet.open && !typing;
+  const at = !on ? null : nav.hidden ? 8 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bot')) || 0) : Math.round(innerHeight - nav.getBoundingClientRect().top + 10), root = document.documentElement;
+  root.classList.toggle('ad', on && adLoaded); if (on) root.style.setProperty('--adh', at + 50 + 10 + 'px');
+  if (at !== adAt) native.ad(adAt = at).catch(() => 0);
+}
+window.__ad = on => { adLoaded = on; adSpot(); };
+new MutationObserver(adSpot).observe(sheet, { attributes: true, attributeFilter: ['open'] });
+for (const e of ['focusin', 'focusout', 'resize']) addEventListener(e, () => setTimeout(adSpot, 0));
 
 /* ---------- 추가 ---------- */
 screens.add = () => `<div class="ui-top"><h1 class="ui-title">${T`추가`}</h1></div>${list([
@@ -1401,7 +1417,7 @@ async function drawStory() {
   const long = done.reduce((a, o) => a + o.long, 0), met = done.reduce((a, o) => a + o.met, 0), mix = id => { let h = 7 + ST.seed; for (const x of id) h = Math.imul(h ^ x.charCodeAt(0), 16777619) >>> 0; return h; };
   const end = new Date(M.from); end.setMonth(end.getMonth() + 1);
   const learned = k === 'word' ? [...cards.values()].filter(c => { const f = Math.min(...Object.values(c.s || {}).map(x => x.f || x.lr || Infinity)); return f >= +M.from && f < +end && C.bare(c.f).length <= 40 && !LETTERS.test((decks.get(c.d) || {}).pk || ''); }).sort((a, b) => mix(a.id) - mix(b.id)) : [], words = learned.slice(0, 8);
-  const face = getComputedStyle(document.body).fontFamily, all = words.map(c => C.bare(c.f + c.b)).join('') + done.slice(0, 7).map(o => o.d.name).join('') + document.body.innerText.slice(0, 4000) + sheet.innerText + M.name + dayName(start) + '0123456789%/–+·…';
+  const face = getComputedStyle(document.body).fontFamily, all = words.map(c => C.bare(c.f + c.b)).join('') + done.slice(0, 7).map(o => o.d.name).join('') + document.body.innerText.slice(0, 4000) + sheet.innerText + T`나의 단어장` + M.name + dayName(start) + '0123456789%/–+·…';
   if (document.fonts) await Promise.race([Promise.all([400, 600, 700].map(w => document.fonts.load(`${w} 40px ${face}`, all))).catch(() => 0), new Promise(r => setTimeout(r, 4000))]);
   if (me !== turn) return;
   const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH - TOP - BOT; const g = cv.getContext('2d'); let y = 0;
@@ -1439,7 +1455,8 @@ async function drawStory() {
     for (const c of words) { t(C.bare(c.f).replace(/\s+/g, ' '), CL, y + 56, 46, 700, ink, 'left', WIDE); t(C.bare(String(c.b || '').split('\n')[0]).replace(/\s+/g, ' '), CL, y + 98, 30, 400, sub, 'left', WIDE); y += 118; line(); }
     if (!words.length) none(T`이 기간에는 외운 날이 없습니다.`);
   }
-  const out = document.createElement('canvas'); out.width = CW; out.height = CH; const G = out.getContext('2d'); G.fillStyle = paper; G.fillRect(0, 0, CW, CH); G.drawImage(cv, 0, TOP + 120); // 어느 그림이나 제목이 같은 자리에서 시작한다
+  const out = document.createElement('canvas'); out.width = CW; out.height = CH; const G = out.getContext('2d'); G.fillStyle = paper; G.fillRect(0, 0, CW, CH); G.drawImage(cv, 0, TOP + 80); // 어느 그림이나 제목이 같은 자리에서 시작한다
+  G.font = `600 28px ${face}`; G.fillStyle = sub; G.textAlign = 'center'; G.fillText(T`나의 단어장`, CW / 2, CH - BOT - 14); // 앱 이름. 그 아래는 인스타그램 단추가 덮는 자리다
   // 크롬의 toBlob은 한가할 때까지 미뤄 6초 넘게 걸릴 때가 있어 바로 만드는 쪽을 쓴다.
   const raw = atob(out.toDataURL('image/png').split(',')[1]), png = new Blob([Uint8Array.from(raw, x => x.charCodeAt(0))], { type: 'image/png' }); if (me !== turn) return;
   ST.png = png; ST.file = `${T`나의 단어장`}-${name.replace(/[\\/:*?"<>|.]/g, ' ').trim()}.png`;
@@ -1810,7 +1827,7 @@ async function boot(old) {
   if (old && old.V && screens[old.V.n] && old.V.n !== 'study') { V = { ...old.V, busy: 0 }; stack.push(...(old.stack || []).filter(v => v.n !== 'study')); if (V.n === 'deck' && !decks.has(V.id)) { V = { n: 'home' }; stack.length = 0; } }
   render(true);
   widget(); openAsked();
-  if (native && native.shop) native.shop().then(setPro, () => {});
+  if (native && native.shop) native.shop().then(setPro, () => {}).finally(() => { adAsk = true; adSpot(); });
   openCloud().catch(() => { cloudSay = T`계정에 연결하지 못해 이 기기에만 저장합니다`; }).finally(() => { if (!cloud) renameLetters(); if (V.n === 'settings') render(); });
   if (window.claude && claude.use) {
     const use = (n, f) => claude.use(n).then(f, () => {});
