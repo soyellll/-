@@ -88,7 +88,7 @@ jobs:
           cd build/ios/iphoneos/Runner.app
           [ "$(plutil -extract NSPrivacyAccessedAPITypes.0.NSPrivacyAccessedAPITypeReasons.0 raw PrivacyInfo.xcprivacy)" = CA92.1 ]
           find . -name PrivacyInfo.xcprivacy | sort | while read -r f; do
-            echo "신고 $f: $(plutil -convert json -o - "$f" | jq -c '{track: .NSPrivacyTracking, data: [.NSPrivacyCollectedDataTypes[]?.NSPrivacyCollectedDataType], api: [.NSPrivacyAccessedAPITypes[]?.NSPrivacyAccessedAPIType]}')"
+            echo "신고 $f: $(plutil -convert json -o - "$f" | jq -c '{track: .NSPrivacyTracking, data: [.NSPrivacyCollectedDataTypes[]? | {t: .NSPrivacyCollectedDataType[26:], linked: .NSPrivacyCollectedDataTypeLinked, track: .NSPrivacyCollectedDataTypeTracking, why: [.NSPrivacyCollectedDataTypePurposes[]?[33:]]}], api: [.NSPrivacyAccessedAPITypes[]?.NSPrivacyAccessedAPIType]}')"
           done
 
   ios-real-albums:
