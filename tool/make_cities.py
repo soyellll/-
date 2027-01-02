@@ -124,6 +124,7 @@ KOREAN = dict(w.split(':') for w in '''
 영천:永川 상주:尙州 김천:金泉 부안:扶安 고창:高敞 무주:茂朱 영암:靈巖 화순:和順 장흥:長興 고흥:高興 계룡:鷄龍 연천:漣川
 '''.split())
 to_simple, to_japan, from_japan = OpenCC('t2s'), OpenCC('t2jp'), OpenCC('jp2t')
+to_traditional = OpenCC('s2t')
 
 
 def others(c):
@@ -164,7 +165,7 @@ def known(c):
         ja = ja or one
     elif not ja and kana:
         ja = kana[0]
-    return en, tidy(ja, 'ja'), tidy(zh, 'zh') or tidy(zht, 'zh'), tidy(zht, 'zh') or tidy(zh, 'zh')
+    return en, tidy(ja, 'ja'), tidy(zh, 'zh') or tidy(zht, 'zh'), traditional(tidy(zht, 'zh') or tidy(zh, 'zh'))
 
 
 def plain(name):
@@ -186,6 +187,15 @@ def name_of(c):
     if c['countrycode'] == 'KR' and re.search('[동리]$', best) and best not in ('안동', '영동', '하동'):
         return ''
     return best
+
+
+# 번체에서도 쓰는 글자라 그대로 둔다(德里, 岩, 皇后 등).
+SHARED = set('里托台干咸岩采占斗夸筑于后峰群栖余岳厘涌准范杰碱游')
+
+
+def traditional(name):
+    """번체 이름 자리에 간체가 섞여 들어오면 그 글자만 번체로 바꾼다."""
+    return ''.join(c if c in SHARED else to_traditional.convert(c) for c in name)
 
 
 out = [(c['latitude'], c['longitude'], max(c['population'], 5000), c['countrycode'], n, *others(c))

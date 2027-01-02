@@ -122,4 +122,11 @@ void main() {
       }
     });
   });
+
+  test('번체 도시 이름에 간체가 섞이지 않는다', () {
+    final simplified = RegExp('[济东门广兰岛华龙马乌罗维纳圣贝尔湾宁达亚萨鲁顿兹苏图伦阳]');
+    for (final line in File('assets/cities.tsv').readAsLinesSync()) {
+      expect(line.split('\t').last, isNot(contains(simplified)), reason: line);
+    }
+  });
 }
