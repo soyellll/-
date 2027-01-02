@@ -137,4 +137,4 @@ node store/pack.js out/shots out/data out/listing.json out/올릴것
 ```
 
 화면 속 사진은 PD12M(퍼블릭 도메인·CC0)과 scikit-image의 CC0 사진이다.
-애플 개인정보 답안에는 ML Kit이 앱 안의 신고 파일에 적은 항목(기기 ID, 제품 상호작용, 성능, 기타 진단, 기타 사용자 콘텐츠, 기타 데이터)을 반영한다. CI의 '신고' 줄에서 확인한다.
+스토어 개인정보 신고 답안은 `python3 store/privacy_answers.py 답안.html`로 만든다. 광고 도구나 ML Kit 버전을 바꾸면 CI의 '신고' 줄과 다시 맞춘다.
